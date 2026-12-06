@@ -2,6 +2,15 @@
 
 Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 
+## Gjashte funksionet trigonometrike - 06.12.2026
+
+- Me kerkesen pasuese te ekipit u shtuan sin, cos, tan, cot (cotang/cotangent), sec dhe csc ne eksplorim. Zeri, animi i permiresuar dhe kontrollet manuale punojne mbi te njejtin A te funksionit te zgjedhur. Nderrimi i funksionit ndal input-et dhe pastron progresin e sfidave; sfidat perdorin te njejtin funksion.
+- Sin/cos e emertojne A si amplitude. Per tan/cot/sec/csc perdoret shkallezim vertikal, pasi nuk kane amplitude te fundme. Tan/cot tregojne periudhen baze π, te tjerat 2π. Asimptotat shenohen dhe deget SVG nderpriten te polet ose jashte pamjes, pa lidhje te rreme permes pikave te papercaktuara, edhe ne A = 0 ose shume te vogel.
+- Rezultati dhe teksti i ruajtur mbajne funksionin e zgjedhur, formulen, periudhen e sakte dhe numrin e sfidave. Shenimet perdorin te njejten tabele private study_notes ne bllokun Amplitude (s2); nuk u ndryshuan databaza, RLS ose shenimet e vjetra.
+- Ne shfletues 390 px u hapen te gjashte funksionet. U provuan tri sfidat me cotangent, shpjegimi per shkallezimin vertikal dhe ruajtja. Pas reload-it te plote, Supabase ktheu shenimin me y = 1.50 cot(x), periudhe π dhe rezultat 3/3. Console mbeti pa gabime/paralajmerime.
+- Te 11 testet kaluan: vlerat/periudhat e gjashte funksioneve, polet, deget pa kalime permes asimptotave, kufijte, formatimi i shenimit, mbajtja tresekondeshe dhe animi/filtri. Typecheck dhe lint kaluan; eksporti i bundle-it iOS me Hermes kaloi ne .expo/verify-trig-ios. Ky eshte kontroll paketimi dhe jo build i nenshkruar.
+- Ekipi kishte konfirmuar ne telefon se animi i permiresuar ishte "much better" para shtimit te funksioneve te tjera. Gjashte funksionet dhe sfidat e tyre u provuan ketu ne shfletues dhe matematikisht; nuk pretendohet nje prove fizike e te gjithe funksioneve ne telefon.
+
 ## Eksplorimi, sfidat dhe animi - 06.12.2026
 
 - Me kerkesen e ekipit Studio u nda ne eksplorim te lire, perputhje te tri valeve dhe reflektim. Eksplorimi krahason A te ndryshme me nje reference A = 1. Sfida tregon nje vale cak te nderprere me A = 0.75, 2.25 dhe 1.5; secila kerkon tre sekonda te vazhdueshme brenda ±0.20.
@@ -35,7 +44,7 @@ Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 
 ## Cka punon
 
-- Scream Studio: eksplorim me ze/anim/butona, tri vale cak me mbajtje tresekondeshe, ngrirja e vales, pyetja shpjeguese dhe ruajtja/rileximi i reflektimit ne shenimet private te Amplitude. Statusi i proves ne telefon eshte ne seksionin me lart.
+- Scream Studio: eksplorim i sin/cos/tan/cot/sec/csc me ze/anim/butona, tri grafe cak me mbajtje tresekondeshe, ngrirja e grafikut, pyetja shpjeguese dhe ruajtja/rileximi i reflektimit ne shenimet private te Amplitude. Statusi i proves ne telefon eshte ne seksionet me lart.
 - Aplikacioni ne Expo SDK 58 ka listen e mesimeve, filtrin per Calculus dhe detajet e nje mesimi.
 - M0: AGENTS.md permbledh ekipin, perdoruesin e pare, deshmite nga bisedat, punen e vetme dhe kufijte e MVP-se.
 - M1/M3: lista dhe detajet lexojne nga tabela lessons ne Supabase. Leximi nga API-ja u verifikua: gjashte mesime, perfshire Amplitude me formulen y = A sin(x). Ne shfletues u provua edhe filtri, qe shfaq vetem tri mesimet Calculus. M3 ketu eshte ekrani i pare i HARTA-s, jo Studio e plote.

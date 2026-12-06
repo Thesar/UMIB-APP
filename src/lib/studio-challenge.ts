@@ -1,7 +1,7 @@
 export const HOLD_MS = 3000;
 export const TARGET_TOLERANCE = 0.2;
 export const WAVE_TARGETS = [
-  { amplitude: 0.75, title: 'A gentle ripple', hint: 'Make a smaller wave. Try a softer voice or lean toward the shorter side.' },
+  { amplitude: 0.75, title: 'Start a little smaller', hint: 'Try a softer voice or a smaller tilt.' },
   { amplitude: 2.25, title: 'Reach a little higher', hint: 'Grow the peaks. Use a little more voice energy or tilt toward the taller side.' },
   { amplitude: 1.5, title: 'Find the middle', hint: 'Come back halfway. Same spacing, a different height.' },
 ] as const;

@@ -29,7 +29,7 @@ export default function StudioControls({ source, amplitude, disabled, onSource, 
         <StudioIcon kind={microphone.listening ? 'stop' : 'mic'} size={27} />
       </Pressable>
       <View style={styles.instructions}><Text style={styles.label}>{microphone.busy ? 'Waiting for permission…' : microphone.listening ? 'Listening to your voice' : 'Give the wave your voice'}</Text>
-        <Text style={styles.hint}>{microphone.listening ? 'Softer = shorter. Louder = taller. No need to shout.' : 'Tap the microphone, then try a soft, steady “ah”.'}</Text></View>
+        <Text style={styles.hint}>{microphone.listening ? 'Softer = smaller A. Louder = larger A. No need to shout.' : 'Tap the microphone, then try a soft, steady “ah”.'}</Text></View>
       {microphone.error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{microphone.error}</Text> : null}
     </View> : source === 'tilt' ? <View style={styles.sensor}>
       <Pressable accessibilityRole="button" accessibilityLabel={tilt.busy ? 'Cancel tilt request' : tilt.active ? 'Pause phone tilt' : 'Start phone tilt'}
@@ -37,18 +37,18 @@ export default function StudioControls({ source, amplitude, disabled, onSource, 
         <Text style={styles.tiltIcon}>{tilt.active ? 'Ⅱ' : '↔'}</Text>
       </Pressable>
       <View style={styles.instructions}><Text style={styles.label}>{tilt.busy ? 'Checking motion access…' : tilt.active ? (tilt.upright ? 'Tilt is following you' : 'Hold your phone upright') : 'Move the wave with your phone'}</Text>
-        <Text style={styles.hint}>Hold it upright, tap start, then lean sideways. One side grows the peaks; the other shrinks them.</Text></View>
+        <Text style={styles.hint}>Hold it upright, tap start, then lean sideways. One side increases A; the other decreases it.</Text></View>
       {tilt.active ? <Pressable accessibilityRole="button" disabled={disabled || !tilt.upright} onPress={onCalibrate} style={styles.recenter}><Text style={styles.recenterText}>Use this position as center</Text></Pressable> : null}
       {tilt.error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{tilt.error}</Text> : null}
     </View> : <View style={styles.manual}>
       <Text style={styles.hint}>Compare different heights, then choose one to hold.</Text>
       <View style={styles.buttons}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Decrease amplitude" disabled={disabled || amplitude <= 0} onPress={() => onAdjust(amplitude - 0.25)} style={[styles.adjust, (disabled || amplitude <= 0) && styles.disabled]}><Text style={styles.adjustText}>−</Text></Pressable>
-        {[0.75, 1.5, 2.25].map((value) => <Pressable key={value} accessibilityRole="button" accessibilityLabel={`Set amplitude to ${value}`} disabled={disabled}
+        <Pressable accessibilityRole="button" accessibilityLabel="Decrease A" disabled={disabled || amplitude <= 0} onPress={() => onAdjust(amplitude - 0.25)} style={[styles.adjust, (disabled || amplitude <= 0) && styles.disabled]}><Text style={styles.adjustText}>−</Text></Pressable>
+        {[0.75, 1.5, 2.25].map((value) => <Pressable key={value} accessibilityRole="button" accessibilityLabel={`Set A to ${value}`} disabled={disabled}
           aria-pressed={amplitude === value} accessibilityState={{ selected: amplitude === value, disabled }} onPress={() => onAdjust(value)} style={[styles.preset, amplitude === value && styles.selected, disabled && styles.disabled]}>
           <Text style={[styles.presetText, amplitude === value && styles.selectedText]}>{value}</Text>
         </Pressable>)}
-        <Pressable accessibilityRole="button" accessibilityLabel="Increase amplitude" disabled={disabled || amplitude >= 3} onPress={() => onAdjust(amplitude + 0.25)} style={[styles.adjust, (disabled || amplitude >= 3) && styles.disabled]}><Text style={styles.adjustText}>+</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Increase A" disabled={disabled || amplitude >= 3} onPress={() => onAdjust(amplitude + 0.25)} style={[styles.adjust, (disabled || amplitude >= 3) && styles.disabled]}><Text style={styles.adjustText}>+</Text></Pressable>
       </View>
     </View>}
   </View>;

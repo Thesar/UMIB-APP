@@ -3,7 +3,7 @@ import test from 'node:test';
 import { advanceHold, emptyHold, HOLD_MS } from '../src/lib/studio-challenge.ts';
 import { amplitudeFromTilt, smoothTilt, tiltAngle } from '../src/lib/tilt-math.ts';
 
-import { amplitudeFromSamples, clampAmplitude, experimentNote, PERIOD, sinePath, sineValue } from '../src/lib/wave-math.ts';
+import { amplitudeFromSamples, asymptotes, clampAmplitude, experimentNote, graphPath, PERIOD, sinePath, sineValue, TRIG_FUNCTIONS, trigValue } from '../src/lib/wave-math.ts';
 
 test('changing amplitude scales height while preserving sine zeros and cycle length', () => {
   for (const amplitude of [0.25, 1, 2, 3]) {
@@ -101,4 +101,45 @@ test('tilt smoothing ignores small jitter and responds consistently across sampl
   assert.ok(once > 1.6 && once < 2);
   assert.equal(smoothTilt(1, 2, 0), 1);
   assert.ok(smoothTilt(2, 0, 40) > 0);
+});
+
+test('six trig functions have the correct values, periods, and undefined points', () => {
+  assert.equal(trigValue(0, 2, 'cos'), 2);
+  assert.equal(trigValue(0, 2, 'sin'), 0);
+  for (const id of ['tan', 'cot']) assert.ok(Math.abs(trigValue(Math.PI / 4, 1, id) - 1) < 1e-12);
+  for (const id of ['sec', 'csc']) assert.ok(Math.abs(trigValue(Math.PI / 4, 1, id) - Math.SQRT2) < 1e-12);
+  for (const { id, period } of TRIG_FUNCTIONS) {
+    for (const x of [0.2, 0.6, 1.1]) assert.ok(Math.abs(trigValue(x, 1.5, id) - trigValue(x + (period === 'π' ? Math.PI : PERIOD), 1.5, id)) < 1e-10);
+    for (const pole of asymptotes(id)) {
+      assert.equal(trigValue(pole, 1, id), null);
+      assert.equal(trigValue(pole, 0, id), null);
+    }
+    assert.equal(trigValue(NaN, 1, id), null);
+  }
+});
+
+test('graph paths stay clipped and never draw across an asymptote, even at tiny A', () => {
+  for (const { id } of TRIG_FUNCTIONS) for (const amplitude of [0, 0.001, 0.75, 3]) {
+    const path = graphPath(amplitude, id);
+    assert.ok(path.length > 100 && !/NaN|Infinity/.test(path));
+    let lastX = null;
+    for (const match of path.matchAll(/([ML])([\d.]+),([\d.]+)/g)) {
+      const [, command, rawX, rawY] = match;
+      const x = Number(rawX), y = Number(rawY);
+      assert.ok(y >= 24 && y <= 232);
+      if (command === 'L') for (const pole of asymptotes(id)) {
+        const screenX = 200 + pole / PERIOD * 172;
+        assert.ok(!(lastX < screenX - 0.01 && x > screenX + 0.01), `${id} crossed its pole`);
+      }
+      lastX = x;
+    }
+  }
+});
+
+test('saved experiments preserve the chosen trig function and correct base period', () => {
+  for (const { id, period } of TRIG_FUNCTIONS) {
+    const note = experimentNote({ amplitude: 2.25, source: 'tilt', targetReached: true, targetAmplitude: 2.25, completedChallenges: 3, functionId: id }, 'a'.repeat(800));
+    assert.ok(note.includes(`2.25 ${id}(x)`) && note.includes(`Base period: ${period}`));
+    assert.ok(note.length <= 1000);
+  }
 });

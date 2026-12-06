@@ -1,6 +1,6 @@
 # Harta e produktit - Screamulus
 
-Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me 06.12.2026 Studio u zgjerua me eksplorim te lire, kontroll me anim dhe tri sfida me mbajtje te amplitudes per tre sekonda. Statusi i provave ne telefon shenohet ne PROGRES.md.
+Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me kerkesen e ekipit me 06.12.2026 Studio u zgjerua me eksplorim te lire te sin/cos/tan/cot/sec/csc, kontroll me anim dhe tri sfida me mbajtje te A per tre sekonda. Statusi i provave ne telefon shenohet ne PROGRES.md.
 
 [SHEMBUJ.md](SHEMBUJ.md) tregon si mund te lidhen shenimet e bisedave me vendimet per MVP-ne.
 
@@ -24,17 +24,17 @@ Lista e temave > Detaji i temes > Scream Studio > Rezultati.
 | --- | --- | --- | --- |
 | 1. Lista e temave | Kartat e mesimeve dhe filtri ekzistues. | Zgjedh nje teme, p.sh. Amplitude. | Detaji i temes. |
 | 2. Detaji i temes | Formula, shpjegimi i shkurter dhe, ne MVP, butoni "Provoje me ze" per temen e amplitudes. | Lexon shembullin dhe hap eksperimentin. | Scream Studio. |
-| 3. Scream Studio | Eksplorim i grafikut y = A sin(x), A nga 0 ne 3, me ze, anim ose butona. Pastaj tri vale cak me A = 0.75, 2.25 dhe 1.5. | Krahason lartesi te ndryshme, pastaj perputh secilen vale brenda ±0.20 per tre sekonda pa nderprerje. | Rezultati pas tri sfidave; mund te ruhet edhe nje eksplorim i lire. |
+| 3. Scream Studio | Zgjedh sin/cos/tan/cot/sec/csc dhe eksploron y = A f(x), A nga 0 ne 3, me ze, anim ose butona. Pastaj tri grafe cak te te njejtit funksion me A = 0.75, 2.25 dhe 1.5. | Krahason shkallezime vertikale, pastaj perputh secilin grafik brenda ±0.20 per tre sekonda pa nderprerje. | Rezultati pas tri sfidave; mund te ruhet edhe nje eksplorim i lire. |
 | 4. Rezultati | Grafiku i ngrire, nje pyetje per lartesine/perseritjen dhe nje fushe per shpjegimin e studentit. | Shkruan cfare ndryshoi, e ruan me formulen ne shenimet private, ose e provon perseri. | Studio ose detaji. |
 
-Lista, detajet dhe butoni i hyrjes ne Studio jane ne kodin aktual. Eksplorimi, perputhja e valeve dhe rezultati jane hapa brenda routes /studio. Zeri, animi dhe butonat jane menyra alternative per te ndryshuar vetem amplituden; periudha e sinusit mbetet 2π. Animi kalibrohet duke mbajtur telefonin drejt dhe duke zgjedhur pozicionin qendror. Nese leja refuzohet ose sensori mungon, mbeten kontrollet manuale. Zeri dhe levizjet nuk ruhen ose ngarkohen ne server. Kohesi i sfides rifillon nga zero kur studenti largohet nga amplituda cak ose kur input-i nderpritet.
+Lista, detajet dhe butoni i hyrjes ne Studio jane ne kodin aktual. Eksplorimi, perputhja e grafeve dhe rezultati jane hapa brenda routes /studio. Zeri, animi dhe butonat jane menyra alternative per te ndryshuar A: amplitude per sin/cos dhe shkallezim vertikal per tan/cot/sec/csc. Periudha baze mbetet π per tan/cot dhe 2π per te tjerat; asimptotat nuk levizin dhe grafiku nderpritet te pikat e papercaktuara. Animi kalibrohet duke mbajtur telefonin drejt dhe duke zgjedhur pozicionin qendror. Nese leja refuzohet ose sensori mungon, mbeten kontrollet manuale. Zeri dhe levizjet nuk ruhen ose ngarkohen ne server. Kohesi i sfides rifillon nga zero kur studenti largohet nga A cak ose kur input-i nderpritet.
 
 Per detyren e Supabase (04.11.2026), lista dhe detajet lexohen nga databaza reale. Ne detaj shtohet nje shenim personal qe ruhet ne databaze me nje llogari guest dhe RLS sipas pronarit. Ky shenim sherben per te shpjeguar formulen ose per te mbajtur nje pyetje; nuk eshte ruajtje e performances se Studio-s. Prova ne telefon shenohet vecmas ne PROGRES.md.
 
 ## Brenda MVP-se
 
 - Lista dhe detajet ekzistuese si hyrje te shkurtra ne temat matematikore.
-- Nje eksperiment i plote per amplituden: niveli relativ i zerit ndryshon lartesine e nje grafiku te thjeshte, ndersa animi i telefonit kontrollon ndryshimin e tij.
+- Eksplorim i gjashte funksioneve trigonometrike dhe shkallezimit vertikal: fillon nga amplituda e sin/cos dhe krahason tan/cot/sec/csc me asimptotat e tyre. Zeri, animi dhe butonat kontrollojne te njejtin A.
 - Nje udhezim para fillimit qe shpjegon se zeri dhe animi jane kontrolle per grafikun; nuk po paraqitet vala e sakte e audios.
 - Kerkesa per lejen e mikrofonit vetem kur studenti nis eksperimentin.
 - Fillo, ndalo dhe provo perseri, me nje sesion te shkurter pa ngarkuar audio ne server.

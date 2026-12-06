@@ -7,7 +7,7 @@ import { studio } from '@/constants/studio-theme';
 import { ensureStudyUser } from '@/data/auth';
 import { createStudyNote } from '@/data/study-notes';
 import { useRemoteData } from '@/hooks/use-remote-data';
-import { experimentNote } from '@/lib/wave-math';
+import { experimentNote, functionInfo } from '@/lib/wave-math';
 import type { ExperimentSnapshot } from '@/lib/wave-math';
 import { useAuth } from '@/providers/AuthProvider';
 
@@ -16,28 +16,30 @@ import WaveGraph from './WaveGraph';
 
 export default function StudioResult({ snapshot, onAgain }: { snapshot: ExperimentSnapshot; onAgain: () => void }) {
   const [answer, setAnswer] = useState<string | null>(null);
+  const info = functionInfo(snapshot.functionId);
+  const correctAnswer = info.bounded ? 'The height of the wave' : 'The vertical scale of the graph';
   return <>
     <View style={styles.topline}><Text style={styles.eyebrow}>03 / REFLECT</Text><Text style={styles.badge}>YOUR FROZEN WAVE</Text></View>
     <Text style={styles.title}>You made math move.</Text>
     <Text style={styles.description}>Take a closer look at the wave you finished with.</Text>
     <View style={styles.graphCard}>
-      <Text style={styles.formula}>y = {snapshot.amplitude.toFixed(2)} sin(x)</Text>
-      <WaveGraph amplitude={snapshot.amplitude} reference />
+      <Text style={styles.formula}>y = {snapshot.amplitude.toFixed(2)} {info.label}(x)</Text>
+      <WaveGraph amplitude={snapshot.amplitude} functionId={snapshot.functionId} reference />
       <View style={styles.legend}><Text style={styles.current}>━ Your wave</Text><Text style={styles.reference}>┄ Starting wave · A = 1</Text></View>
     </View>
     <View style={styles.summary}>
       <Text style={styles.summaryText}>{snapshot.source === 'voice' ? 'Made with your voice' : snapshot.source === 'tilt' ? 'Made with phone tilt' : 'Made with manual controls'}</Text>
       <Text style={styles.summaryText}>{snapshot.targetReached ? `✓ ${snapshot.completedChallenges ?? 1}/3 targets held for 3 seconds` : 'Free exploration'}</Text>
     </View>
-    <Text style={styles.question}>When A increases, what changes?</Text>
-    {['The height of the wave', 'How often the wave repeats', 'Where the wave starts'].map((option) => <Pressable key={option}
+    <Text style={styles.question}>For A &gt; 0, what changes when A increases?</Text>
+    {[correctAnswer, 'How often the graph repeats', 'Where its zeros or asymptotes sit'].map((option) => <Pressable key={option}
       accessibilityRole="radio" aria-checked={answer === option} accessibilityState={{ checked: answer === option }} onPress={() => setAnswer(option)}
       style={[styles.option, answer === option && styles.selected]}>
       <Text style={styles.optionText}>{option}</Text>{answer === option ? <StudioIcon kind="check" color={studio.cyan} size={20} /> : null}
     </Pressable>)}
     {answer ? <View style={styles.feedback} accessibilityLiveRegion="polite">
-      <Text style={styles.feedbackTitle}>{answer === 'The height of the wave' ? 'Exactly. A is amplitude.' : 'Look at the height of the peaks.'}</Text>
-      <Text style={styles.description}>{snapshot.amplitude === 0 ? 'At A = 0 the graph is flat. Increase A to reveal the sine wave: the peaks grow taller while the spacing stays the same.' : 'Increasing A stretches the wave vertically. Its period stays 2π: the same number of waves fits across the graph.'}</Text>
+      <Text style={styles.feedbackTitle}>{answer === correctAnswer ? (info.bounded ? 'Exactly. A is amplitude.' : 'Exactly. A is a vertical scale.') : 'Compare y-values at the same x.'}</Text>
+      <Text style={styles.description}>{snapshot.amplitude === 0 ? 'At A = 0 the graph is flat wherever the function is defined. Increase A and compare again.' : info.bounded ? `Increasing A stretches ${info.name.toLowerCase()} vertically. Its base period stays ${info.period}: the same number of waves fits across the graph.` : `Increasing A multiplies each defined y-value. ${info.name} has no finite amplitude; its base period stays ${info.period} and its asymptotes stay in the same places.`}</Text>
     </View> : null}
     {answer ? <ReflectionSession snapshot={snapshot} /> : null}
     <Pressable accessibilityRole="button" onPress={onAgain} style={styles.again}><Text style={styles.againText}>Try another wave</Text><StudioIcon kind="arrow" color={studio.purple} size={20} /></Pressable>

@@ -1,10 +1,11 @@
-# Scream Studio - Amplitude
+# Scream Studio - Trigonometry
 
 Perditesuar: 06.12.2026. Eksplorim i lire > tri vale cak > reflektim. Ideja dhe kufijte jane ne HARTA.md; deshmite e provave jane ne PROGRES.md.
 
 ## Si provohet
 
 1. Nis `npx.cmd expo start` dhe hape aplikacionin ne Expo Go me SDK 58. Nga faqja kryesore zgjidh Enter Scream Studio, ose nga mesimi Amplitude zgjidh Try it in Scream Studio.
+   Zgjidh sin, cos, tan, cot (cotangent/cotang), sec ose csc. Nderrimi i funksionit ndal input-et dhe pastron progresin e sfidave. Ne sfide mbetet funksioni i zgjedhur; per ta nderruar kthehu ne eksplorim.
 2. Prek mikrofonin. Leja kerkohet vetem tani. Fol me ze normal, pastaj ndrysho pak nivelin e zerit: A dhe lartesia e grafikut duhet te ndryshojne. Perseritja mbetet e njejte.
 3. Provo Phone tilt: mbaje telefonin drejt, prek Start dhe anoje anash. Pozicioni fillestar eshte A = 1.5; rreth 35 grade ne secilen ane mbulojne kufijte 0-3. Use this position as center e kalibron perseri. Ne Manual ka preset 0.75, 1.5, 2.25 dhe +/− me hap 0.25.
 4. Ready? Match a wave nis tri sfida: A = 0.75, 2.25, pastaj 1.5. Vija e nderprere lime eshte caku; vija e plote eshte vala e studentit. A duhet te qendroje brenda ±0.20 per 3000 ms pa nderprerje. Shfaqet progresi 0-3 sekonda dhe Wave matched vetem pas mbajtjes se plote. Next target wave nis sfiden tjeter.
@@ -16,10 +17,11 @@ Studio mbetet e hapur per guest. Biblioteka reale dhe ruajtja ne cloud kane nevo
 
 ## Cfare eshte grafiku
 
-Grafiku eshte y = A sin(x), jo forma e regjistrimit te zerit. Niveli relativ i mikrofonit sherben si kontroll per A. Nuk matet pitch-i dhe nuk pretendohet nje matje e kalibruar e nivelit te zerit.
+Grafiku eshte y = A f(x), ku f eshte funksioni trigonometrik i zgjedhur; nuk eshte forma e regjistrimit te zerit. Niveli relativ i mikrofonit sherben si kontroll per A. Nuk matet pitch-i dhe nuk pretendohet nje matje e kalibruar e nivelit te zerit.
 
-- A kufizohet ne 0-3. Ne 0 grafiku eshte i sheshte.
-- Domeni eshte gjithmone -2π deri 2π, me te njejten shkalle ne y. Dy ciklet e termit sin(x) nuk ndryshojne kur ndryshon A.
+- A kufizohet ne 0-3. Ne 0 grafiku eshte i sheshte vetem aty ku funksioni eshte i percaktuar.
+- Intervali i paraqitur ne x eshte gjithmone -2π deri 2π, me te njejten shkalle ne y. Sin/cos kane amplitude A dhe periudhe baze 2π. Tan/cot kane periudhe π; sec/csc kane periudhe 2π. Per kater funksionet e pakufizuara, A quhet shkallezim vertikal, jo amplitude.
+- Tan/sec jane te papercaktuara ku cos(x) = 0; cot/csc ku sin(x) = 0. Vijat vertikale me pika tregojne asimptotat. Rruget SVG priten jashte pamjes dhe ndahen mes degeve: nuk vizatohet nje vije permes nje pike te papercaktuar, edhe me A shume te vogel.
 - Ne eksplorim, vija e nderprere me A = 1 mbetet si reference. Ne sfide, ajo zevendesohet nga vala cak. Formula dhe vala aktuale ndryshojne bashke; caku mbetet i palevizshem.
 - Kodi llogarit energjine RMS te mostrave PCM, e kthen ne nje vlere relative te kufizuar dhe e zbut per nje levizje te qete. UI perditesohet cdo 80 ms, jo per cdo moster audio.
 
@@ -34,7 +36,7 @@ Grafiku eshte y = A sin(x), jo forma e regjistrimit te zerit. Niveli relativ i m
 
 ## Ruajtja dhe pronari
 
-Reflektimi ruhet si nje study_notes per mesimin Amplitude (lesson_id s2). Nuk kerkohet nje tabele ose policy e re. Gjatesia e shpjegimit kufizohet ne 800 karaktere qe metadata e eksperimentit dhe shpjegimi te futen brenda kufirit 1000.
+Reflektimi ruhet si nje study_notes ne bllokun Amplitude (lesson_id s2), edhe per funksionet e tjera. Teksti ruan emrin e funksionit te zgjedhur, formulen e ngrire, periudhen e tij dhe rezultatin e sfidave. Nuk kerkohet nje tabele ose policy e re; shenimet e vjetra nuk ndryshohen. Gjatesia e shpjegimit kufizohet ne 800 karaktere qe metadata e eksperimentit dhe shpjegimi te futen brenda kufirit 1000.
 
 Formulari perdor ID-ne e pronarit qe nisi ruajtjen. Nderrimi i llogarise pastron gjendjen e formularit. RLS ne databaze mbetet kufiri i sigurise. Formula dhe rezultati i pyetjes nuk japin leje mbi te dhenat.
 
@@ -50,6 +52,7 @@ Ne telefon duhen provuar: leja e pare dhe refuzimi, animi ne te dy anet, rikalib
 
 - src/app/studio.tsx: hapat explore/match/result dhe fotografimi i gjendjes perfundimtare.
 - src/components/studio/StudioControls.tsx: zgjedhja voice/tilt/manual dhe butonat perkates.
+- src/components/studio/FunctionPicker.tsx: gjashte funksionet dhe shpjegimi i shkurter.
 - src/hooks/use-phone-tilt.ts dhe src/lib/tilt-math.ts: leja, kalibrimi, sensori dhe matematika e animit.
 - src/hooks/use-wave-challenge.ts dhe src/lib/studio-challenge.ts: mbajtja e vazhdueshme tresekondeshe dhe reset-et.
 - src/hooks/use-voice-session.ts: gjendja e mikrofonit, anulimi, intervali dhe ndalja.

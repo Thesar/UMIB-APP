@@ -16,7 +16,7 @@ Future features will include:
 
 ## Current Version
 
-Scream Studio starts with free exploration using voice, phone tilt, or manual controls. Students then match three dashed target waves by holding each amplitude for three continuous seconds. The timer resets on drift, paused/stale input, a change of control, or backgrounding. They can save their own explanation with the frozen formula and completed-target count. Sound and motion are processed locally without recordings or uploads. See STUDIO.md for controls and device checks.
+Scream Studio explores sin, cos, tan, cot, sec, and csc using voice, phone tilt, or manual controls. A changes amplitude for sin/cos and vertical scale for the unbounded functions, with correct periods and broken branches at asymptotes. Students then match three dashed targets by holding A for three continuous seconds each. The timer resets on drift, paused/stale input, a change of control, or backgrounding. They can save their own explanation with the selected function, frozen formula, and completed-target count. Sound and motion are processed locally without recordings or uploads. See STUDIO.md for controls and device checks.
 
 See [STUDIO.md](STUDIO.md) for the experiment, platform input behavior, privacy, and verification steps.
 

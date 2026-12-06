@@ -32,9 +32,9 @@ export default function HomeScreen() {
         <View style={styles.hero}>
           <View style={styles.heroTop}><Text style={styles.heroTag}>SCREAM STUDIO</Text><View style={styles.newTag}><View style={styles.newDot} /><Text style={styles.newText}>READY TO TRY</Text></View></View>
           <WaveGraph amplitude={1.85} compact />
-          <View style={styles.heroText}><Text style={styles.heroTitle}>Speak. Tilt. Understand.</Text><Text style={styles.heroDescription}>Explore wave heights, then match a target and hold it for three seconds.</Text></View>
+          <View style={styles.heroText}><Text style={styles.heroTitle}>Speak. Tilt. Understand.</Text><Text style={styles.heroDescription}>Explore sine, cosine, tangent and their reciprocals. Match a target graph and hold it for three seconds.</Text></View>
           <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.primaryText}>Enter Scream Studio</Text><StudioIcon kind="arrow" size={21} /></Pressable></Link>
-          <Text style={styles.heroFoot}>AMPLITUDE LAB  /  VOICE + TILT + TARGETS</Text>
+          <Text style={styles.heroFoot}>TRIG LAB  /  VOICE + TILT + TARGETS</Text>
         </View>
         <View style={styles.notebookStrip}><View style={styles.notebookIcon}><StudioIcon kind="wave" size={20} color={studio.purple} /></View><Text style={styles.notebookText}>Try a wave. Find the connection.{'\n'}<Text style={styles.notebookMuted}>Keep what you learn in your private notes.</Text></Text></View>
         <View style={styles.libraryHeading}><View><Text style={styles.kicker}>THE IDEAS BEHIND THE WAVES</Text><Text style={styles.libraryTitle}>Explore the lessons</Text></View>{lessons ? <Text style={styles.count}>{lessons.length} lessons</Text> : null}</View>
