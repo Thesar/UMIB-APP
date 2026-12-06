@@ -8,10 +8,10 @@ Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 - U shtua sfida per A afersisht 2, ngrirja e grafikut, pyetja per lartesine/perseritjen dhe formulari per shpjegimin personal. Ruajtja perdor study_notes per s2 dhe kontrollin ekzistues te pronarit.
 - Audio perpunohen vetem ne pajisje me PCM ne native dhe Web Audio ne shfletues. Nuk krijohen fajlla audio dhe nuk ka upload audio. Mikrofoni kerkohet vetem me veprim te studentit dhe ndalet kur largohet nga ekrani ose aplikacioni kalon ne background.
 - U krijuan identiteti grafik Screamulus, shenja S, ikonat, splash-i dhe faqja e re me rrjete grafiku dhe ngjyra vjollce/cyan. Ne Expo Go, pamja e ikones/splash-it varet nga host-i; konfigurimi i plote perdoret ne nje build te aplikacionit.
-- Ne shfletues me gjeresi telefoni u provuan kufijte 0/3, ndryshimi i A, sfida dhe rezultati i ngrire. Kater testet e matematikes dhe formatit te shenimit kaluan. Lint dhe typecheck kaluan para rishikimit perfundimtar.
+- Ne shfletues me gjeresi telefoni u provuan kufijte 0/3, ndryshimi i A, sfida, rezultati i ngrire dhe pergjigjet e sakta/gabuara. Kater testet e matematikes dhe formatit te shenimit kaluan. Lint dhe typecheck kaluan pas ndryshimeve perfundimtare; pas restart-it te serverit nuk kishte gabime ose paralajmerime ne console.
 - Ekipi raportoi nga telefoni se grafiku dhe A duket se reagojne ndaj zerit. Agjenti nuk kontrolloi fizikisht mikrofonin ose nderprerjet ne telefon.
 - Gjate proves se ruajtjes u zbulua se projekti Supabase ishte i pauzuar (endpoint-i nuk zgjidhej ne DNS). Pas paralajmerimit te panelit, pronari miratoi shprehimisht rikthimin ne gjendjen kur projekti ishte pauzuar. Pas Resume, prova live e API-se kaloi me dy llogari guest: secila ruan/lexon vetem te vetat, INSERT me pronar te tjetrit refuzohet dhe sesioni i rikthyer e gjen shenimin.
-- Ne UI te Studio-s u ruajt nje reflektim i shenuar Studio verification me formulen e ngrire y = 2.00 sin(x); u shfaq konfirmimi vetem pas pergjigjes se databazes. Rileximi nga detaji po kontrollohet pas restart-it te serverit te zhvillimit, qe hasi nje gabim cache te moduleve ne web.
+- Ne UI te Studio-s u ruajt nje reflektim i shenuar Studio verification me formulen e ngrire y = 2.00 sin(x); u shfaq konfirmimi vetem pas pergjigjes se databazes. Pas restart-it te serverit dhe reload-it te plote, detaji i Amplitude e rilexoi nga Supabase te njejten formule, gjendjen e sfides dhe shpjegimin. Restart-i zgjidhi nje gabim cache te moduleve te serverit te zhvillimit ne web.
 - Kontrolli me anim mbetet hapi pasues. Ky iteracion nuk shton kamere, njohje grafiku, gjenerim zeri ose AI.
 
 ## J6 - pergatitja me 11.11.2026
@@ -26,6 +26,7 @@ Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 
 ## Cka punon
 
+- Scream Studio: kontrolli i amplitudes me ze ose butona, sfida A = 2, ngrirja e vales, pyetja shpjeguese dhe ruajtja/rileximi i reflektimit ne shenimet private te Amplitude. Anim i telefonit ende nuk eshte implementuar.
 - Aplikacioni ne Expo SDK 58 ka listen e mesimeve, filtrin per Calculus dhe detajet e nje mesimi.
 - M0: AGENTS.md permbledh ekipin, perdoruesin e pare, deshmite nga bisedat, punen e vetme dhe kufijte e MVP-se.
 - M1/M3: lista dhe detajet lexojne nga tabela lessons ne Supabase. Leximi nga API-ja u verifikua: gjashte mesime, perfshire Amplitude me formulen y = A sin(x). Ne shfletues u provua edhe filtri, qe shfaq vetem tri mesimet Calculus. M3 ketu eshte ekrani i pare i HARTA-s, jo Studio e plote.
@@ -66,4 +67,6 @@ Prova e pare deshtoi me 535 Authentication failed ne Auth Logs. Pas krijimit te 
 
 ## Hapi tjeter
 
-Te provohen dy llogari ne dy telefona, te merret screenshot-i real me shenimin e ruajtur dhe te dorezohet me linkun e repository-t per J6. J5 dhe J6 kerkojne check-off me prezence ne klase. Studio me mikrofon/anim mbetet hap i ardhshem i produktit.
+Per produktin: te provohen ne telefon refuzimi i lejes se mikrofonit, largimi nga ekrani dhe kalimi ne background; pastaj te shtohet kontrolli me anim dhe te provohet me studente nese eksperimenti e sqaron dallimin mes amplitudes dhe perseritjes.
+
+Per detyrat historike: prova me dy llogari ne dy telefona dhe check-off-et J5/J6 me prezence ne klase mbeten te pakonfirmuara. Provat e API-se dhe te shfletuesit nuk i zevendesojne keto.
