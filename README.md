@@ -16,7 +16,11 @@ Future features will include:
 
 ## Current Version
 
-The app loads its lesson list and details from Supabase. Students can browse and save private notes as guests, or create an email account to keep their notes across devices. Account screens include email-code verification, sign-in, sign-out, and password recovery through Brevo SMTP. The microphone and phone-tilt Studio is still planned.
+Scream Studio lets students change the amplitude of a sine graph with their voice or manual controls, try a small challenge, freeze the graph, and save their own explanation with the frozen formula. Audio is processed locally without recording files or uploads. Phone tilt is the next planned control.
+
+See [STUDIO.md](STUDIO.md) for the experiment, platform input behavior, privacy, and verification steps.
+
+The lesson library and private notes use Supabase. Students can explore as guests or create an email account to keep notes across devices. Account screens include email-code verification, sign-in, sign-out, and password recovery through Brevo SMTP.
 
 ## Run on a Phone
 

@@ -1,11 +1,13 @@
 
 import { Link, useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Pressable } from "react-native";
 
 import { getLesson } from "../../data/lessons";
 import DataState from "../../components/DataState";
 import StudyNotes from "../../components/StudyNotes";
+import StudioIcon from '@/components/studio/StudioIcon';
+import { studio } from '@/constants/studio-theme';
 import { useRemoteData } from "../../hooks/use-remote-data";
 
 export default function LessonDetails() {
@@ -58,6 +60,13 @@ export default function LessonDetails() {
         {lesson.explanation}
       </Text>
 
+      {lesson.id === 's2' ? <View style={styles.studioCard}>
+        <Text style={styles.studioKicker}>TAKE THE IDEA FOR A SPIN</Text>
+        <Text style={styles.studioTitle}>What if your voice controlled A?</Text>
+        <Text style={styles.studioCopy}>Change the height of a wave, try a small challenge, and explain what you discovered.</Text>
+        <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.studioButton}><Text style={styles.studioButtonText}>Try it in Scream Studio</Text><StudioIcon kind="arrow" size={20} /></Pressable></Link>
+      </View> : null}
+
       <StudyNotes key={lesson.id} lessonId={lesson.id} />
 
       <Link href="/" dismissTo style={styles.back}>
@@ -68,6 +77,12 @@ export default function LessonDetails() {
 }
 
 const styles = StyleSheet.create({
+  studioCard: { marginTop: 28, padding: 20, backgroundColor: studio.panel, borderRadius: 20, borderWidth: 1, borderColor: '#50456C', gap: 12 },
+  studioKicker: { color: studio.purple, fontSize: 8, fontWeight: '700', letterSpacing: 1.8 },
+  studioTitle: { color: studio.text, fontSize: 23, lineHeight: 30, fontWeight: '700' },
+  studioCopy: { color: studio.muted, fontSize: 13, lineHeight: 22 },
+  studioButton: { padding: 16, backgroundColor: studio.cyan, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  studioButtonText: { color: studio.background, fontSize: 13, fontWeight: '700' },
   container: {
     flex: 1,
     padding: 24,

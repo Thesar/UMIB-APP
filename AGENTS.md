@@ -6,7 +6,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - First user: a student who struggles to connect a mathematical formula with its graph.
 - One job: help the student understand that connection by changing a simple graph with voice and phone tilt and explaining what changed.
 - Research: the first student confused amplitude with repetition and used AI for a quick answer. Other notes concern memorization and time spent preparing for October math tests. The third note lacks a specific exercise; do not invent missing evidence or interview details.
-- Planned flow: lesson list > lesson details > Scream Studio > result. The list and details exist; the microphone/tilt experiment and result screen are still planned.
+- Flow: lesson list > lesson details > Scream Studio > result. The Amplitude Studio and result now exist: voice/manual amplitude, a short challenge, a frozen graph, and private written reflections. Phone tilt is still planned.
 - MVP focuses on amplitude. Camera graph recognition, generated sound, social features, payments, and interactive calculus are outside the MVP.
 
 ## Current Supabase assignment
@@ -17,9 +17,18 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Accounts are optional: keep public lesson browsing and guest trial notes. Guest registration links a verified email to the existing user before setting a password, preserving the user ID and notes.
 - Use the shared auth queue and AuthProvider. Clear private note UI when the owner changes, and check the initiating owner ID before note requests. Never use editable user metadata for authorization.
 - Email verification and password recovery use codes from the Supabase templates in supabase/templates, delivered through Brevo SMTP. SMTP credentials stay only in Supabase settings. See ACCOUNTS.md.
-- Keep backend queries outside `src/app/`. Only route components belong there. Do not build the full Studio as part of this database assignment.
+- Keep backend queries outside `src/app/`. Only route components belong there. The original database assignment covered the library/notes; the user separately authorized the Amplitude Studio on 06.12.2026.
 - Commit after each completed step and review the diff. Update `PROGRES.md` with what is implemented, what is verified, what the agent did, and the next step. Do not claim phone verification without a real phone test.
 - Public project URL and publishable key belong in ignored `.env.local`. Database passwords, access tokens, service-role keys, and secret keys must never enter app code, commits, screenshots, or logs.
+
+## Amplitude Studio
+
+- Voice energy controls A in y = A sin(x), with A bounded to 0-3 and a fixed x/y scale. This is a generated math graph, not the captured audio waveform. Do not connect loudness to pitch or repetition.
+- Native uses expo-audio useAudioStream. Web uses getUserMedia and an AudioContext analyser because the installed SDK 58 web stream hook is a stub. Process samples locally; never start file recording, upload audio, or request permission before the microphone button is pressed.
+- Stop microphone resources on pause, navigation blur, backgrounding, interruption, and after one minute. Ignore late permission results after cancellation. Keep the manual controls usable when microphone access fails.
+- Results freeze A and input source. The student writes the reflection; saving uses the existing owner-protected study_notes table for Amplitude (s2), with the initiating owner ID checked. A quiz answer or graph change is not a successful database save.
+- Brand assets are original vector curves rasterized by scripts/generate-brand-assets.mjs. The graph stays functional without brand assets or backend access; the remote lesson library and saved notes must show real failure/retry states.
+- Run node --test scripts/wave-math.test.mjs as well as lint and typecheck when changing the graph math or experiment note format. Report actual browser and phone evidence separately.
 
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 

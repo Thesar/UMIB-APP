@@ -1,6 +1,6 @@
 # Harta e produktit - Screamulus
 
-Statusi: propozim per MVP, i rishikuar sipas tri shenimeve ne BISEDAT.md.
+Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me 06.12.2026 u ndertua iteracioni i pare i Studio-s per amplituden; kontrolli me anim mbetet i planifikuar.
 
 [SHEMBUJ.md](SHEMBUJ.md) tregon si mund te lidhen shenimet e bisedave me vendimet per MVP-ne.
 
@@ -24,10 +24,10 @@ Lista e temave > Detaji i temes > Scream Studio > Rezultati.
 | --- | --- | --- | --- |
 | 1. Lista e temave | Kartat e mesimeve dhe filtri ekzistues. | Zgjedh nje teme, p.sh. Amplitude. | Detaji i temes. |
 | 2. Detaji i temes | Formula, shpjegimi i shkurter dhe, ne MVP, butoni "Provoje me ze" per temen e amplitudes. | Lexon shembullin dhe hap eksperimentin. | Scream Studio. |
-| 3. Scream Studio | Grafiku, butoni "Fillo/Ndalo" dhe nje udhezim: fol me ze normal dhe ano telefonin. | Lejon mikrofonin, krijon nje grafik te shkurter dhe e ndal. | Rezultati. |
-| 4. Rezultati | Grafiku i krijuar dhe nje shpjegim i shkurter i ndryshimeve. | Shpjegon si ndikuan zeri dhe animi, pastaj zgjedh "Provo perseri" ose "Kthehu te tema". | Studio ose detaji. |
+| 3. Scream Studio | Grafiku y = A sin(x), A nga 0 ne 3, mikrofoni, kontrollet manuale dhe sfida per afersisht dyfishin e lartesise. | Flet me ze normal ose ndryshon A me butona, pastaj zgjedh Freeze & reflect. | Rezultati. |
+| 4. Rezultati | Grafiku i ngrire, nje pyetje per lartesine/perseritjen dhe nje fushe per shpjegimin e studentit. | Shkruan cfare ndryshoi, e ruan me formulen ne shenimet private, ose e provon perseri. | Studio ose detaji. |
 
-Lista dhe detajet jane ne kodin aktual. Scream Studio, butoni per eksperimentin dhe rezultati jane te planifikuara; ende nuk jane ndertuar.
+Lista, detajet dhe butoni i hyrjes ne Studio jane ne kodin aktual. Studio dhe rezultati jane dy hapa brenda routes /studio. Me ze ndryshon vetem amplituda; periudha e sinusit mbetet 2π. Nese mikrofoni mungon ose leja refuzohet, i njejti eksperiment funksionon me kontrolle manuale. Zeri nuk ruhet ne fajll dhe nuk ngarkohet ne server.
 
 Per detyren e Supabase (04.11.2026), lista dhe detajet lexohen nga databaza reale. Ne detaj shtohet nje shenim personal qe ruhet ne databaze me nje llogari guest dhe RLS sipas pronarit. Ky shenim sherben per te shpjeguar formulen ose per te mbajtur nje pyetje; nuk eshte ruajtje e performances se Studio-s. Prova ne telefon shenohet vecmas ne PROGRES.md.
 
@@ -58,10 +58,10 @@ Harta me lart pershkruan rrjedhen kryesore te te mesuarit. Projekti do te perfsh
 - Gjendjet ngarkim, bosh, gabim dhe sukses, bashke me sjelljen kur rrjeti, lejet ose AI nuk jane ne dispozicion.
 - APK per telefon, deklarim te perdorimit te AI, video dhe demonstrim sipas planit te semestrit.
 
-Backend-i per mesimet, llogarite guest dhe shenimet personale me RLS jane ndertuar per detyren e Supabase. Jane shtuar edhe ekranet opsionale per hyrje me email, verifikim me kod permes Brevo-s dhe rikthim te fjalekalimit; statusi i provave reale eshte ne PROGRES.md. Funksioni me AI, Studio me mikrofon/anim dhe APK-ja mbeten te planifikuara.
+Backend-i per mesimet, llogarite guest dhe shenimet personale me RLS jane ndertuar per detyren e Supabase. Jane shtuar llogarite me email permes Brevo-s dhe Studio per amplituden me mikrofon/kontrolle manuale. Funksioni me AI, kontrolli me anim dhe APK-ja mbeten te planifikuara. Statusi i provave reale eshte ne PROGRES.md.
 
 ## Si do ta provojme
 
 Ne telefon, studenti hap temen Amplitude, nis proven, ndryshon zerin dhe animin dhe e ndal. Me pas e pyetim cfare ndryshoi ne grafik dhe cfare e shkaktoi. Shenojme ku u bllokua dhe nese e shpjegoi lidhjen pa ndihmen tone.
 
-Ky test ende nuk eshte kryer. Nese bisedat tregojne nje nevoje tjeter, ndryshojme harten para se te ndertojme Studio-n.
+Prova e plote e te mesuarit me perdorues nuk eshte kryer ende. Me 06.12, ekipi raportoi se grafiku dhe A reagojne ndaj zerit ne telefon; kjo eshte prove funksionale, jo deshmi qe studenti e kuptoi amplituden. Kontrolli me anim provohet pasi te ndertohet si hap i vecante.

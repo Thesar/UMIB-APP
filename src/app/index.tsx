@@ -1,139 +1,89 @@
+import { Link } from 'expo-router';
+import { useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useState } from "react";
-import { Link } from "expo-router";
-import {
-  View,
-  Text,
-  FlatList,
-  Pressable,
-  StyleSheet,
-} from "react-native";
-
-import Karta from "../components/Karta";
-import DataState from "../components/DataState";
-import AccountBanner from "../components/AccountBanner";
-import { listLessons } from "../data/lessons";
-import { useRemoteData } from "../hooks/use-remote-data";
+import AccountBanner from '@/components/AccountBanner';
+import DataState from '@/components/DataState';
+import Karta from '@/components/Karta';
+import BrandMark from '@/components/studio/BrandMark';
+import StudioIcon from '@/components/studio/StudioIcon';
+import WaveGraph from '@/components/studio/WaveGraph';
+import { studio } from '@/constants/studio-theme';
+import { listLessons } from '@/data/lessons';
+import { useRemoteData } from '@/hooks/use-remote-data';
+import { useAuth } from '@/providers/AuthProvider';
 
 export default function HomeScreen() {
   const [calculusOnly, setCalculusOnly] = useState(false);
+  const { user } = useAuth();
   const { data: lessons, loading, error, retry } = useRemoteData(listLessons);
-
-  const visibleLessons = calculusOnly
-    ? lessons?.filter((item) => item.category === "Calculus")
-    : lessons;
-
-  return (
-    <View style={styles.container}>
-      <Text style={styles.logo}>SCREAMULUS</Text>
-
-      <Text style={styles.title}>
-        Mathematics, but louder.
-      </Text>
-
-      <Text style={styles.subtitle}>
-        Explore mathematical ideas before turning
-        them into sound and motion.
-      </Text>
-
-      <AccountBanner />
-
-      <Pressable
-        accessibilityRole="button"
-        style={styles.filter}
-        onPress={() => setCalculusOnly((value) => !value)}
-      >
-        <Text style={styles.filterText}>
-          {calculusOnly
-            ? "Show all lessons"
-            : "Show calculus only"}
-        </Text>
-      </Pressable>
-
-      {lessons ? (
-        <Text style={styles.source}>{lessons.length} lessons · Live library</Text>
-      ) : null}
-
-      <FlatList
-        data={visibleLessons ?? []}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
-        refreshing={loading}
-        onRefresh={retry}
-        ListEmptyComponent={
-          <DataState
-            title={loading ? "Loading lessons…" : error ? "Lessons unavailable" : "No lessons yet"}
-            message={error ?? (!loading ? "Try another filter or refresh the list." : undefined)}
-            loading={loading}
-            onRetry={loading ? undefined : retry}
-          />
-        }
-        renderItem={({ item }) => (
-          <Link
-            href={{
-              pathname: "/artikull/[id]",
-              params: { id: item.id },
-            }}
-            asChild
-          >
-            <Pressable>
-              <Karta
-                title={item.title}
-                category={item.category}
-                summary={item.summary}
-              />
-            </Pressable>
-          </Link>
-        )}
-      />
-    </View>
-  );
+  const visibleLessons = calculusOnly ? lessons?.filter((item) => item.category === 'Calculus') : lessons;
+  return <SafeAreaView style={styles.page} edges={['top', 'left', 'right']}>
+    <FlatList data={visibleLessons ?? []} keyExtractor={(item) => item.id}
+      contentContainerStyle={styles.content} refreshing={loading} onRefresh={retry}
+      ListHeaderComponent={<>
+        <View style={styles.navigation}><BrandMark /><Link href="/account" asChild><Pressable accessibilityRole="link" style={styles.account}><Text style={styles.accountText}>{user && !user.is_anonymous ? 'Account' : 'Sign in'}</Text></Pressable></Link></View>
+        <View style={styles.intro}>
+          <Text style={styles.kicker}>A LITTLE NOISE. A LOT OF CLARITY.</Text>
+          <Text style={styles.title}>Mathematics,{'\n'}<Text style={styles.titleAccent}>but louder.</Text></Text>
+          <Text style={styles.subtitle}>Give a graph your voice.{'\n'}Discover the math behind its shape.</Text>
+        </View>
+        <View style={styles.hero}>
+          <View style={styles.heroTop}><Text style={styles.heroTag}>SCREAM STUDIO</Text><View style={styles.newTag}><View style={styles.newDot} /><Text style={styles.newText}>READY TO TRY</Text></View></View>
+          <WaveGraph amplitude={1.85} compact />
+          <View style={styles.heroText}><Text style={styles.heroTitle}>Speak. Shape. Understand.</Text><Text style={styles.heroDescription}>Your first experiment: turn your voice into the height of a sine wave.</Text></View>
+          <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.primaryText}>Enter Scream Studio</Text><StudioIcon kind="arrow" size={21} /></Pressable></Link>
+          <Text style={styles.heroFoot}>AMPLITUDE LAB  /  VOICE + MANUAL CONTROLS</Text>
+        </View>
+        <View style={styles.notebookStrip}><View style={styles.notebookIcon}><StudioIcon kind="wave" size={20} color={studio.purple} /></View><Text style={styles.notebookText}>Try a wave. Find the connection.{'\n'}<Text style={styles.notebookMuted}>Keep what you learn in your private notes.</Text></Text></View>
+        <View style={styles.libraryHeading}><View><Text style={styles.kicker}>THE IDEAS BEHIND THE WAVES</Text><Text style={styles.libraryTitle}>Explore the lessons</Text></View>{lessons ? <Text style={styles.count}>{lessons.length} lessons</Text> : null}</View>
+        <View style={styles.filters}>
+          <Pressable accessibilityRole="button" aria-pressed={!calculusOnly} accessibilityState={{ selected: !calculusOnly }} onPress={() => setCalculusOnly(false)} style={[styles.filter, !calculusOnly && styles.filterActive]}><Text style={[styles.filterText, !calculusOnly && styles.filterTextActive]}>All lessons</Text></Pressable>
+          <Pressable accessibilityRole="button" aria-pressed={calculusOnly} accessibilityState={{ selected: calculusOnly }} onPress={() => setCalculusOnly(true)} style={[styles.filter, calculusOnly && styles.filterActive]}><Text style={[styles.filterText, calculusOnly && styles.filterTextActive]}>Calculus</Text></Pressable>
+        </View>
+      </>}
+      ListEmptyComponent={<DataState title={loading ? 'Loading lessons…' : error ? 'Lessons unavailable' : 'No lessons yet'} message={error ?? (!loading ? 'Try another filter or refresh the list.' : undefined)} loading={loading} onRetry={loading ? undefined : retry} />}
+      ListFooterComponent={<View style={styles.footer}><AccountBanner /><Text style={styles.footerText}>MAKE A LITTLE NOISE. LEARN SOMETHING REAL.</Text></View>}
+      renderItem={({ item, index }) => <Link href={{ pathname: '/artikull/[id]', params: { id: item.id } }} asChild><Pressable accessibilityRole="link"><Karta title={item.title} category={item.category} summary={item.summary} order={index + 1} /></Pressable></Link>} />
+  </SafeAreaView>;
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#0b1020",
-    paddingHorizontal: 20,
-    paddingTop: 24,
-  },
-  logo: {
-    color: "#a78bfa",
-    fontSize: 14,
-    fontWeight: "bold",
-    letterSpacing: 3,
-    marginBottom: 14,
-  },
-  title: {
-    color: "#ffffff",
-    fontSize: 27,
-    fontWeight: "bold",
-    marginBottom: 10,
-  },
-  subtitle: {
-    color: "#94a3b8",
-    fontSize: 14,
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  filter: {
-    backgroundColor: "#312e81",
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 14,
-  },
-  filterText: {
-    color: "#ffffff",
-    fontWeight: "600",
-  },
-  list: {
-    paddingBottom: 32,
-  },
-  source: {
-    color: "#94a3b8",
-    fontSize: 12,
-    marginBottom: 14,
-  },
+  page: { flex: 1, backgroundColor: studio.background },
+  content: { padding: 20, paddingTop: 26, paddingBottom: 45, maxWidth: 720, width: '100%', alignSelf: 'center' },
+  navigation: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingBottom: 30 },
+  account: { borderWidth: 1, borderColor: studio.border, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 12 },
+  accountText: { color: studio.muted, fontSize: 11, fontWeight: '600' },
+  intro: { paddingTop: 12, marginBottom: 28 },
+  kicker: { color: studio.faint, fontSize: 9, fontWeight: '700', letterSpacing: 1.6, lineHeight: 16 },
+  title: { color: studio.text, fontSize: 43, fontWeight: '800', lineHeight: 49, letterSpacing: -1.5, marginTop: 13, marginBottom: 14 },
+  titleAccent: { color: studio.purple },
+  subtitle: { color: studio.muted, fontSize: 15, lineHeight: 24 },
+  hero: { backgroundColor: studio.panel, borderColor: '#3B3B5E', borderWidth: 1, borderRadius: 24, padding: 20, overflow: 'hidden' },
+  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  heroTag: { color: studio.purple, fontSize: 10, fontWeight: '800', letterSpacing: 2 },
+  newTag: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  newDot: { width: 4, height: 4, backgroundColor: studio.cyan, borderRadius: 3 },
+  newText: { color: studio.cyan, fontSize: 8, letterSpacing: 1 },
+  heroText: { gap: 9, marginBottom: 21 },
+  heroTitle: { color: studio.text, fontSize: 23, lineHeight: 29, fontWeight: '700', letterSpacing: -0.5 },
+  heroDescription: { color: studio.muted, fontSize: 13, lineHeight: 21, maxWidth: 360 },
+  primary: { borderRadius: 14, backgroundColor: studio.cyan, padding: 16, minHeight: 53, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  primaryText: { color: studio.background, fontSize: 14, fontWeight: '800' },
+  heroFoot: { color: studio.faint, fontSize: 7, lineHeight: 13, letterSpacing: 1.3, textAlign: 'center', marginTop: 14 },
+  notebookStrip: { flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 27 },
+  notebookIcon: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: '#1B2036' },
+  notebookText: { color: studio.text, fontSize: 12, lineHeight: 21, flex: 1 },
+  notebookMuted: { color: studio.faint, fontSize: 11 },
+  libraryHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 15, borderTopWidth: 1, borderTopColor: studio.border },
+  libraryTitle: { color: studio.text, fontSize: 23, lineHeight: 31, fontWeight: '700', marginTop: 6, letterSpacing: -0.5 },
+  count: { color: studio.faint, fontSize: 11 },
+  filters: { flexDirection: 'row', gap: 10, marginTop: 20, marginBottom: 20 },
+  filter: { paddingVertical: 13, paddingHorizontal: 17, borderWidth: 1, borderColor: studio.border, borderRadius: 22 },
+  filterActive: { borderColor: '#6D5B9D', backgroundColor: '#26213C' },
+  filterText: { color: studio.muted, fontSize: 11, fontWeight: '600' },
+  filterTextActive: { color: studio.purple },
+  footer: { paddingTop: 24 },
+  footerText: { color: studio.faint, fontSize: 7, letterSpacing: 1.5, textAlign: 'center', marginTop: 10 },
 });

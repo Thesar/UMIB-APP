@@ -1,6 +1,18 @@
 # Progresi - Screamulus
 
-Perditesuar: 11.11.2026. Provat e shenuara me 04.11 mbeten prova te asaj date.
+Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
+
+## Amplitude Studio - 06.12.2026
+
+- Me kerkesen e ekipit u ndertua hyrja e re ne Scream Studio, grafiku y = A sin(x), input-i me mikrofon dhe butonat manuale. Grafiku perdor shkalle fikse, A nga 0 ne 3 dhe dy cikle ne domenin -2π deri 2π.
+- U shtua sfida per A afersisht 2, ngrirja e grafikut, pyetja per lartesine/perseritjen dhe formulari per shpjegimin personal. Ruajtja perdor study_notes per s2 dhe kontrollin ekzistues te pronarit.
+- Audio perpunohen vetem ne pajisje me PCM ne native dhe Web Audio ne shfletues. Nuk krijohen fajlla audio dhe nuk ka upload audio. Mikrofoni kerkohet vetem me veprim te studentit dhe ndalet kur largohet nga ekrani ose aplikacioni kalon ne background.
+- U krijuan identiteti grafik Screamulus, shenja S, ikonat, splash-i dhe faqja e re me rrjete grafiku dhe ngjyra vjollce/cyan. Ne Expo Go, pamja e ikones/splash-it varet nga host-i; konfigurimi i plote perdoret ne nje build te aplikacionit.
+- Ne shfletues me gjeresi telefoni u provuan kufijte 0/3, ndryshimi i A, sfida dhe rezultati i ngrire. Kater testet e matematikes dhe formatit te shenimit kaluan. Lint dhe typecheck kaluan para rishikimit perfundimtar.
+- Ekipi raportoi nga telefoni se grafiku dhe A duket se reagojne ndaj zerit. Agjenti nuk kontrolloi fizikisht mikrofonin ose nderprerjet ne telefon.
+- Gjate proves se ruajtjes u zbulua se projekti Supabase ishte i pauzuar (endpoint-i nuk zgjidhej ne DNS). Pas paralajmerimit te panelit, pronari miratoi shprehimisht rikthimin ne gjendjen kur projekti ishte pauzuar. Pas Resume, prova live e API-se kaloi me dy llogari guest: secila ruan/lexon vetem te vetat, INSERT me pronar te tjetrit refuzohet dhe sesioni i rikthyer e gjen shenimin.
+- Ne UI te Studio-s u ruajt nje reflektim i shenuar Studio verification me formulen e ngrire y = 2.00 sin(x); u shfaq konfirmimi vetem pas pergjigjes se databazes. Rileximi nga detaji po kontrollohet pas restart-it te serverit te zhvillimit, qe hasi nje gabim cache te moduleve ne web.
+- Kontrolli me anim mbetet hapi pasues. Ky iteracion nuk shton kamere, njohje grafiku, gjenerim zeri ose AI.
 
 ## J6 - pergatitja me 11.11.2026
 
