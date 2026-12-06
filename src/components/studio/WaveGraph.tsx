@@ -1,16 +1,25 @@
-import { memo, useId } from 'react';
+import { memo, useEffect, useId } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Line, Path, Stop, Text as SvgText } from 'react-native-svg';
 
 import { studio } from '@/constants/studio-theme';
 import { clampAmplitude, sinePath } from '@/lib/wave-math';
 
-function WaveGraph({ amplitude = 1, reference = false, compact = false }: { amplitude?: number; reference?: boolean; compact?: boolean }) {
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+
+function WaveGraph({ amplitude = 1, reference = false, targetAmplitude, compact = false, animate = false }: { amplitude?: number; reference?: boolean; targetAmplitude?: number; compact?: boolean; animate?: boolean }) {
   const gradient = `wave${useId().replace(/:/g, '')}`;
-  const path = sinePath(amplitude);
+  const displayed = useSharedValue(clampAmplitude(amplitude));
+  useEffect(() => {
+    displayed.set(animate ? withTiming(clampAmplitude(amplitude), { duration: 100, easing: Easing.linear }) : clampAmplitude(amplitude));
+  }, [amplitude, animate, displayed]);
+  // Interpolate the curve on the UI thread instead of rebuilding the screen
+  // for every animation frame. Fixed sine coordinates are computed only once.
+  const animatedProps = useAnimatedProps(() => ({ d: sinePath(displayed.get()) }));
   return (
     <View style={[styles.graph, compact && styles.compact]} accessible
-      accessibilityLabel={amplitude === 0 ? 'Flat graph: amplitude is zero.' : `Sine graph. Amplitude ${clampAmplitude(amplitude).toFixed(2)}. Period 2 pi.`}>
+      accessibilityLabel={`${amplitude === 0 ? 'Flat graph: amplitude is zero.' : `Sine graph. Amplitude ${clampAmplitude(amplitude).toFixed(2)}. Period 2 pi.`}${targetAmplitude !== undefined ? ` Target amplitude ${targetAmplitude.toFixed(2)} shown as a dashed wave.` : ''}`}>
       <Svg width="100%" height="100%" viewBox="0 0 400 256" preserveAspectRatio={compact ? 'none' : 'xMidYMid meet'}>
         <Defs><LinearGradient id={gradient} x1="0" y1="0" x2="1" y2="0">
           <Stop offset="0" stopColor={studio.purple} /><Stop offset="0.55" stopColor="#9FD8F3" /><Stop offset="1" stopColor={studio.cyan} />
@@ -20,9 +29,9 @@ function WaveGraph({ amplitude = 1, reference = false, compact = false }: { ampl
         <Line x1="28" x2="372" y1="128" y2="128" stroke="#5D6C85" strokeWidth="1" />
         <Line x1="200" x2="200" y1="24" y2="232" stroke="#5D6C85" strokeWidth="1" />
         {reference ? <Path d={sinePath(1)} fill="none" stroke={studio.purple} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.65" /> : null}
-        <Path d={path} fill="none" stroke={`url(#${gradient})`} strokeWidth="13" opacity="0.05" />
-        <Path d={path} fill="none" stroke={`url(#${gradient})`} strokeWidth="7" opacity="0.13" />
-        <Path d={path} fill="none" stroke={`url(#${gradient})`} strokeWidth="2.8" strokeLinecap="round" />
+        {targetAmplitude !== undefined ? <Path d={sinePath(targetAmplitude)} fill="none" stroke={studio.lime} strokeWidth="2.5" strokeDasharray="7 5" opacity="0.9" /> : null}
+        <AnimatedPath animatedProps={animatedProps} fill="none" stroke={`url(#${gradient})`} strokeWidth="7" opacity="0.13" />
+        <AnimatedPath animatedProps={animatedProps} fill="none" stroke={`url(#${gradient})`} strokeWidth="2.8" strokeLinecap="round" />
         {!compact ? <>
           {[['−2π', 28], ['−π', 114], ['0', 200], ['π', 286], ['2π', 372]].map(([label, x]) =>
             <SvgText key={label} x={x} y="250" fill={studio.faint} fontSize="10" textAnchor="middle">{label}</SvgText>)}

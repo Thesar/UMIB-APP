@@ -24,6 +24,7 @@
     },
     "plugins": [
       "expo-router",
+      ["expo-sensors", { "motionPermission": "Screamulus uses phone tilt to change a math graph on your device. Motion data is not saved or uploaded." }],
       [
         "expo-splash-screen",
         {

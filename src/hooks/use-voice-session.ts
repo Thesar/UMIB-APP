@@ -96,5 +96,6 @@ export function useVoiceSession(beginCapture: StartCapture) {
     }
   }, [beginCapture, stop]);
 
-  return { amplitude, listening: status === 'listening', busy: status === 'starting', error, start, stop };
+  const isFresh = useCallback(() => latest.current.received > 0 && Date.now() - latest.current.received < 400, []);
+  return { amplitude, listening: status === 'listening', busy: status === 'starting', error, start, stop, isFresh };
 }

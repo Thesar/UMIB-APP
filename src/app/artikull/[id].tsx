@@ -62,8 +62,8 @@ export default function LessonDetails() {
 
       {lesson.id === 's2' ? <View style={styles.studioCard}>
         <Text style={styles.studioKicker}>TAKE THE IDEA FOR A SPIN</Text>
-        <Text style={styles.studioTitle}>What if your voice controlled A?</Text>
-        <Text style={styles.studioCopy}>Change the height of a wave, try a small challenge, and explain what you discovered.</Text>
+        <Text style={styles.studioTitle}>Feel what amplitude means.</Text>
+        <Text style={styles.studioCopy}>Explore with voice or phone tilt, then match a target wave for three seconds.</Text>
         <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.studioButton}><Text style={styles.studioButtonText}>Try it in Scream Studio</Text><StudioIcon kind="arrow" size={20} /></Pressable></Link>
       </View> : null}
 

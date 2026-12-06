@@ -17,7 +17,7 @@ import WaveGraph from './WaveGraph';
 export default function StudioResult({ snapshot, onAgain }: { snapshot: ExperimentSnapshot; onAgain: () => void }) {
   const [answer, setAnswer] = useState<string | null>(null);
   return <>
-    <View style={styles.topline}><Text style={styles.eyebrow}>02 / REFLECT</Text><Text style={styles.badge}>YOUR FROZEN WAVE</Text></View>
+    <View style={styles.topline}><Text style={styles.eyebrow}>03 / REFLECT</Text><Text style={styles.badge}>YOUR FROZEN WAVE</Text></View>
     <Text style={styles.title}>You made math move.</Text>
     <Text style={styles.description}>Take a closer look at the wave you finished with.</Text>
     <View style={styles.graphCard}>
@@ -26,8 +26,8 @@ export default function StudioResult({ snapshot, onAgain }: { snapshot: Experime
       <View style={styles.legend}><Text style={styles.current}>━ Your wave</Text><Text style={styles.reference}>┄ Starting wave · A = 1</Text></View>
     </View>
     <View style={styles.summary}>
-      <Text style={styles.summaryText}>{snapshot.source === 'voice' ? 'Made with your voice' : 'Made with manual controls'}</Text>
-      <Text style={styles.summaryText}>{snapshot.targetReached ? '✓ A = 2 challenge reached' : 'An experiment worth exploring'}</Text>
+      <Text style={styles.summaryText}>{snapshot.source === 'voice' ? 'Made with your voice' : snapshot.source === 'tilt' ? 'Made with phone tilt' : 'Made with manual controls'}</Text>
+      <Text style={styles.summaryText}>{snapshot.targetReached ? `✓ ${snapshot.completedChallenges ?? 1}/3 targets held for 3 seconds` : 'Free exploration'}</Text>
     </View>
     <Text style={styles.question}>When A increases, what changes?</Text>
     {['The height of the wave', 'How often the wave repeats', 'Where the wave starts'].map((option) => <Pressable key={option}
