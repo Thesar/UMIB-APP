@@ -6,7 +6,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - First user: a student who struggles to connect a mathematical formula with its graph.
 - One job: help the student understand that connection by changing a simple graph with voice and phone tilt and explaining what changed.
 - Research: the first student confused amplitude with repetition and used AI for a quick answer. Other notes concern memorization and time spent preparing for October math tests. The third note lacks a specific exercise; do not invent missing evidence or interview details.
-- Flow: lesson list > lesson details > Scream Studio > result. The Amplitude Studio and result now exist: voice/manual amplitude, a short challenge, a frozen graph, and private written reflections. Phone tilt is still planned.
+- Flow: lesson list > lesson details > Scream Studio > result. Studio now has free exploration with voice, phone tilt, or manual amplitude; three target waves held for three seconds each; a frozen graph; and private written reflections. Physical tilt verification is recorded separately in PROGRES.md.
 - MVP focuses on amplitude. Camera graph recognition, generated sound, social features, payments, and interactive calculus are outside the MVP.
 
 ## Current Supabase assignment
@@ -26,6 +26,8 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Voice energy controls A in y = A sin(x), with A bounded to 0-3 and a fixed x/y scale. This is a generated math graph, not the captured audio waveform. Do not connect loudness to pitch or repetition.
 - Native uses expo-audio useAudioStream. Web uses getUserMedia and an AudioContext analyser because the installed SDK 58 web stream hook is a stub. Process samples locally; never start file recording, upload audio, or request permission before the microphone button is pressed.
 - Stop microphone resources on pause, navigation blur, backgrounding, interruption, and after one minute. Ignore late permission results after cancellation. Keep the manual controls usable when microphone access fails.
+- Tilt uses expo-sensors DeviceMotion at 40 ms intervals, subtracting linear acceleration from total acceleration for a stable gravity reading. Keep high-rate samples in refs; publish the numeric readout at 10 Hz and animate the SVG curve with Reanimated on the UI thread. Request access only from Start, calibrate an upright phone to A = 1.5, and map sideways lean to bounded A. Stop subscriptions on pause, blur, backgrounding, and switching inputs. Reject flat/invalid readings; never save motion data.
+- Target waves are A = 0.75, 2.25, and 1.5 with tolerance ±0.20. Require three continuous seconds of fresh input; reset on drift, input changes, recalibration, backgrounding, or a delayed timer. Only the final matching observation is frozen; a completed challenge is not a database save.
 - Results freeze A and input source. The student writes the reflection; saving uses the existing owner-protected study_notes table for Amplitude (s2), with the initiating owner ID checked. A quiz answer or graph change is not a successful database save.
 - Brand assets are original vector curves rasterized by scripts/generate-brand-assets.mjs. The graph stays functional without brand assets or backend access; the remote lesson library and saved notes must show real failure/retry states.
 - Run node --test scripts/wave-math.test.mjs as well as lint and typecheck when changing the graph math or experiment note format. Report actual browser and phone evidence separately.

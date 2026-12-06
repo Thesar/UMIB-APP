@@ -2,6 +2,15 @@
 
 Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 
+## Eksplorimi, sfidat dhe animi - 06.12.2026
+
+- Me kerkesen e ekipit Studio u nda ne eksplorim te lire, perputhje te tri valeve dhe reflektim. Eksplorimi krahason A te ndryshme me nje reference A = 1. Sfida tregon nje vale cak te nderprere me A = 0.75, 2.25 dhe 1.5; secila kerkon tre sekonda te vazhdueshme brenda ±0.20.
+- U shtuan progresi i mbajtjes, reset-i kur vala largohet nga caku, kur input-i nderpritet/eshte i vjeter, kur nderrohet kontrolli ose kalibrimi dhe kur aplikacioni kalon ne background. Nje interval i vonuar mbi 350 ms nuk numeron kohe te munguar. Perfundohet me amplituden reale te fundit dhe ndalen sensoret; reflektimi ruan edhe numrin e valeve te perfunduara.
+- U shtua expo-sensors sipas SDK 58. Phone tilt kerkon leje vetem nga Start, kalibron telefonin drejt ne A = 1.5, ndjek animin anash dhe ka rikalibrim, Pause, anulim dhe fallback manual. Matjet e sheshta/te pavlefshme nuk numerohen dhe subscription hiqet ne largim/background/nderrim input-i. Nuk ka upload te levizjes.
+- Ne proven e pare ekipi raportoi se animi punonte, por levizja ishte e rende dhe me nderprerje, vecanerisht me Phone tilt. Agjenti e ndryshoi marrjen e matjeve ne 25 Hz ne refs, hoqi pershpejtimin linear te dores dhe shtoi filter sipas kohes. UI numerike perditesohet ne 10 Hz, ndersa vija SVG animohet me Reanimated ne UI thread. Pas reload-it, ekipi e pershkroi animin ne telefon si "much better". Ky eshte konfirmim i raportuar i rrjedhshmerise; nuk u raportua vecmas perfundimi i tri sfidave me sensor ne telefon.
+- Ne shfletues me gjeresi 390 px u provuan eksplorimi, tri valet cak, reset-i pas largimit dhe perfundimi pas tre sekondave. U ruajt nje reflektim testues me y = 1.50 sin(x), cak A = 1.5 dhe rezultat 3/3; pas reload-it te plote u rilexua nga detaji i Amplitude ne Supabase. Pas ndryshimit te animacionit u provua perseri nje sfide dhe vlera e progresit per lexues ekrani. Console ishte pa gabime/paralajmerime.
+- Te tete testet e matematikes, mbajtjes, kalibrimit, filtrit dhe kufirit te shenimit kaluan, bashke me lint dhe typecheck pas ndryshimeve perfundimtare. Eksporti i bundle-it iOS me Hermes perfundoi me sukses ne .expo/verify-tilt-ios; ky eshte kontroll paketimi, jo APK ose build i nenshkruar. Provat e shfletuesit dhe testet nuk jane zevendesim per provat e plota me sensor ne telefon ose check-off ne klase.
+
 ## Amplitude Studio - 06.12.2026
 
 - Me kerkesen e ekipit u ndertua hyrja e re ne Scream Studio, grafiku y = A sin(x), input-i me mikrofon dhe butonat manuale. Grafiku perdor shkalle fikse, A nga 0 ne 3 dhe dy cikle ne domenin -2π deri 2π.
@@ -26,7 +35,7 @@ Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
 
 ## Cka punon
 
-- Scream Studio: kontrolli i amplitudes me ze ose butona, sfida A = 2, ngrirja e vales, pyetja shpjeguese dhe ruajtja/rileximi i reflektimit ne shenimet private te Amplitude. Anim i telefonit ende nuk eshte implementuar.
+- Scream Studio: eksplorim me ze/anim/butona, tri vale cak me mbajtje tresekondeshe, ngrirja e vales, pyetja shpjeguese dhe ruajtja/rileximi i reflektimit ne shenimet private te Amplitude. Statusi i proves ne telefon eshte ne seksionin me lart.
 - Aplikacioni ne Expo SDK 58 ka listen e mesimeve, filtrin per Calculus dhe detajet e nje mesimi.
 - M0: AGENTS.md permbledh ekipin, perdoruesin e pare, deshmite nga bisedat, punen e vetme dhe kufijte e MVP-se.
 - M1/M3: lista dhe detajet lexojne nga tabela lessons ne Supabase. Leximi nga API-ja u verifikua: gjashte mesime, perfshire Amplitude me formulen y = A sin(x). Ne shfletues u provua edhe filtri, qe shfaq vetem tri mesimet Calculus. M3 ketu eshte ekrani i pare i HARTA-s, jo Studio e plote.
@@ -67,6 +76,6 @@ Prova e pare deshtoi me 535 Authentication failed ne Auth Logs. Pas krijimit te 
 
 ## Hapi tjeter
 
-Per produktin: te provohen ne telefon refuzimi i lejes se mikrofonit, largimi nga ekrani dhe kalimi ne background; pastaj te shtohet kontrolli me anim dhe te provohet me studente nese eksperimenti e sqaron dallimin mes amplitudes dhe perseritjes.
+Per produktin: te provohen te tri sfidat me sensor ne telefon, refuzimi i lejeve, rikalibrimi, largimi nga ekrani dhe background; pastaj te provohet me studente nese eksperimenti e sqaron dallimin mes amplitudes dhe perseritjes.
 
 Per detyrat historike: prova me dy llogari ne dy telefona dhe check-off-et J5/J6 me prezence ne klase mbeten te pakonfirmuara. Provat e API-se dhe te shfletuesit nuk i zevendesojne keto.

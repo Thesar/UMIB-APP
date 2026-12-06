@@ -16,7 +16,7 @@ Future features will include:
 
 ## Current Version
 
-Scream Studio lets students change the amplitude of a sine graph with their voice or manual controls, try a small challenge, freeze the graph, and save their own explanation with the frozen formula. Audio is processed locally without recording files or uploads. Phone tilt is the next planned control.
+Scream Studio starts with free exploration using voice, phone tilt, or manual controls. Students then match three dashed target waves by holding each amplitude for three continuous seconds. The timer resets on drift, paused/stale input, a change of control, or backgrounding. They can save their own explanation with the frozen formula and completed-target count. Sound and motion are processed locally without recordings or uploads. See STUDIO.md for controls and device checks.
 
 See [STUDIO.md](STUDIO.md) for the experiment, platform input behavior, privacy, and verification steps.
 

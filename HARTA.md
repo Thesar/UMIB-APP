@@ -1,6 +1,6 @@
 # Harta e produktit - Screamulus
 
-Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me 06.12.2026 u ndertua iteracioni i pare i Studio-s per amplituden; kontrolli me anim mbetet i planifikuar.
+Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me 06.12.2026 Studio u zgjerua me eksplorim te lire, kontroll me anim dhe tri sfida me mbajtje te amplitudes per tre sekonda. Statusi i provave ne telefon shenohet ne PROGRES.md.
 
 [SHEMBUJ.md](SHEMBUJ.md) tregon si mund te lidhen shenimet e bisedave me vendimet per MVP-ne.
 
@@ -24,10 +24,10 @@ Lista e temave > Detaji i temes > Scream Studio > Rezultati.
 | --- | --- | --- | --- |
 | 1. Lista e temave | Kartat e mesimeve dhe filtri ekzistues. | Zgjedh nje teme, p.sh. Amplitude. | Detaji i temes. |
 | 2. Detaji i temes | Formula, shpjegimi i shkurter dhe, ne MVP, butoni "Provoje me ze" per temen e amplitudes. | Lexon shembullin dhe hap eksperimentin. | Scream Studio. |
-| 3. Scream Studio | Grafiku y = A sin(x), A nga 0 ne 3, mikrofoni, kontrollet manuale dhe sfida per afersisht dyfishin e lartesise. | Flet me ze normal ose ndryshon A me butona, pastaj zgjedh Freeze & reflect. | Rezultati. |
+| 3. Scream Studio | Eksplorim i grafikut y = A sin(x), A nga 0 ne 3, me ze, anim ose butona. Pastaj tri vale cak me A = 0.75, 2.25 dhe 1.5. | Krahason lartesi te ndryshme, pastaj perputh secilen vale brenda ±0.20 per tre sekonda pa nderprerje. | Rezultati pas tri sfidave; mund te ruhet edhe nje eksplorim i lire. |
 | 4. Rezultati | Grafiku i ngrire, nje pyetje per lartesine/perseritjen dhe nje fushe per shpjegimin e studentit. | Shkruan cfare ndryshoi, e ruan me formulen ne shenimet private, ose e provon perseri. | Studio ose detaji. |
 
-Lista, detajet dhe butoni i hyrjes ne Studio jane ne kodin aktual. Studio dhe rezultati jane dy hapa brenda routes /studio. Me ze ndryshon vetem amplituda; periudha e sinusit mbetet 2π. Nese mikrofoni mungon ose leja refuzohet, i njejti eksperiment funksionon me kontrolle manuale. Zeri nuk ruhet ne fajll dhe nuk ngarkohet ne server.
+Lista, detajet dhe butoni i hyrjes ne Studio jane ne kodin aktual. Eksplorimi, perputhja e valeve dhe rezultati jane hapa brenda routes /studio. Zeri, animi dhe butonat jane menyra alternative per te ndryshuar vetem amplituden; periudha e sinusit mbetet 2π. Animi kalibrohet duke mbajtur telefonin drejt dhe duke zgjedhur pozicionin qendror. Nese leja refuzohet ose sensori mungon, mbeten kontrollet manuale. Zeri dhe levizjet nuk ruhen ose ngarkohen ne server. Kohesi i sfides rifillon nga zero kur studenti largohet nga amplituda cak ose kur input-i nderpritet.
 
 Per detyren e Supabase (04.11.2026), lista dhe detajet lexohen nga databaza reale. Ne detaj shtohet nje shenim personal qe ruhet ne databaze me nje llogari guest dhe RLS sipas pronarit. Ky shenim sherben per te shpjeguar formulen ose per te mbajtur nje pyetje; nuk eshte ruajtje e performances se Studio-s. Prova ne telefon shenohet vecmas ne PROGRES.md.
 
@@ -58,10 +58,10 @@ Harta me lart pershkruan rrjedhen kryesore te te mesuarit. Projekti do te perfsh
 - Gjendjet ngarkim, bosh, gabim dhe sukses, bashke me sjelljen kur rrjeti, lejet ose AI nuk jane ne dispozicion.
 - APK per telefon, deklarim te perdorimit te AI, video dhe demonstrim sipas planit te semestrit.
 
-Backend-i per mesimet, llogarite guest dhe shenimet personale me RLS jane ndertuar per detyren e Supabase. Jane shtuar llogarite me email permes Brevo-s dhe Studio per amplituden me mikrofon/kontrolle manuale. Funksioni me AI, kontrolli me anim dhe APK-ja mbeten te planifikuara. Statusi i provave reale eshte ne PROGRES.md.
+Backend-i per mesimet, llogarite guest dhe shenimet personale me RLS jane ndertuar per detyren e Supabase. Jane shtuar llogarite me email permes Brevo-s dhe Studio per amplituden me mikrofon, anim, kontrolle manuale dhe sfida. Funksioni me AI dhe APK-ja mbeten te planifikuara. Statusi i provave reale eshte ne PROGRES.md.
 
 ## Si do ta provojme
 
 Ne telefon, studenti hap temen Amplitude, nis proven, ndryshon zerin dhe animin dhe e ndal. Me pas e pyetim cfare ndryshoi ne grafik dhe cfare e shkaktoi. Shenojme ku u bllokua dhe nese e shpjegoi lidhjen pa ndihmen tone.
 
-Prova e plote e te mesuarit me perdorues nuk eshte kryer ende. Me 06.12, ekipi raportoi se grafiku dhe A reagojne ndaj zerit ne telefon; kjo eshte prove funksionale, jo deshmi qe studenti e kuptoi amplituden. Kontrolli me anim provohet pasi te ndertohet si hap i vecante.
+Prova e plote e te mesuarit me perdorues nuk eshte kryer ende. Me 06.12, ekipi raportoi se grafiku dhe A reagojne ndaj zerit ne telefon dhe se animi eshte shume me i mire pas permiresimit te rrjedhshmerise. Keto jane prova funksionale, jo deshmi qe studenti e kuptoi amplituden. Provat e plota te sfidave dhe te lejeve/background ne telefon shenohen vecmas ne PROGRES.md.
