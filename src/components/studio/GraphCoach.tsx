@@ -56,10 +56,10 @@ function CoachResponse({ guide }: { guide: GuidedExplanation }) {
 
 const styles = StyleSheet.create({
   coach: { padding: 17, borderRadius: 20, backgroundColor: '#141F30', borderWidth: 1, borderColor: '#35535E', gap: 13 },
-  heading: { flexDirection: 'row', alignItems: 'center', gap: 9 }, title: { color: studio.text, fontSize: 19, fontWeight: '700' },
+  heading: { flexDirection: 'row', alignItems: 'center', gap: 9 }, title: { color: studio.text, fontSize: 19, fontWeight: '700', flex: 1 },
   badge: { color: studio.cyan, fontSize: 9, letterSpacing: 1.5, fontWeight: '700' }, body: { color: studio.muted, fontSize: 13, lineHeight: 22 },
   explain: { minHeight: 48, borderColor: '#477A81', borderWidth: 1, backgroundColor: '#17333B', borderRadius: 13, padding: 13, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10 },
-  explainText: { color: studio.cyan, fontSize: 13, fontWeight: '700' }, disabled: { opacity: 0.4 },
+  explainText: { color: studio.cyan, fontSize: 13, lineHeight: 20, fontWeight: '700', flexShrink: 1 }, disabled: { opacity: 0.4 },
   response: { gap: 12, borderTopColor: '#35535E', borderTopWidth: 1, paddingTop: 17 }, formula: { color: studio.cyan, fontSize: 19, fontWeight: '600' },
   label: { color: studio.purple, fontSize: 9, letterSpacing: 1.2, fontWeight: '700', marginTop: 6 },
   prediction: { paddingTop: 14, gap: 12, borderTopColor: studio.border, borderTopWidth: 1 }, question: { color: studio.text, fontSize: 18, fontWeight: '700' },

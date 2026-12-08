@@ -2,6 +2,14 @@
 
 Perditesuar: 08.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Vazhdimi: ekrane te vogla dhe hyrja Explore - 08.12.2026
+
+- Agjenti zevendesoi ekranin e vjeter te shembullit Expo te /explore me ridrejtim te /studio. Lidhjet e vjetra tani hapin eksperimentin e Screamulus ne gjuhen e zgjedhur.
+- Header-i dhe filtrat ne faqen kryesore mund te kalojne ne rresht te ri. Teksti i butonave ne Studio, rezultat, trajner dhe hyrjen nga mesimi mund te mbeshtillet pa e shtyre ikonen jashte butonit.
+- Ne shfletues 320 × 740, me shqipen e ruajtur: faqja kryesore, ridrejtimi Explore, te tri sfidat manuale me mbajtje 3-sekondeshe, rezultati, udhezuesi, mesimi Amplitude dhe hyrja ne llogari funksionuan. Matja e kufijve te butonave, lidhjeve dhe fushave nuk gjeti kontrolle jashte gjeresise se ekranit ne ekranet e kontrolluara. Butoni perfundimtar i sfides u shfaq ne dy rreshta. Console e fundit nuk kishte gabime ose paralajmerime.
+- Preview fillimisht pati gabimin Metro "Requiring unknown module 939". U ndal vetem procesi i ketij projekti dhe u rinis me --clear; pas rindertimit serveri dha HTTP 200 dhe aplikacioni u hap. Nuk u ndryshuan versionet e paketave apo databaza.
+- Typecheck, lint dhe 21 testet ekzistuese kaluan. Nuk u shtuan teste per CSS/stile te thjeshta. Prova fizike e teksteve ne Expo Go mbetet per ekipin; keto jane prova shfletuesi.
+
 ## Shqip/anglisht dhe feedback i pergjigjeve - 08.12.2026
 
 - Agjenti ndau gjendjen e pergjigjeve nga teksti i perkthyer: pergjigjja e gabuar ne pyetjen e grafikut dhe ne parashikimin numerik tani shfaqet me te kuqe dhe ×; e sakta ka cyan dhe checkmark.

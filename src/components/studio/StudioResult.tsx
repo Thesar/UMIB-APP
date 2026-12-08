@@ -122,9 +122,9 @@ const styles = StyleSheet.create({
   input: { minHeight: 135, padding: 16, backgroundColor: studio.panel, borderColor: studio.border, borderWidth: 1, borderRadius: 16, fontSize: 16, lineHeight: 24, color: studio.text },
   counter: { color: studio.faint, fontSize: 11, textAlign: 'right' },
   save: { backgroundColor: studio.cyan, minHeight: 54, borderRadius: 16, padding: 17, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14 },
-  saveText: { color: studio.background, fontSize: 14, fontWeight: '800' }, disabled: { opacity: 0.45 },
+  saveText: { color: studio.background, fontSize: 14, lineHeight: 21, fontWeight: '800', flexShrink: 1 }, disabled: { opacity: 0.45 },
   message: { color: studio.purple, fontSize: 13, lineHeight: 21 },
   again: { borderWidth: 1, borderColor: '#5B4D87', borderRadius: 16, minHeight: 54, padding: 17, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14 },
-  againText: { color: studio.purple, fontSize: 14, fontWeight: '700' },
+  againText: { color: studio.purple, fontSize: 14, lineHeight: 21, fontWeight: '700', flexShrink: 1 },
   link: { padding: 12, color: studio.muted, textAlign: 'center', fontSize: 13, lineHeight: 22 },
 });

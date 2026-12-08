@@ -118,6 +118,6 @@ const styles = StyleSheet.create({
   holdPanel: { padding: 16, gap: 12, backgroundColor: '#191F29', borderWidth: 1, borderColor: '#3A4940', borderRadius: 18 }, heldPanel: { backgroundColor: '#172B26', borderColor: studio.cyan },
   holdHeader: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 7 }, holdTitle: { color: studio.lime, fontSize: 14, fontWeight: '700' }, seconds: { color: studio.text, fontSize: 13, fontVariant: ['tabular-nums'] },
   track: { height: 7, borderRadius: 4, backgroundColor: '#303A40', overflow: 'hidden' }, fill: { height: '100%', backgroundColor: studio.lime, borderRadius: 4 },
-  primary: { backgroundColor: studio.cyan, borderRadius: 16, minHeight: 54, padding: 17, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 }, primaryText: { color: studio.background, fontSize: 14, fontWeight: '800' },
+  primary: { backgroundColor: studio.cyan, borderRadius: 16, minHeight: 54, padding: 17, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 }, primaryText: { color: studio.background, fontSize: 14, lineHeight: 21, fontWeight: '800', flexShrink: 1 },
   secondary: { minHeight: 48, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: studio.border, borderRadius: 15, padding: 12 }, secondaryText: { color: studio.purple, fontSize: 13, fontWeight: '600' }, disabled: { opacity: 0.4 }, footnote: { color: studio.faint, fontSize: 11, lineHeight: 18, textAlign: 'center' },
 });

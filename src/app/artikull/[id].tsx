@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   studioTitle: { color: studio.text, fontSize: 23, lineHeight: 30, fontWeight: '700' },
   studioCopy: { color: studio.muted, fontSize: 13, lineHeight: 22 },
   studioButton: { padding: 16, backgroundColor: studio.cyan, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  studioButtonText: { color: studio.background, fontSize: 13, fontWeight: '700' },
+  studioButtonText: { color: studio.background, fontSize: 13, lineHeight: 20, fontWeight: '700', flexShrink: 1 },
   container: {
     flex: 1,
     padding: 24,

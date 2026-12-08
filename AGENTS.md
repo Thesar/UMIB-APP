@@ -10,6 +10,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - The user expanded Studio on 06.12.2026 to sin, cos, tan, cot, sec, and csc. A is amplitude only for bounded sin/cos; call it vertical scale for the other functions, which are unbounded. Camera graph recognition, generated sound, social features, payments, and interactive calculus are outside the MVP.
 - On 08.12.2026 the user chose to avoid AI API costs. The result now has an offline guided graph coach: exact math, reflection hints, and one numeric prediction. It is deterministic, not generative AI; the semester's server-side AI feature remains planned.
 - English/Albanian UI uses LanguageProvider and src/i18n/messages.ts. The SQ/EN header switch persists locally; translate product copy at render time, including coach guidance and friendly errors. Keep quiz IDs, math, database category comparisons, and owner identity independent of language. Never translate a student's own note text; saved experiment metadata retains its original format. Unknown remote lesson text stays as received, and a failed read must still show failure/retry. Incorrect quiz/prediction feedback is red with an ×; correct feedback uses cyan and a checkmark.
+- The legacy /explore route redirects to /studio. Keep translated controls usable on narrow phones: allow navigation rows and long button labels to wrap without clipping icons.
 
 ## Current Supabase assignment
 
