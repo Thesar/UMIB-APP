@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 
 import { Link, useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
@@ -11,6 +12,7 @@ import { studio } from '@/constants/studio-theme';
 import { useRemoteData } from "../../hooks/use-remote-data";
 
 export default function LessonDetails() {
+  const { t } = useLanguage();
   const { id } = useLocalSearchParams<{ id: string | string[] }>();
   const lessonId = Array.isArray(id) ? id[0] : id;
   const loadLesson = useCallback(
@@ -23,12 +25,12 @@ export default function LessonDetails() {
     return (
       <View style={styles.container}>
         <DataState
-          title={loading ? "Loading lesson…" : "Lesson unavailable"}
+          title={loading ? t("Loading lesson…") : t("Lesson unavailable")}
           message={error ?? undefined}
           loading={loading}
           onRetry={loading ? undefined : retry}
         />
-        <Link href="/" dismissTo style={styles.back}>Back to lessons</Link>
+        <Link href="/" dismissTo style={styles.back}>{t("Back to lessons")}</Link>
       </View>
     );
   }
@@ -36,9 +38,9 @@ export default function LessonDetails() {
   if (!lesson) {
     return (
       <View style={styles.container}>
-        <Text style={styles.title}>Lesson not found.</Text>
+        <Text style={styles.title}>{t("Lesson not found.")}</Text>
         <Link href="/" dismissTo style={styles.back}>
-          Back to lessons
+          {t("Back to lessons")}
         </Link>
       </View>
     );
@@ -46,31 +48,31 @@ export default function LessonDetails() {
 
   return (
     <ScrollView style={styles.container} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-      <Text style={styles.category}>{lesson.category}</Text>
+      <Text style={styles.category}>{t(lesson.category)}</Text>
 
-      <Text style={styles.title}>{lesson.title}</Text>
+      <Text style={styles.title}>{t(lesson.title)}</Text>
 
       <View style={styles.formulaBox}>
         <Text style={styles.formula}>{lesson.formula}</Text>
       </View>
 
-      <Text style={styles.heading}>What does it mean?</Text>
+      <Text style={styles.heading}>{t("What does it mean?")}</Text>
 
       <Text style={styles.description}>
-        {lesson.explanation}
+        {t(lesson.explanation)}
       </Text>
 
       {lesson.id === 's2' ? <View style={styles.studioCard}>
-        <Text style={styles.studioKicker}>TAKE THE IDEA FOR A SPIN</Text>
-        <Text style={styles.studioTitle}>Feel what amplitude means.</Text>
-        <Text style={styles.studioCopy}>Explore six trigonometric graphs with voice or phone tilt, then match a target for three seconds.</Text>
-        <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.studioButton}><Text style={styles.studioButtonText}>Try it in Scream Studio</Text><StudioIcon kind="arrow" size={20} /></Pressable></Link>
+        <Text style={styles.studioKicker}>{t("TAKE THE IDEA FOR A SPIN")}</Text>
+        <Text style={styles.studioTitle}>{t("Feel what amplitude means.")}</Text>
+        <Text style={styles.studioCopy}>{t("Explore six trigonometric graphs with voice or phone tilt, then match a target for three seconds.")}</Text>
+        <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.studioButton}><Text style={styles.studioButtonText}>{t("Try it in Scream Studio")}</Text><StudioIcon kind="arrow" size={20} /></Pressable></Link>
       </View> : null}
 
       <StudyNotes key={lesson.id} lessonId={lesson.id} />
 
       <Link href="/" dismissTo style={styles.back}>
-        ← Back to lessons
+        {t("← Back to lessons")}
       </Link>
     </ScrollView>
   );

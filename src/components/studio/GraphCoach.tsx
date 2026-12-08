@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -10,44 +11,46 @@ import type { ExperimentSnapshot } from '@/lib/wave-math';
 import StudioIcon from './StudioIcon';
 
 export default function GraphCoach({ snapshot, reflection }: { snapshot: ExperimentSnapshot; reflection: string }) {
-  const [result, setResult] = useState<{ input: string; guide: GuidedExplanation } | null>(null);
+  const { t, language } = useLanguage();
+  const [requested, setRequested] = useState<string | null>(null);
   const input = reflection.trim();
-  const current = result?.input === input ? result : null;
+  const current = requested === input ? explainExperiment(snapshot, input, functionInfo(snapshot.functionId), language) : null;
   return <View style={styles.coach}>
-    <View style={styles.heading}><StudioIcon kind="wave" color={studio.cyan} size={23} /><Text style={styles.title}>Your graph coach</Text></View>
-    <Text style={styles.badge}>GUIDED · WORKS OFFLINE</Text>
-    <Text style={styles.body}>Write what you noticed above, then get an explanation of this exact graph and a question to try.</Text>
+    <View style={styles.heading}><StudioIcon kind="wave" color={studio.cyan} size={23} /><Text style={styles.title}>{t("Your graph coach")}</Text></View>
+    <Text style={styles.badge}>{t("GUIDED · WORKS OFFLINE")}</Text>
+    <Text style={styles.body}>{t("Write what you noticed above, then get an explanation of this exact graph and a question to try.")}</Text>
     <Pressable accessibilityRole="button" disabled={!input} accessibilityState={{ disabled: !input }}
-      onPress={() => setResult({ input, guide: explainExperiment(snapshot, input, functionInfo(snapshot.functionId)) })}
+      onPress={() => setRequested(input)}
       style={[styles.explain, !input && styles.disabled]}>
-      <Text style={styles.explainText}>{current ? 'Explain my graph again' : 'Explain my graph'}</Text><StudioIcon kind="arrow" color={studio.cyan} size={20} />
+      <Text style={styles.explainText}>{current ? t("Explain my graph again") : t("Explain my graph")}</Text><StudioIcon kind="arrow" color={studio.cyan} size={20} />
     </Pressable>
-    {result && !current ? <Text style={styles.caption}>Your reflection changed. Get updated guidance when you’re ready.</Text> : null}
-    {current ? <CoachResponse key={current.input} guide={current.guide} /> : null}
+    {requested !== null && !current ? <Text style={styles.caption}>{t("Your reflection changed. Get updated guidance when you’re ready.")}</Text> : null}
+    {current ? <CoachResponse key={requested} guide={current} /> : null}
   </View>;
 }
 
 function CoachResponse({ guide }: { guide: GuidedExplanation }) {
+  const { t } = useLanguage();
   const [prediction, setPrediction] = useState('');
   const [checked, setChecked] = useState<ReturnType<typeof checkPrediction> | null>(null);
   return <View style={styles.response}>
     <Text style={styles.formula}>{guide.formula}</Text>
-    <Text style={styles.label}>WHAT YOUR GRAPH SHOWS</Text><Text style={styles.body}>{guide.explanation}</Text>
-    <Text style={styles.label}>BUILD ON YOUR REFLECTION</Text><Text style={styles.body}>{guide.reflectionHint}</Text>
+    <Text style={styles.label}>{t("WHAT YOUR GRAPH SHOWS")}</Text><Text style={styles.body}>{guide.explanation}</Text>
+    <Text style={styles.label}>{t("BUILD ON YOUR REFLECTION")}</Text><Text style={styles.body}>{guide.reflectionHint}</Text>
     <View style={styles.prediction}>
-      <Text style={styles.question}>One to try</Text><Text style={styles.body}>{guide.prediction.question}</Text>
-      <TextInput accessibilityLabel="My predicted y value" keyboardType="decimal-pad" value={prediction} maxLength={20}
-        onChangeText={(value) => { setPrediction(value); setChecked(null); }} placeholder="Your y-value" placeholderTextColor={studio.faint} style={styles.input} />
+      <Text style={styles.question}>{t("One to try")}</Text><Text style={styles.body}>{guide.prediction.question}</Text>
+      <TextInput accessibilityLabel={t("My predicted y value")} keyboardType="decimal-pad" value={prediction} maxLength={20}
+        onChangeText={(value) => { setPrediction(value); setChecked(null); }} placeholder={t("Your y-value")} placeholderTextColor={studio.faint} style={styles.input} />
       <Pressable accessibilityRole="button" disabled={!prediction.trim()} accessibilityState={{ disabled: !prediction.trim() }}
         onPress={() => setChecked(checkPrediction(prediction, guide.prediction.expected))} style={[styles.check, !prediction.trim() && styles.disabled]}>
-        <Text style={styles.checkText}>Check my prediction</Text>
+        <Text style={styles.checkText}>{t("Check my prediction")}</Text>
       </Pressable>
-      {checked ? <View accessibilityLiveRegion="polite" style={styles.feedback}>
-        <Text style={styles.feedbackTitle}>{checked === 'correct' ? 'That matches the formula.' : checked === 'invalid' || checked === 'empty' ? 'Enter a number for y.' : 'Try the multiplication once more.'}</Text>
+      {checked ? <View accessibilityLiveRegion="polite" style={[styles.feedback, checked !== 'correct' && styles.incorrect]}>
+        <View style={styles.feedbackHeading}><StudioIcon kind={checked === 'correct' ? 'check' : 'cross'} color={checked === 'correct' ? studio.cyan : studio.error} size={20} /><Text style={[styles.feedbackTitle, checked !== 'correct' && styles.errorText]}>{checked === 'correct' ? t("That matches the formula.") : checked === 'invalid' || checked === 'empty' ? t("Enter a number for y.") : t('Not quite. Try the multiplication once more.')}</Text></View>
         {checked === 'correct' || checked === 'retry' ? <Text style={styles.body}>{guide.prediction.explanation}</Text> : null}
       </View> : null}
     </View>
-    <Text style={styles.caption}>Guided hints help you revise your own words. Your reflection is saved only when you tap Save.</Text>
+    <Text style={styles.caption}>{t("Guided hints help you revise your own words. Your reflection is saved only when you tap Save.")}</Text>
   </View>;
 }
 
@@ -62,5 +65,8 @@ const styles = StyleSheet.create({
   prediction: { paddingTop: 14, gap: 12, borderTopColor: studio.border, borderTopWidth: 1 }, question: { color: studio.text, fontSize: 18, fontWeight: '700' },
   input: { minHeight: 48, padding: 13, borderColor: '#52647B', borderWidth: 1, borderRadius: 12, backgroundColor: studio.background, color: studio.text, fontSize: 17 },
   check: { minHeight: 46, backgroundColor: studio.cyan, padding: 13, alignItems: 'center', justifyContent: 'center', borderRadius: 12 }, checkText: { color: studio.background, fontSize: 13, fontWeight: '700' },
-  feedback: { gap: 6 }, feedbackTitle: { color: studio.cyan, fontSize: 14, fontWeight: '700' }, caption: { color: studio.faint, fontSize: 11, lineHeight: 18 },
+  feedback: { gap: 8, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: '#285057', backgroundColor: '#122B30' },
+  feedbackHeading: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  incorrect: { borderColor: studio.errorBorder, backgroundColor: studio.errorPanel }, errorText: { color: studio.error },
+  feedbackTitle: { color: studio.cyan, fontSize: 14, fontWeight: '700', flex: 1 }, caption: { color: studio.faint, fontSize: 11, lineHeight: 18 },
 });

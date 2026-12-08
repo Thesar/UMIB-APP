@@ -9,6 +9,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Flow: lesson list > lesson details > Scream Studio > result. Studio now has free exploration with voice, phone tilt, or manual amplitude; three target waves held for three seconds each; a frozen graph; and private written reflections. Physical tilt verification is recorded separately in PROGRES.md.
 - The user expanded Studio on 06.12.2026 to sin, cos, tan, cot, sec, and csc. A is amplitude only for bounded sin/cos; call it vertical scale for the other functions, which are unbounded. Camera graph recognition, generated sound, social features, payments, and interactive calculus are outside the MVP.
 - On 08.12.2026 the user chose to avoid AI API costs. The result now has an offline guided graph coach: exact math, reflection hints, and one numeric prediction. It is deterministic, not generative AI; the semester's server-side AI feature remains planned.
+- English/Albanian UI uses LanguageProvider and src/i18n/messages.ts. The SQ/EN header switch persists locally; translate product copy at render time, including coach guidance and friendly errors. Keep quiz IDs, math, database category comparisons, and owner identity independent of language. Never translate a student's own note text; saved experiment metadata retains its original format. Unknown remote lesson text stays as received, and a failed read must still show failure/retry. Incorrect quiz/prediction feedback is red with an ×; correct feedback uses cyan and a checkmark.
 
 ## Current Supabase assignment
 
@@ -41,6 +42,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Editing the reflection hides previous guidance. A saved reflection contains the student's own words, not generated coach text. Cloud save stays explicit and must be confirmed by Supabase.
 - Local drafts and coaching remain usable without Supabase. Create a guest only on Save through the shared auth queue; only a verified first anonymous session may adopt an unowned draft. Changing or signing out of an existing owner clears the reflection/coach UI, and saving checks the initiating owner again. Cancel pending UI work on unmount.
 - Run node --test scripts/wave-math.test.mjs scripts/graph-coach.test.mjs for changes to the coach, prediction checks, reflection ownership, or note format, plus lint and typecheck.
+- Include scripts/language.test.mjs when changing translations or bilingual coach explanations.
 
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 

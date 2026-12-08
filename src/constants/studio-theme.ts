@@ -1,4 +1,7 @@
 export const studio = {
+  error: '#FF939E',
+  errorPanel: '#321D2A',
+  errorBorder: '#B34E60',
   background: '#090E1B',
   panel: '#111A2B',
   panelRaised: '#182238',

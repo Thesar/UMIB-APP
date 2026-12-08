@@ -1,9 +1,11 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AccountBanner from '@/components/AccountBanner';
+import LanguageSwitch from '@/components/LanguageSwitch';
 import DataState from '@/components/DataState';
 import Karta from '@/components/Karta';
 import BrandMark from '@/components/studio/BrandMark';
@@ -15,6 +17,7 @@ import { useRemoteData } from '@/hooks/use-remote-data';
 import { useAuth } from '@/providers/AuthProvider';
 
 export default function HomeScreen() {
+  const { t } = useLanguage();
   const [calculusOnly, setCalculusOnly] = useState(false);
   const { user } = useAuth();
   const { data: lessons, loading, error, retry } = useRemoteData(listLessons);
@@ -23,33 +26,34 @@ export default function HomeScreen() {
     <FlatList data={visibleLessons ?? []} keyExtractor={(item) => item.id}
       contentContainerStyle={styles.content} refreshing={loading} onRefresh={retry}
       ListHeaderComponent={<>
-        <View style={styles.navigation}><BrandMark /><Link href="/account" asChild><Pressable accessibilityRole="link" style={styles.account}><Text style={styles.accountText}>{user && !user.is_anonymous ? 'Account' : 'Sign in'}</Text></Pressable></Link></View>
+        <View style={styles.navigation}><BrandMark /><View style={styles.headerActions}><LanguageSwitch /><Link href="/account" asChild><Pressable accessibilityRole="link" style={styles.account}><Text style={styles.accountText}>{user && !user.is_anonymous ? t("Account") : t("Sign in")}</Text></Pressable></Link></View></View>
         <View style={styles.intro}>
-          <Text style={styles.kicker}>A LITTLE NOISE. A LOT OF CLARITY.</Text>
-          <Text style={styles.title}>Mathematics,{'\n'}<Text style={styles.titleAccent}>but louder.</Text></Text>
-          <Text style={styles.subtitle}>Give a graph your voice.{'\n'}Discover the math behind its shape.</Text>
+          <Text style={styles.kicker}>{t("A LITTLE NOISE. A LOT OF CLARITY.")}</Text>
+          <Text style={styles.title}>{t("Mathematics,")}{'\n'}<Text style={styles.titleAccent}>{t("but louder.")}</Text></Text>
+          <Text style={styles.subtitle}>{t("Give a graph your voice.")}{'\n'}{t("Discover the math behind its shape.")}</Text>
         </View>
         <View style={styles.hero}>
-          <View style={styles.heroTop}><Text style={styles.heroTag}>SCREAM STUDIO</Text><View style={styles.newTag}><View style={styles.newDot} /><Text style={styles.newText}>READY TO TRY</Text></View></View>
+          <View style={styles.heroTop}><Text style={styles.heroTag}>SCREAM STUDIO</Text><View style={styles.newTag}><View style={styles.newDot} /><Text style={styles.newText}>{t("READY TO TRY")}</Text></View></View>
           <WaveGraph amplitude={1.85} compact />
-          <View style={styles.heroText}><Text style={styles.heroTitle}>Speak. Tilt. Understand.</Text><Text style={styles.heroDescription}>Explore sine, cosine, tangent and their reciprocals. Match a target graph and hold it for three seconds.</Text></View>
-          <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.primaryText}>Enter Scream Studio</Text><StudioIcon kind="arrow" size={21} /></Pressable></Link>
-          <Text style={styles.heroFoot}>TRIG LAB  /  VOICE + TILT + TARGETS</Text>
+          <View style={styles.heroText}><Text style={styles.heroTitle}>{t("Speak. Tilt. Understand.")}</Text><Text style={styles.heroDescription}>{t("Explore sine, cosine, tangent and their reciprocals. Match a target graph and hold it for three seconds.")}</Text></View>
+          <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.primaryText}>{t("Enter Scream Studio")}</Text><StudioIcon kind="arrow" size={21} /></Pressable></Link>
+          <Text style={styles.heroFoot}>{t('TRIG LAB  /  VOICE + TILT + TARGETS')}</Text>
         </View>
-        <View style={styles.notebookStrip}><View style={styles.notebookIcon}><StudioIcon kind="wave" size={20} color={studio.purple} /></View><Text style={styles.notebookText}>Try a wave. Find the connection.{'\n'}<Text style={styles.notebookMuted}>Keep what you learn in your private notes.</Text></Text></View>
-        <View style={styles.libraryHeading}><View><Text style={styles.kicker}>THE IDEAS BEHIND THE WAVES</Text><Text style={styles.libraryTitle}>Explore the lessons</Text></View>{lessons ? <Text style={styles.count}>{lessons.length} lessons</Text> : null}</View>
+        <View style={styles.notebookStrip}><View style={styles.notebookIcon}><StudioIcon kind="wave" size={20} color={studio.purple} /></View><Text style={styles.notebookText}>{t("Try a wave. Find the connection.")}{'\n'}<Text style={styles.notebookMuted}>{t("Keep what you learn in your private notes.")}</Text></Text></View>
+        <View style={styles.libraryHeading}><View style={{ flex: 1 }}><Text style={styles.kicker}>{t("THE IDEAS BEHIND THE WAVES")}</Text><Text style={styles.libraryTitle}>{t("Explore the lessons")}</Text></View>{lessons ? <Text style={styles.count}>{t('{count} lessons', { count: lessons.length })}</Text> : null}</View>
         <View style={styles.filters}>
-          <Pressable accessibilityRole="button" aria-pressed={!calculusOnly} accessibilityState={{ selected: !calculusOnly }} onPress={() => setCalculusOnly(false)} style={[styles.filter, !calculusOnly && styles.filterActive]}><Text style={[styles.filterText, !calculusOnly && styles.filterTextActive]}>All lessons</Text></Pressable>
-          <Pressable accessibilityRole="button" aria-pressed={calculusOnly} accessibilityState={{ selected: calculusOnly }} onPress={() => setCalculusOnly(true)} style={[styles.filter, calculusOnly && styles.filterActive]}><Text style={[styles.filterText, calculusOnly && styles.filterTextActive]}>Calculus</Text></Pressable>
+          <Pressable accessibilityRole="button" aria-pressed={!calculusOnly} accessibilityState={{ selected: !calculusOnly }} onPress={() => setCalculusOnly(false)} style={[styles.filter, !calculusOnly && styles.filterActive]}><Text style={[styles.filterText, !calculusOnly && styles.filterTextActive]}>{t("All lessons")}</Text></Pressable>
+          <Pressable accessibilityRole="button" aria-pressed={calculusOnly} accessibilityState={{ selected: calculusOnly }} onPress={() => setCalculusOnly(true)} style={[styles.filter, calculusOnly && styles.filterActive]}><Text style={[styles.filterText, calculusOnly && styles.filterTextActive]}>{t("Calculus")}</Text></Pressable>
         </View>
       </>}
-      ListEmptyComponent={<DataState title={loading ? 'Loading lessons…' : error ? 'Lessons unavailable' : 'No lessons yet'} message={error ?? (!loading ? 'Try another filter or refresh the list.' : undefined)} loading={loading} onRetry={loading ? undefined : retry} />}
-      ListFooterComponent={<View style={styles.footer}><AccountBanner /><Text style={styles.footerText}>MAKE A LITTLE NOISE. LEARN SOMETHING REAL.</Text></View>}
+      ListEmptyComponent={<DataState title={loading ? t("Loading lessons…") : error ? t("Lessons unavailable") : t("No lessons yet")} message={error ?? (!loading ? t("Try another filter or refresh the list.") : undefined)} loading={loading} onRetry={loading ? undefined : retry} />}
+      ListFooterComponent={<View style={styles.footer}><AccountBanner /><Text style={styles.footerText}>{t("MAKE A LITTLE NOISE. LEARN SOMETHING REAL.")}</Text></View>}
       renderItem={({ item, index }) => <Link href={{ pathname: '/artikull/[id]', params: { id: item.id } }} asChild><Pressable accessibilityRole="link"><Karta title={item.title} category={item.category} summary={item.summary} order={index + 1} /></Pressable></Link>} />
   </SafeAreaView>;
 }
 
 const styles = StyleSheet.create({
+  headerActions: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   page: { flex: 1, backgroundColor: studio.background },
   content: { padding: 20, paddingTop: 26, paddingBottom: 45, maxWidth: 720, width: '100%', alignSelf: 'center' },
   navigation: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingBottom: 30 },

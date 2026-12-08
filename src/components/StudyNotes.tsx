@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { useCallback, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -9,15 +10,18 @@ import { Link } from 'expo-router';
 import DataState from './DataState';
 
 export default function StudyNotes({ lessonId }: { lessonId: string }) {
+  const { t } = useLanguage();
   const { user, loading, error } = useAuth();
   if (loading || error) {
-    return <DataState title={loading ? 'Loading your session…' : 'Session unavailable'} message={error ?? undefined} loading={loading} />;
+    return <DataState title={loading ? t("Loading your session…") : t("Session unavailable")} message={error ?? undefined} loading={loading} />;
   }
   // A different owner gets fresh component state: no old notes or draft leak.
   return <StudyNotesForm key={`${lessonId}:${user?.id ?? 'visitor'}`} lessonId={lessonId} isGuest={!user || !!user.is_anonymous} userId={user?.id} />;
 }
 
 function StudyNotesForm({ lessonId, isGuest, userId }: { lessonId: string; isGuest: boolean; userId?: string }) {
+  const { t, language } = useLanguage();
+  const dateLocale = language === 'sq' && Intl.DateTimeFormat.supportedLocalesOf(['sq-AL']).length ? 'sq-AL' : 'en-GB';
   const sessionReady = !!userId;
   const [body, setBody] = useState('');
   const [saving, setSaving] = useState(false);
@@ -50,15 +54,15 @@ function StudyNotesForm({ lessonId, isGuest, userId }: { lessonId: string; isGue
 
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>My study notes</Text>
+      <Text style={styles.heading}>{t("My study notes")}</Text>
       <Text style={styles.help}>
-        Explain the formula in your own words, or write a question to revisit.
-        {isGuest ? ' Guest notes stay on this device’s temporary account. Clearing app data loses access.' : ' Your private notes are connected to your account and available on your other devices.'}
+        {t("Explain the formula in your own words, or write a question to revisit.")}
+        {isGuest ? ' ' + t("Guest notes stay on this device’s temporary account. Clearing app data loses access.") : ' ' + t("Your private notes are connected to your account and available on your other devices.")}
       </Text>
-      {isGuest ? <Link href={{ pathname: '/account', params: { mode: 'signup' } }} style={styles.link}>Create an account to keep these notes</Link> : null}
+      {isGuest ? <Link href={{ pathname: '/account', params: { mode: 'signup' } }} style={styles.link}>{t("Create an account to keep these notes")}</Link> : null}
       <TextInput
-        accessibilityLabel="Study note"
-        placeholder="What did you learn about this graph?"
+        accessibilityLabel={t("Study note")}
+        placeholder={t("What did you learn about this graph?")}
         placeholderTextColor="#94a3b8"
         value={body}
         onChangeText={(text) => { setBody(text); setMessage(null); }}
@@ -76,14 +80,14 @@ function StudyNotesForm({ lessonId, isGuest, userId }: { lessonId: string; isGue
         onPress={saveNote}
         style={[styles.button, (saving || !body.trim() || !sessionReady) && styles.disabled]}
       >
-        <Text style={styles.buttonText}>{saving ? 'Saving…' : 'Save note'}</Text>
+        <Text style={styles.buttonText}>{saving ? t("Saving…") : t("Save note")}</Text>
       </Pressable>
-      {message ? <Text accessibilityLiveRegion="polite" style={styles.status}>{message}</Text> : null}
+      {message ? <Text accessibilityLiveRegion="polite" style={styles.status}>{t(message)}</Text> : null}
 
-      <Text style={styles.subheading}>Your latest 20 notes</Text>
+      <Text style={styles.subheading}>{t("Your latest 20 notes")}</Text>
       {loading || error ? (
         <DataState
-          title={loading ? 'Loading your notes…' : 'Notes unavailable'}
+          title={loading ? t("Loading your notes…") : t("Notes unavailable")}
           message={error ?? undefined}
           loading={loading}
           onRetry={loading ? undefined : retry}
@@ -92,13 +96,13 @@ function StudyNotesForm({ lessonId, isGuest, userId }: { lessonId: string; isGue
         notes.map((note) => (
           <View key={note.id} style={styles.note}>
             <Text style={styles.noteBody}>{note.body}</Text>
-            <Text style={styles.date}>{new Date(note.created_at).toLocaleString()}</Text>
+            <Text style={styles.date}>{new Date(note.created_at).toLocaleString(dateLocale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })}</Text>
           </View>
         ))
-      ) : <Text style={styles.help}>No notes yet. Save your first thought above.</Text>}
+      ) : <Text style={styles.help}>{t("No notes yet. Save your first thought above.")}</Text>}
       {!loading ? (
         <Pressable accessibilityRole="button" onPress={retry} style={styles.refresh}>
-          <Text style={styles.link}>Refresh notes</Text>
+          <Text style={styles.link}>{t("Refresh notes")}</Text>
         </Pressable>
       ) : null}
     </View>

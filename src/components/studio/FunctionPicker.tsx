@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { studio } from '@/constants/studio-theme';
@@ -5,14 +6,15 @@ import { functionInfo, TRIG_FUNCTIONS } from '@/lib/wave-math';
 import type { TrigFunction } from '@/lib/wave-math';
 
 export default function FunctionPicker({ value, onChange }: { value: TrigFunction; onChange: (value: TrigFunction) => void }) {
+  const { t } = useLanguage();
   const info = functionInfo(value);
   return <View style={styles.picker}>
-    <Text style={styles.label}>CHOOSE YOUR FUNCTION</Text>
-    <View style={styles.choices}>{TRIG_FUNCTIONS.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`Explore ${item.name.toLowerCase()}`}
+    <Text style={styles.label}>{t("CHOOSE YOUR FUNCTION")}</Text>
+    <View style={styles.choices}>{TRIG_FUNCTIONS.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={t('Explore {function}', { function: t(item.name) })}
       aria-pressed={value === item.id} accessibilityState={{ selected: value === item.id }} onPress={() => onChange(item.id)} style={[styles.choice, value === item.id && styles.selected]}>
       <Text style={[styles.choiceText, value === item.id && styles.selectedText]}>{item.label}</Text>
     </Pressable>)}</View>
-    <Text style={styles.description}>{info.description}</Text>
+    <Text style={styles.description}>{t(info.description)}</Text>
   </View>;
 }
 const styles = StyleSheet.create({

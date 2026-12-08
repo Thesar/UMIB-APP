@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 
 import { View, Text, StyleSheet } from "react-native";
 import { studio } from '@/constants/studio-theme';
@@ -15,12 +16,13 @@ export default function Karta({
   summary,
   order = 1,
 }: Props) {
+  const { t } = useLanguage();
   return (
     <View style={styles.card}>
-      <View style={styles.top}><Text style={styles.category}>{category}</Text><Text style={styles.number}>{String(order).padStart(2, '0')}</Text></View>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.summary}>{summary}</Text>
-      <Text style={styles.link}>Explore the idea  ↗</Text>
+      <View style={styles.top}><Text style={styles.category}>{t(category)}</Text><Text style={styles.number}>{String(order).padStart(2, '0')}</Text></View>
+      <Text style={styles.title}>{t(title)}</Text>
+      <Text style={styles.summary}>{t(summary)}</Text>
+      <Text style={styles.link}>{t('Explore the idea  ↗')}</Text>
     </View>
   );
 }

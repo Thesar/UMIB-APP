@@ -2,6 +2,14 @@
 
 Perditesuar: 08.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Shqip/anglisht dhe feedback i pergjigjeve - 08.12.2026
+
+- Agjenti ndau gjendjen e pergjigjeve nga teksti i perkthyer: pergjigjja e gabuar ne pyetjen e grafikut dhe ne parashikimin numerik tani shfaqet me te kuqe dhe ×; e sakta ka cyan dhe checkmark.
+- U shtuan LanguageProvider, fjalori lokal shqip dhe butoni SQ/EN ne krye. Zgjedhja ruhet me AsyncStorage ekzistues, pa varesi te reja ose sherbim perkthimi. UI-ja e bibliotekes, gjashte mesimet ekzistuese, Studio, trajneri dhe ekranet e llogarise kane perkthim. Formulat, te dhenat e pronarit dhe filtrat e databazes nuk varen nga gjuha. Shenimet e studentit dhe metadata e ruajtur mbeten ne formatin origjinal. Tekst i ri i panjohur nga databaza mbetet siç merret; deshtimi i leximit mbetet gabim me riprovim.
+- Ne shfletues me pamje 390 × 844: shqipja mbeti pas reload-it; filtri Analize matematike shfaqi tri mesime reale; u hap mesimi Amplitude me shpjegimin shqip. Ne cot me A = 1.50 u verifikuan pergjigjja e gabuar e kuqe, pergjigjja e sakte cyan, udhezimi shqip dhe parashikimi i gabuar/sakte (perfshire presjen dhjetore). Nderrimi SQ/EN ruajti zgjedhjen, reflektimin dhe vleren e parashikimit.
+- Ruajtja e reflektimit shqip u konfirmua nga Supabase dhe teksti u rilexua i pandryshuar ne shenimet e Amplitude. U kontrolluan hyrja, regjistrimi, validimi i emailit te pavlefshem dhe ekrani i rikthimit te fjalekalimit ne shqip; nuk u dergua email prove dhe nuk u ndryshuan kredenciale. Console e shfletuesit nuk kishte gabime ose paralajmerime ne fund te proves.
+- Kontrollet: typecheck dhe lint kaluan; 21 teste kaluan per matematiken, coach-in, pronarin, perkthimet dhe parashikimet ne te dy gjuhet. Eksporti iOS/Hermes kaloi (1762 module); ky eshte bundle, jo build i nenshkruar ose prove ne pajisje. Prova fizike e ketij ndryshimi ne Expo Go mbetet hapi tjeter; prova e shfletuesit nuk eshte prove telefoni.
+
 ## Trajneri udhezues pa kosto API - 08.12.2026
 
 - Ekipi kerkoi trajnerin ne rezultat, pastaj zgjodhi te shmange kostot e API-se. U ndertua Your graph coach me etiketen GUIDED · WORKS OFFLINE: shpjegim i formules se ngrire, sugjerim per reflektimin dhe nje parashikim numerik me riprovim. Nuk u konfigurua ose thirr nje model AI dhe nuk ka API key/kosto API. Kerkesa e semestrit per AI nga serveri mbetet e planifikuar.

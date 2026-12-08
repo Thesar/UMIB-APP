@@ -6,10 +6,12 @@ import Svg, { Defs, LinearGradient, Line, Path, Stop, Text as SvgText } from 're
 import { studio } from '@/constants/studio-theme';
 import { asymptotes, clampAmplitude, functionInfo, graphPath } from '@/lib/wave-math';
 import type { TrigFunction } from '@/lib/wave-math';
+import { useLanguage } from '@/providers/LanguageProvider';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 function WaveGraph({ amplitude = 1, reference = false, targetAmplitude, compact = false, animate = false, functionId = 'sin' }: { amplitude?: number; reference?: boolean; targetAmplitude?: number; compact?: boolean; animate?: boolean; functionId?: TrigFunction }) {
+  const { t } = useLanguage();
   const info = functionInfo(functionId);
   const gradient = `wave${useId().replace(/:/g, '')}`;
   const displayed = useSharedValue(clampAmplitude(amplitude));
@@ -21,7 +23,7 @@ function WaveGraph({ amplitude = 1, reference = false, targetAmplitude, compact 
   const animatedProps = useAnimatedProps(() => ({ d: graphPath(displayed.get(), functionId) }));
   return (
     <View style={[styles.graph, compact && styles.compact]} accessible
-      accessibilityLabel={`${info.name} graph. ${info.bounded ? 'Amplitude' : 'Vertical scale'} ${clampAmplitude(amplitude).toFixed(2)}. Base period ${info.period}.${amplitude === 0 ? ' Flat wherever the function is defined.' : ''}${targetAmplitude !== undefined ? ` Target A ${targetAmplitude.toFixed(2)} shown as a dashed graph.` : ''}`}>
+      accessibilityLabel={t('{function} graph. {scale} {a}. Base period {period}.', { function: t(info.name), scale: t(info.bounded ? 'Amplitude' : 'Vertical scale'), a: clampAmplitude(amplitude).toFixed(2), period: info.period }) + (amplitude === 0 ? ' ' + t('Flat wherever the function is defined.') : '') + (targetAmplitude !== undefined ? ' ' + t('Target A {a} shown as a dashed graph.', { a: targetAmplitude.toFixed(2) }) : '')}>
       <Svg width="100%" height="100%" viewBox="0 0 400 256" preserveAspectRatio={compact ? 'none' : 'xMidYMid meet'}>
         <Defs><LinearGradient id={gradient} x1="0" y1="0" x2="1" y2="0">
           <Stop offset="0" stopColor={studio.purple} /><Stop offset="0.55" stopColor="#9FD8F3" /><Stop offset="1" stopColor={studio.cyan} />

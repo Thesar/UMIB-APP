@@ -4,6 +4,8 @@ Perditesuar: 06.12.2026. Eksplorim i lire > tri vale cak > reflektim. Ideja dhe 
 
 Shtese 08.12.2026: ne rezultat ka Your graph coach. Me kerkesen e ekipit per te shmangur kostot e API-se, trajneri eshte udhezues lokal, pa thirrje te AI.
 
+Gjuha ndryshohet me SQ/EN ne krye dhe mbahet pas rihapjes. Mbeshteten anglishtja dhe shqipja per faqen kryesore, mesimet ekzistuese, Studio-n, trajnerin, shenimet dhe ekranet e llogarise. Pergjigjja e gabuar ne pyetje ose parashikim ka feedback te kuq dhe ×; e sakta ka checkmark dhe ngjyre cyan. Nderrimi i gjuhes ruan pergjigjen, draftin dhe parashikimin. Shenimet e shkruara nga studenti dhe metadata e eksperimenteve te ruajtura nuk rishkruhen nga perkthimi; tekst i ri i panjohur nga databaza shfaqet siç merret derisa t'i shtohet perkthimi.
+
 ## Si provohet
 
 1. Nis `npx.cmd expo start` dhe hape aplikacionin ne Expo Go me SDK 58. Nga faqja kryesore zgjidh Enter Scream Studio, ose nga mesimi Amplitude zgjidh Try it in Scream Studio.
@@ -80,7 +82,7 @@ Ne telefon duhen provuar: leja e pare dhe refuzimi, animi ne te dy anet, rikalib
 ## Kontrollet
 
 ```powershell
-node --test scripts/wave-math.test.mjs scripts/graph-coach.test.mjs
+node --test scripts/wave-math.test.mjs scripts/graph-coach.test.mjs scripts/language.test.mjs
 npx.cmd tsc --noEmit
 npm.cmd run lint
 ```

@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-type Kind = 'mic' | 'arrow' | 'stop' | 'check' | 'wave';
+type Kind = 'mic' | 'arrow' | 'stop' | 'check' | 'cross' | 'wave';
 export default function StudioIcon({ kind, color = '#090E1B', size = 24 }: { kind: Kind; color?: string; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden={true}>
@@ -11,6 +11,7 @@ export default function StudioIcon({ kind, color = '#090E1B', size = 24 }: { kin
       {kind === 'arrow' ? <Path d="M4 12H20M14 6L20 12L14 18" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /> : null}
       {kind === 'stop' ? <Rect x="6" y="6" width="12" height="12" rx="3" fill={color} /> : null}
       {kind === 'check' ? <Path d="M5 12L10 17L20 6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /> : null}
+      {kind === 'cross' ? <Path d="M6 6L18 18M18 6L6 18" stroke={color} strokeWidth="2" strokeLinecap="round" /> : null}
       {kind === 'wave' ? <><Path d="M2 12C5 12 5 4 8 4S11 20 14 20S17 12 22 12" stroke={color} strokeWidth="2" strokeLinecap="round" /><Circle cx="22" cy="12" r="1.5" fill={color} /></> : null}
     </Svg>
   );

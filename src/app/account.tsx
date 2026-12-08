@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -26,6 +27,7 @@ function ActionButton({ title, onPress, disabled = false, secondary = false }: {
 }
 
 export default function AccountScreen() {
+  const { t } = useLanguage();
   const params = useLocalSearchParams<{ mode?: string }>();
   const { user, loading, error } = useAuth();
   const [mode, setMode] = useState<Mode>(params.mode === 'signup' ? 'signup' : 'signin');
@@ -120,8 +122,8 @@ export default function AccountScreen() {
   }
 
   if (loading || error) {
-    return <View style={styles.page}><DataState title={loading ? 'Loading your account…' : 'Account unavailable'} loading={loading} message={error ?? undefined} />
-      <Link href="/" dismissTo style={styles.link}>Continue as a guest</Link></View>;
+    return <View style={styles.page}><DataState title={loading ? t("Loading your account…") : t("Account unavailable")} loading={loading} message={error ?? undefined} />
+      <Link href="/" dismissTo style={styles.link}>{t("Continue as a guest")}</Link></View>;
   }
 
   const showAccount = member && !needsPassword && stage !== 'password'
@@ -133,12 +135,12 @@ export default function AccountScreen() {
       <Text style={styles.eyebrow}>SCREAMULUS</Text>
       {showAccount ? (
         <>
-          <Text style={styles.title}>Your account</Text>
-          <Text style={styles.description}>Signed in as {user.email}</Text>
-          <Text style={styles.description}>Your private study notes are available whenever you sign in, including on another device.</Text>
-          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text> : null}
-          <Link href="/" dismissTo style={styles.link}>Back to lessons</Link>
-          <ActionButton title={busy ? 'Signing out…' : 'Sign out'} disabled={busy} secondary onPress={() => {
+          <Text style={styles.title}>{t("Your account")}</Text>
+          <Text style={styles.description}>{t('Signed in as {email}', { email: user.email ?? '' })}</Text>
+          <Text style={styles.description}>{t("Your private study notes are available whenever you sign in, including on another device.")}</Text>
+          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{t(notice)}</Text> : null}
+          <Link href="/" dismissTo style={styles.link}>{t("Back to lessons")}</Link>
+          <ActionButton title={busy ? t("Signing out…") : t("Sign out")} disabled={busy} secondary onPress={() => {
             void run(async () => {
               await signOutAccount();
               changeMode('signin');
@@ -148,54 +150,54 @@ export default function AccountScreen() {
         </>
       ) : switchPrompt ? (
         <>
-          <Text style={styles.title}>Switch to an existing account?</Text>
-          <Text style={styles.description}>You have {switchPrompt.count} guest notes. Signing in opens the existing account’s notes. Your guest notes will no longer be accessible on this device.</Text>
-          <Text style={styles.description}>To keep these guest notes, create a new account here instead.</Text>
-          <ActionButton title="Create an account and keep guest notes" disabled={busy} onPress={() => changeMode('signup')} />
-          <ActionButton title={busy ? 'Please wait…' : 'Continue to the existing account'} disabled={busy} secondary
+          <Text style={styles.title}>{t("Switch to an existing account?")}</Text>
+          <Text style={styles.description}>{t('You have {count} guest notes. Signing in opens the existing account’s notes. Your guest notes will no longer be accessible on this device.', { count: switchPrompt.count })}</Text>
+          <Text style={styles.description}>{t("To keep these guest notes, create a new account here instead.")}</Text>
+          <ActionButton title={t("Create an account and keep guest notes")} disabled={busy} onPress={() => changeMode('signup')} />
+          <ActionButton title={busy ? t("Please wait…") : t("Continue to the existing account")} disabled={busy} secondary
             onPress={() => { void run(() => performSwitch(switchPrompt.action)); }} />
-          <ActionButton title="Cancel" disabled={busy} secondary onPress={() => setSwitchPrompt(null)} />
-          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text> : null}
+          <ActionButton title={t("Cancel")} disabled={busy} secondary onPress={() => setSwitchPrompt(null)} />
+          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{t(notice)}</Text> : null}
         </>
       ) : (
         <>
-          <Text style={styles.title}>{visibleStage === 'password' ? 'Set your password'
-            : visibleStage === 'verify' ? 'Check your email'
-            : mode === 'signup' ? 'Keep your progress'
-            : mode === 'reset' ? 'Reset your password' : 'Welcome back'}</Text>
-          <Text style={styles.description}>{visibleStage === 'password' ? 'Your email is verified. Use at least 8 characters to finish setting up your password.'
-            : visibleStage === 'verify' ? `Enter the code sent to ${pendingEmail}.`
-            : mode === 'signup' ? 'Create an account to keep your guest notes and access them on other devices.'
-            : mode === 'reset' ? 'Enter your account email to receive a password reset code.'
-            : 'Sign in to access your notes. You can also explore every lesson as a guest.'}</Text>
+          <Text style={styles.title}>{visibleStage === 'password' ? t("Set your password")
+            : visibleStage === 'verify' ? t("Check your email")
+            : mode === 'signup' ? t("Keep your progress")
+            : mode === 'reset' ? t("Reset your password") : t("Welcome back")}</Text>
+          <Text style={styles.description}>{visibleStage === 'password' ? t("Your email is verified. Use at least 8 characters to finish setting up your password.")
+            : visibleStage === 'verify' ? t('Enter the code sent to {email}.', { email: pendingEmail })
+            : mode === 'signup' ? t("Create an account to keep your guest notes and access them on other devices.")
+            : mode === 'reset' ? t("Enter your account email to receive a password reset code.")
+            : t("Sign in to access your notes. You can also explore every lesson as a guest.")}</Text>
 
           {visibleStage === 'entry' && mode !== 'reset' ? (
             <View style={styles.tabs}>
-              <ActionButton title="Sign in" secondary={mode !== 'signin'} disabled={busy} onPress={() => changeMode('signin')} />
-              <ActionButton title="Create account" secondary={mode !== 'signup'} disabled={busy} onPress={() => changeMode('signup')} />
+              <ActionButton title={t("Sign in")} secondary={mode !== 'signin'} disabled={busy} onPress={() => changeMode('signin')} />
+              <ActionButton title={t("Create account")} secondary={mode !== 'signup'} disabled={busy} onPress={() => changeMode('signup')} />
             </View>
           ) : null}
 
           {visibleStage === 'entry' ? (
             <>
-              <Text style={styles.label}>Email</Text>
-              <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} autoCapitalize="none"
+              <Text style={styles.label}>{t("Email")}</Text>
+              <TextInput accessibilityLabel={t("Email")} value={email} onChangeText={setEmail} autoCapitalize="none"
                 autoCorrect={false} keyboardType="email-address" autoComplete="email" textContentType="emailAddress"
                 editable={!busy} style={styles.input} placeholder="you@example.com" placeholderTextColor="#94a3b8" />
             </>
           ) : null}
           {visibleStage === 'verify' ? (
             <>
-              <Text style={styles.label}>Verification code</Text>
-              <TextInput accessibilityLabel="Verification code" value={code} onChangeText={(text) => setCode(text.replace(/\D/g, ''))}
+              <Text style={styles.label}>{t("Verification code")}</Text>
+              <TextInput accessibilityLabel={t("Verification code")} value={code} onChangeText={(text) => setCode(text.replace(/\D/g, ''))}
                 keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode"
-                maxLength={8} editable={!busy} style={styles.input} placeholder="Email code" placeholderTextColor="#94a3b8" />
+                maxLength={8} editable={!busy} style={styles.input} placeholder={t("Email code")} placeholderTextColor="#94a3b8" />
             </>
           ) : null}
           {visibleStage === 'password' || (visibleStage === 'entry' && mode === 'signin') ? (
             <>
-              <Text style={styles.label}>{visibleStage === 'password' ? 'New password' : 'Password'}</Text>
-              <TextInput accessibilityLabel={visibleStage === 'password' ? 'New password' : 'Password'}
+              <Text style={styles.label}>{visibleStage === 'password' ? t("New password") : t("Password")}</Text>
+              <TextInput accessibilityLabel={visibleStage === 'password' ? t("New password") : t("Password")}
                 value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false}
                 textContentType={visibleStage === 'password' ? 'newPassword' : 'password'}
                 autoComplete={visibleStage === 'password' ? 'new-password' : 'current-password'}
@@ -204,29 +206,29 @@ export default function AccountScreen() {
           ) : null}
           {visibleStage === 'password' ? (
             <>
-              <Text style={styles.label}>Confirm password</Text>
-              <TextInput accessibilityLabel="Confirm password" value={confirmation} onChangeText={setConfirmation}
+              <Text style={styles.label}>{t("Confirm password")}</Text>
+              <TextInput accessibilityLabel={t("Confirm password")} value={confirmation} onChangeText={setConfirmation}
                 secureTextEntry autoCapitalize="none" autoCorrect={false} textContentType="newPassword"
                 autoComplete="new-password" editable={!busy} style={styles.input} />
             </>
           ) : null}
 
-          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text> : null}
-          <ActionButton title={busy ? 'Please wait…' : visibleStage === 'password' ? 'Save password'
-            : visibleStage === 'verify' ? 'Verify code' : mode === 'signin' ? 'Sign in to account' : 'Send email code'}
+          {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{t(notice)}</Text> : null}
+          <ActionButton title={busy ? t("Please wait…") : visibleStage === 'password' ? t("Save password")
+            : visibleStage === 'verify' ? t("Verify code") : mode === 'signin' ? t("Sign in to account") : t("Send email code")}
             onPress={submit} disabled={busy} />
 
-          {visibleStage === 'verify' ? <ActionButton title="Resend code" secondary disabled={busy} onPress={() => {
+          {visibleStage === 'verify' ? <ActionButton title={t("Resend code")} secondary disabled={busy} onPress={() => {
             void run(async () => {
               if (mode === 'reset') await requestPasswordReset(pendingEmail);
               else await resendAccountEmail(pendingEmail);
               setNotice('A new code has been requested. Please check your inbox.');
             });
           }} /> : null}
-          {visibleStage === 'entry' && mode === 'signin' ? <ActionButton title="Forgot password?" secondary disabled={busy} onPress={() => changeMode('reset')} /> : null}
-          {visibleStage !== 'password' && (visibleStage !== 'entry' || mode === 'reset') ? <ActionButton title="Back to sign in" secondary disabled={busy} onPress={() => changeMode('signin')} /> : null}
-          {!busy ? <Link href="/" dismissTo style={styles.link}>{member ? 'Back to lessons' : 'Continue as a guest'}</Link> : null}
-          <Text style={styles.footnote}>Guest access includes the lesson library and private notes on this device. Creating a new account here keeps those notes.</Text>
+          {visibleStage === 'entry' && mode === 'signin' ? <ActionButton title={t("Forgot password?")} secondary disabled={busy} onPress={() => changeMode('reset')} /> : null}
+          {visibleStage !== 'password' && (visibleStage !== 'entry' || mode === 'reset') ? <ActionButton title={t("Back to sign in")} secondary disabled={busy} onPress={() => changeMode('signin')} /> : null}
+          {!busy ? <Link href="/" dismissTo style={styles.link}>{member ? t("Back to lessons") : t("Continue as a guest")}</Link> : null}
+          <Text style={styles.footnote}>{t("Guest access includes the lesson library and private notes on this device. Creating a new account here keeps those notes.")}</Text>
         </>
       )}
     </ScrollView>

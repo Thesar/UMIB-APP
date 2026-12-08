@@ -1,3 +1,4 @@
+import { useLanguage } from '@/providers/LanguageProvider';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 type Props = {
@@ -8,14 +9,15 @@ type Props = {
 };
 
 export default function DataState({ title, message, loading, onRetry }: Props) {
+  const { t } = useLanguage();
   return (
     <View style={styles.container} accessibilityLiveRegion="polite">
-      {loading ? <ActivityIndicator color="#a78bfa" accessibilityLabel="Loading" /> : null}
-      <Text style={styles.title}>{title}</Text>
-      {message ? <Text style={styles.message}>{message}</Text> : null}
+      {loading ? <ActivityIndicator color="#a78bfa" accessibilityLabel={t("Loading")} /> : null}
+      <Text style={styles.title}>{t(title)}</Text>
+      {message ? <Text style={styles.message}>{t(message)}</Text> : null}
       {onRetry ? (
         <Pressable accessibilityRole="button" onPress={onRetry} style={styles.button}>
-          <Text style={styles.buttonText}>Try again</Text>
+          <Text style={styles.buttonText}>{t("Try again")}</Text>
         </Pressable>
       ) : null}
     </View>
