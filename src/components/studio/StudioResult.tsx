@@ -1,17 +1,16 @@
 import { Link } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import DataState from '@/components/DataState';
 import { studio } from '@/constants/studio-theme';
-import { ensureStudyUser } from '@/data/auth';
-import { createStudyNote } from '@/data/study-notes';
-import { useRemoteData } from '@/hooks/use-remote-data';
-import { experimentNote, functionInfo } from '@/lib/wave-math';
+import { saveExperimentReflection } from '@/data/experiment-reflections';
+import { nextReflectionScope } from '@/lib/reflection-owner';
+import { functionInfo } from '@/lib/wave-math';
 import type { ExperimentSnapshot } from '@/lib/wave-math';
 import { useAuth } from '@/providers/AuthProvider';
 
 import StudioIcon from './StudioIcon';
+import GraphCoach from './GraphCoach';
 import WaveGraph from './WaveGraph';
 
 export default function StudioResult({ snapshot, onAgain }: { snapshot: ExperimentSnapshot; onAgain: () => void }) {
@@ -48,31 +47,32 @@ export default function StudioResult({ snapshot, onAgain }: { snapshot: Experime
 }
 
 function ReflectionSession({ snapshot }: { snapshot: ExperimentSnapshot }) {
-  const { user, loading: authLoading, error: authError } = useAuth();
-  const connect = useCallback(() => ensureStudyUser(), []);
-  const { loading, error, retry } = useRemoteData(connect);
-  if (authLoading || loading || !user || error || authError) {
-    return <DataState title={error || authError ? 'Notes are unavailable' : 'Preparing your private notebook…'} loading={authLoading || loading}
-      message={authError ?? error ?? undefined} onRetry={authLoading || loading ? undefined : retry} />;
-  }
-  return <ReflectionForm key={user.id} ownerId={user.id} snapshot={snapshot} />;
+  const { user, loading } = useAuth();
+  const owner = user?.id ?? null;
+  const [scope, setScope] = useState({ owner, generation: 0 });
+  const next = nextReflectionScope(scope, owner);
+  if (next !== scope) setScope(next);
+  return <ReflectionForm key={next.generation} ownerId={owner} authLoading={loading} snapshot={snapshot} />;
 }
 
-function ReflectionForm({ ownerId, snapshot }: { ownerId: string; snapshot: ExperimentSnapshot }) {
+function ReflectionForm({ ownerId, snapshot, authLoading }: { ownerId: string | null; snapshot: ExperimentSnapshot; authLoading: boolean }) {
   const [reflection, setReflection] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(false);
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => { active.current?.abort(); }, []);
   async function save() {
-    if (pending.current || !reflection.trim() || saved) return;
+    if (pending.current || !reflection.trim() || saved || authLoading) return;
+    const controller = new AbortController(); active.current = controller;
     pending.current = true; setSaving(true); setError(null);
     try {
-      await createStudyNote('s2', experimentNote(snapshot, reflection), ownerId);
-      setSaved(true);
+      await saveExperimentReflection(snapshot, reflection, ownerId, controller.signal);
+      if (!controller.signal.aborted) setSaved(true);
     } catch {
-      setError('Your reflection was not confirmed saved. Your words are still here—check your connection and try again.');
-    } finally { pending.current = false; setSaving(false); }
+      if (!controller.signal.aborted) setError('Your reflection was not confirmed saved. Your words and guided coach still work here. Check your connection and try again.');
+    } finally { pending.current = false; if (!controller.signal.aborted) setSaving(false); }
   }
   return <View style={styles.notebook}>
     <Text style={styles.question}>Make it yours.</Text>
@@ -80,11 +80,12 @@ function ReflectionForm({ ownerId, snapshot }: { ownerId: string; snapshot: Expe
     <TextInput accessibilityLabel="My experiment reflection" multiline maxLength={800} textAlignVertical="top" value={reflection}
       onChangeText={setReflection} editable={!saving && !saved} placeholder="When I changed A, I noticed…" placeholderTextColor={studio.faint} style={styles.input} />
     <Text style={styles.counter}>{reflection.length}/800</Text>
+    <GraphCoach snapshot={snapshot} reflection={reflection} />
     {error ? <Text accessibilityLiveRegion="polite" style={styles.message}>{error}</Text> : null}
     {saved ? <View style={styles.feedback} accessibilityLiveRegion="polite"><Text style={styles.feedbackTitle}>Saved to your Amplitude notes.</Text><Text style={styles.description}>Your explanation and frozen formula are saved online.</Text></View>
-      : <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !reflection.trim(), busy: saving }} disabled={saving || !reflection.trim()}
-        onPress={() => { void save(); }} style={[styles.save, (saving || !reflection.trim()) && styles.disabled]}>
-        <Text style={styles.saveText}>{saving ? 'Saving your reflection…' : 'Save my reflection'}</Text><StudioIcon kind="arrow" size={20} />
+      : <Pressable accessibilityRole="button" accessibilityState={{ disabled: authLoading || saving || !reflection.trim(), busy: saving }} disabled={authLoading || saving || !reflection.trim()}
+        onPress={() => { void save(); }} style={[styles.save, (authLoading || saving || !reflection.trim()) && styles.disabled]}>
+        <Text style={styles.saveText}>{authLoading ? 'Loading your study account…' : saving ? 'Saving your reflection…' : 'Save my reflection'}</Text><StudioIcon kind="arrow" size={20} />
       </Pressable>}
   </View>;
 }

@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { studio } from '@/constants/studio-theme';
+import { checkPrediction, explainExperiment } from '@/lib/graph-coach';
+import type { GuidedExplanation } from '@/lib/graph-coach';
+import { functionInfo } from '@/lib/wave-math';
+import type { ExperimentSnapshot } from '@/lib/wave-math';
+
+import StudioIcon from './StudioIcon';
+
+export default function GraphCoach({ snapshot, reflection }: { snapshot: ExperimentSnapshot; reflection: string }) {
+  const [result, setResult] = useState<{ input: string; guide: GuidedExplanation } | null>(null);
+  const input = reflection.trim();
+  const current = result?.input === input ? result : null;
+  return <View style={styles.coach}>
+    <View style={styles.heading}><StudioIcon kind="wave" color={studio.cyan} size={23} /><Text style={styles.title}>Your graph coach</Text></View>
+    <Text style={styles.badge}>GUIDED · WORKS OFFLINE</Text>
+    <Text style={styles.body}>Write what you noticed above, then get an explanation of this exact graph and a question to try.</Text>
+    <Pressable accessibilityRole="button" disabled={!input} accessibilityState={{ disabled: !input }}
+      onPress={() => setResult({ input, guide: explainExperiment(snapshot, input, functionInfo(snapshot.functionId)) })}
+      style={[styles.explain, !input && styles.disabled]}>
+      <Text style={styles.explainText}>{current ? 'Explain my graph again' : 'Explain my graph'}</Text><StudioIcon kind="arrow" color={studio.cyan} size={20} />
+    </Pressable>
+    {result && !current ? <Text style={styles.caption}>Your reflection changed. Get updated guidance when you’re ready.</Text> : null}
+    {current ? <CoachResponse key={current.input} guide={current.guide} /> : null}
+  </View>;
+}
+
+function CoachResponse({ guide }: { guide: GuidedExplanation }) {
+  const [prediction, setPrediction] = useState('');
+  const [checked, setChecked] = useState<ReturnType<typeof checkPrediction> | null>(null);
+  return <View style={styles.response}>
+    <Text style={styles.formula}>{guide.formula}</Text>
+    <Text style={styles.label}>WHAT YOUR GRAPH SHOWS</Text><Text style={styles.body}>{guide.explanation}</Text>
+    <Text style={styles.label}>BUILD ON YOUR REFLECTION</Text><Text style={styles.body}>{guide.reflectionHint}</Text>
+    <View style={styles.prediction}>
+      <Text style={styles.question}>One to try</Text><Text style={styles.body}>{guide.prediction.question}</Text>
+      <TextInput accessibilityLabel="My predicted y value" keyboardType="decimal-pad" value={prediction} maxLength={20}
+        onChangeText={(value) => { setPrediction(value); setChecked(null); }} placeholder="Your y-value" placeholderTextColor={studio.faint} style={styles.input} />
+      <Pressable accessibilityRole="button" disabled={!prediction.trim()} accessibilityState={{ disabled: !prediction.trim() }}
+        onPress={() => setChecked(checkPrediction(prediction, guide.prediction.expected))} style={[styles.check, !prediction.trim() && styles.disabled]}>
+        <Text style={styles.checkText}>Check my prediction</Text>
+      </Pressable>
+      {checked ? <View accessibilityLiveRegion="polite" style={styles.feedback}>
+        <Text style={styles.feedbackTitle}>{checked === 'correct' ? 'That matches the formula.' : checked === 'invalid' || checked === 'empty' ? 'Enter a number for y.' : 'Try the multiplication once more.'}</Text>
+        {checked === 'correct' || checked === 'retry' ? <Text style={styles.body}>{guide.prediction.explanation}</Text> : null}
+      </View> : null}
+    </View>
+    <Text style={styles.caption}>Guided hints help you revise your own words. Your reflection is saved only when you tap Save.</Text>
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  coach: { padding: 17, borderRadius: 20, backgroundColor: '#141F30', borderWidth: 1, borderColor: '#35535E', gap: 13 },
+  heading: { flexDirection: 'row', alignItems: 'center', gap: 9 }, title: { color: studio.text, fontSize: 19, fontWeight: '700' },
+  badge: { color: studio.cyan, fontSize: 9, letterSpacing: 1.5, fontWeight: '700' }, body: { color: studio.muted, fontSize: 13, lineHeight: 22 },
+  explain: { minHeight: 48, borderColor: '#477A81', borderWidth: 1, backgroundColor: '#17333B', borderRadius: 13, padding: 13, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10 },
+  explainText: { color: studio.cyan, fontSize: 13, fontWeight: '700' }, disabled: { opacity: 0.4 },
+  response: { gap: 12, borderTopColor: '#35535E', borderTopWidth: 1, paddingTop: 17 }, formula: { color: studio.cyan, fontSize: 19, fontWeight: '600' },
+  label: { color: studio.purple, fontSize: 9, letterSpacing: 1.2, fontWeight: '700', marginTop: 6 },
+  prediction: { paddingTop: 14, gap: 12, borderTopColor: studio.border, borderTopWidth: 1 }, question: { color: studio.text, fontSize: 18, fontWeight: '700' },
+  input: { minHeight: 48, padding: 13, borderColor: '#52647B', borderWidth: 1, borderRadius: 12, backgroundColor: studio.background, color: studio.text, fontSize: 17 },
+  check: { minHeight: 46, backgroundColor: studio.cyan, padding: 13, alignItems: 'center', justifyContent: 'center', borderRadius: 12 }, checkText: { color: studio.background, fontSize: 13, fontWeight: '700' },
+  feedback: { gap: 6 }, feedbackTitle: { color: studio.cyan, fontSize: 14, fontWeight: '700' }, caption: { color: studio.faint, fontSize: 11, lineHeight: 18 },
+});

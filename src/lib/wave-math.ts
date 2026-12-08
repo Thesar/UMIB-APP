@@ -91,7 +91,9 @@ export function experimentNote(snapshot: ExperimentSnapshot, reflection: string)
   const info = functionInfo(snapshot.functionId);
   return `${info.name} Studio | ${inputLabels[snapshot.source]}\n`
     + `Frozen graph: y = ${amplitude} ${info.id}(x). Base period: ${info.period}.\n`
-    + `Challenge A = ${snapshot.targetAmplitude ?? TARGET_AMPLITUDE}: ${snapshot.targetReached ? 'reached' : 'not reached'}.\n`
+    + (snapshot.completedChallenges === 0 && snapshot.targetAmplitude === undefined
+      ? 'Free exploration. No target challenge attempted.\n'
+      : `Challenge A = ${snapshot.targetAmplitude ?? TARGET_AMPLITUDE}: ${snapshot.targetReached ? 'reached' : 'not reached'}.\n`)
     + (snapshot.completedChallenges !== undefined ? `Targets held for 3s: ${snapshot.completedChallenges}/3.\n` : '')
     + `\n${explanation}`;
 }

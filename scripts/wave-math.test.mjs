@@ -143,3 +143,10 @@ test('saved experiments preserve the chosen trig function and correct base perio
     assert.ok(note.length <= 1000);
   }
 });
+
+test('free exploration does not invent a target or imply a failed challenge', () => {
+  const note = experimentNote({ amplitude: 1.5, source: 'manual', functionId: 'cot', targetReached: false, completedChallenges: 0 }, 'I compared the vertical scale.');
+  assert.match(note, /Free exploration. No target challenge attempted/);
+  assert.doesNotMatch(note, /Challenge A = 2|not reached/);
+  assert.match(note, /1\.50 cot\(x\)/);
+});
