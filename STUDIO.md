@@ -2,6 +2,8 @@
 
 Perditesuar: 06.12.2026. Eksplorim i lire > tri vale cak > reflektim. Ideja dhe kufijte jane ne HARTA.md; deshmite e provave jane ne PROGRES.md.
 
+Shtese 08.12.2026: ne rezultat ka Your graph coach. Me kerkesen e ekipit per te shmangur kostot e API-se, trajneri eshte udhezues lokal, pa thirrje te AI.
+
 ## Si provohet
 
 1. Nis `npx.cmd expo start` dhe hape aplikacionin ne Expo Go me SDK 58. Nga faqja kryesore zgjidh Enter Scream Studio, ose nga mesimi Amplitude zgjidh Try it in Scream Studio.
@@ -40,6 +42,18 @@ Reflektimi ruhet si nje study_notes ne bllokun Amplitude (lesson_id s2), edhe pe
 
 Formulari perdor ID-ne e pronarit qe nisi ruajtjen. Nderrimi i llogarise pastron gjendjen e formularit. RLS ne databaze mbetet kufiri i sigurise. Formula dhe rezultati i pyetjes nuk japin leje mbi te dhenat.
 
+Reflektimi lokal dhe trajneri hapen edhe kur Supabase mungon. Save my reflection krijon ose rikthen guest-in me auth queue dhe kontrollon pronarin para INSERT-it. Nje draft ende pa pronar mund te bashkohet me sesionin e pare anonymous; hyrja e nderkohe ne nje llogari te regjistruar kerkon nje tentative te re te qarte. Nderrimi/dalja nga nje pronar ekzistues rivendos formularin dhe trajnerin. Largimi nga formulari anulon punen e mbetur te UI-se. Shenimi ne cloud konfirmohet vetem pas pergjigjes se databazes.
+
+## Your graph coach
+
+1. Ne rezultat, zgjidh nje pergjigje te pyetjes konceptuale dhe shkruaj cfare vure re ne My experiment reflection.
+2. Explain my graph perdor funksionin dhe A e ngrire per nje krahasim me A = 1, periudhen baze dhe nje pike ku funksioni eshte i percaktuar. Sin/cos tregojne amplituden; te tjerat shkallezimin vertikal dhe pikat e papercaktuara.
+3. Sugjerimet permendin temat qe studenti shkroi dhe i lidhin me faktet e formules. Ato nuk pretendojne te kuptojne ose te vleresojne saktesine e prozes nga fjale kyce.
+4. One to try kerkon nje parashikim numerik per nje A tjeter ne nje pike te percaktuar. Check my prediction jep punen e shkurter dhe lejon riprovim. Pranohen pike ose presje dhjetore.
+5. Ndryshimi i reflektimit fsheh udhezimin e vjeter derisa studenti ta kerkoje perseri. Save my reflection ruan vetem fjalet e studentit dhe formulen, jo tekstin e trajnerit. Deshtimi i ruajtjes nuk e fshin draftin ose udhezimin.
+
+Trajneri eshte determinist dhe punon pa rrjet pas ngarkimit te aplikacionit; etiketa GUIDED · WORKS OFFLINE mbetet e dukshme. Nuk ka model AI, API key, thirrje OpenAI ose kosto API ne kete version. Funksioni AI nga serveri i parashikuar ne HARTA mbetet per nje faze te ardhshme.
+
 ## Animi i telefonit
 
 expo-sensors DeviceMotion kontrollohet vetem pasi studenti prek Start phone tilt. Leja kerkohet para kontrollit te disponueshmerise, edhe ne web. Nga pershpejtimi total hiqet pershpejtimi linear kur platforma e jep, qe graviteti te mos ngaterrohet me levizjen e dores. Graviteti ne boshtet x/y jep kendin e animit anash; pozicioni fillestar kalibrohet dhe diferenca e kendit normalizohet edhe rreth kufirit -π/π. Matjet merren cdo 40 ms ne refs dhe filtrohen sipas kohes, me nje zone te vogel kunder dridhjeve. Numri A publikohet cdo 100 ms; Reanimated e leviz vijen SVG ne UI thread mes ketyre leximeve. Telefoni i sheshte dhe matjet e pavlefshme nuk kualifikohen per sfide.
@@ -53,6 +67,8 @@ Ne telefon duhen provuar: leja e pare dhe refuzimi, animi ne te dy anet, rikalib
 - src/app/studio.tsx: hapat explore/match/result dhe fotografimi i gjendjes perfundimtare.
 - src/components/studio/StudioControls.tsx: zgjedhja voice/tilt/manual dhe butonat perkates.
 - src/components/studio/FunctionPicker.tsx: gjashte funksionet dhe shpjegimi i shkurter.
+- src/components/studio/GraphCoach.tsx dhe src/lib/graph-coach.ts: udhezimi lokal dhe parashikimi numerik.
+- src/data/experiment-reflections.ts dhe src/lib/reflection-owner.ts: drafti lokal, kalimi ne guest dhe ruajtja me kontroll pronari.
 - src/hooks/use-phone-tilt.ts dhe src/lib/tilt-math.ts: leja, kalibrimi, sensori dhe matematika e animit.
 - src/hooks/use-wave-challenge.ts dhe src/lib/studio-challenge.ts: mbajtja e vazhdueshme tresekondeshe dhe reset-et.
 - src/hooks/use-voice-session.ts: gjendja e mikrofonit, anulimi, intervali dhe ndalja.
@@ -64,7 +80,7 @@ Ne telefon duhen provuar: leja e pare dhe refuzimi, animi ne te dy anet, rikalib
 ## Kontrollet
 
 ```powershell
-node --test scripts/wave-math.test.mjs
+node --test scripts/wave-math.test.mjs scripts/graph-coach.test.mjs
 npx.cmd tsc --noEmit
 npm.cmd run lint
 ```

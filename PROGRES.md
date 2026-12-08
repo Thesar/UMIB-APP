@@ -1,6 +1,15 @@
 # Progresi - Screamulus
 
-Perditesuar: 06.12.2026. Provat e nentorit mbeten prova te datave te tyre.
+Perditesuar: 08.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+
+## Trajneri udhezues pa kosto API - 08.12.2026
+
+- Ekipi kerkoi trajnerin ne rezultat, pastaj zgjodhi te shmange kostot e API-se. U ndertua Your graph coach me etiketen GUIDED · WORKS OFFLINE: shpjegim i formules se ngrire, sugjerim per reflektimin dhe nje parashikim numerik me riprovim. Nuk u konfigurua ose thirr nje model AI dhe nuk ka API key/kosto API. Kerkesa e semestrit per AI nga serveri mbetet e planifikuar.
+- Agjenti perdori te njejtin funksion dhe A qe shihen ne grafik, me trajtim te 0, 1, zvogelimit dhe zmadhimit. Per funksionet e pakufizuara ruhet dallimi mes shkallezimit vertikal dhe amplitudes. Sugjerimet njohin vetem tema te permendura dhe nuk e vleresojne prozen si te sakte. Kontrolli numerik ndjek formulen ne nje pike te percaktuar dhe pranon presjen dhjetore.
+- Formulari lokal dhe trajneri nuk presin Supabase. Save nis ose rikthen guest-in nga auth queue dhe kontrollon pronarin; drafti ruhet gjate krijimit te pare te guest-it. Nderrimi ose dalja nga nje pronar ekzistues pastron formularin/trajnerin. Nuk ndryshuan RLS, skema e databazes, llogarite me email ose permbajtja e shenimeve te vjetra.
+- Ne browser 390 px, me konfigurimin e backend-it perkohesisht bosh vetem ne procesin e proves, reflektimi dhe trajneri punuan; parashikimet e gabuara/sakta u trajtuan dhe deshtimi i Save e la tekstin e udhezimin te paprekur. Ndryshimi i reflektimit fshehu sugjerimin e vjeter. Kjo prove simuloi mungesen e backend-it, jo Airplane Mode ne telefon.
+- Pas rikthimit te serverit normal, ne nje origin lokal te fresket u provua ruajtja nga guest-i i pare. Teksti dhe trajneri mbeten te hapur gjate krijimit te sesionit; u konfirmua INSERT dhe shenimi me y = 1.50 cot(x) u rilexua pas reload-it te plote. U korrigjua edhe formati i eksplorimit te lire qe te mos shpike nje cak A = 2 ose te nenkuptoje nje sfide te deshtuar. Me te njejtin guest u provua edhe A = 0 per cotangent: trajneri ruajti pikat e papercaktuara dhe kuptimin e periudhes baze; shenimi i ri u ruajt dhe u rilexua me etiketen Free exploration.
+- Te 18 testet kaluan: matematika ekzistuese, gjashte funksionet, udhezimi, parashikimet, kufijte dhe kalimet e pronarit. Lint dhe typecheck kaluan. Eksporti i bundle-it iOS me Hermes kaloi ne .expo/verify-coach-ios; ky eshte kontroll paketimi, jo build i nenshkruar. Prova e re ne telefon ende nuk eshte konfirmuar.
 
 ## Gjashte funksionet trigonometrike - 06.12.2026
 
@@ -86,5 +95,7 @@ Prova e pare deshtoi me 535 Authentication failed ne Auth Logs. Pas krijimit te 
 ## Hapi tjeter
 
 Per produktin: te provohen te tri sfidat me sensor ne telefon, refuzimi i lejeve, rikalibrimi, largimi nga ekrani dhe background; pastaj te provohet me studente nese eksperimenti e sqaron dallimin mes amplitudes dhe perseritjes.
+
+Per trajnerin: te konfirmohen ne telefon udhezimi, parashikimi numerik dhe ruajtja/rileximi i reflektimit. Integrimi AI nga serveri mbetet per nje faze tjeter kur ekipi te zgjedhe nje sherbim dhe buxhet te pershtatshem; trajneri lokal nuk e ploteson ate kerkese.
 
 Per detyrat historike: prova me dy llogari ne dy telefona dhe check-off-et J5/J6 me prezence ne klase mbeten te pakonfirmuara. Provat e API-se dhe te shfletuesit nuk i zevendesojne keto.

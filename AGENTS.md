@@ -8,6 +8,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Research: the first student confused amplitude with repetition and used AI for a quick answer. Other notes concern memorization and time spent preparing for October math tests. The third note lacks a specific exercise; do not invent missing evidence or interview details.
 - Flow: lesson list > lesson details > Scream Studio > result. Studio now has free exploration with voice, phone tilt, or manual amplitude; three target waves held for three seconds each; a frozen graph; and private written reflections. Physical tilt verification is recorded separately in PROGRES.md.
 - The user expanded Studio on 06.12.2026 to sin, cos, tan, cot, sec, and csc. A is amplitude only for bounded sin/cos; call it vertical scale for the other functions, which are unbounded. Camera graph recognition, generated sound, social features, payments, and interactive calculus are outside the MVP.
+- On 08.12.2026 the user chose to avoid AI API costs. The result now has an offline guided graph coach: exact math, reflection hints, and one numeric prediction. It is deterministic, not generative AI; the semester's server-side AI feature remains planned.
 
 ## Current Supabase assignment
 
@@ -31,6 +32,15 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 - Results freeze the selected function, A, and input source. The student writes the reflection; saving uses the existing owner-protected study_notes table in the Amplitude notebook (s2), with the initiating owner ID checked. Do not silently save another function or assume all periods are 2π. A quiz answer or graph change is not a successful database save.
 - Brand assets are original vector curves rasterized by scripts/generate-brand-assets.mjs. The graph stays functional without brand assets or backend access; the remote lesson library and saved notes must show real failure/retry states.
 - Run node --test scripts/wave-math.test.mjs as well as lint and typecheck when changing the graph math or experiment note format. Report actual browser and phone evidence separately.
+
+## Guided graph coach
+
+- Explain the frozen function and A, comparing against A = 1 with a defined sample point. Handle A = 0, compression, unchanged A = 1, and stretching; distinguish a base function's period from the flat parts at A = 0.
+- Reflection hints acknowledge topics the student mentioned. Never infer understanding or mark prose correct from keywords. Check only the explicit numeric prediction against the formula; allow decimal commas and retry.
+- Coach computations stay on the device. No API key, model call, added AI dependency, or backend deployment is part of this no-cost version. Keep the guided label visible and do not count it as the server-side AI requirement.
+- Editing the reflection hides previous guidance. A saved reflection contains the student's own words, not generated coach text. Cloud save stays explicit and must be confirmed by Supabase.
+- Local drafts and coaching remain usable without Supabase. Create a guest only on Save through the shared auth queue; only a verified first anonymous session may adopt an unowned draft. Changing or signing out of an existing owner clears the reflection/coach UI, and saving checks the initiating owner again. Cancel pending UI work on unmount.
+- Run node --test scripts/wave-math.test.mjs scripts/graph-coach.test.mjs for changes to the coach, prediction checks, reflection ownership, or note format, plus lint and typecheck.
 
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 

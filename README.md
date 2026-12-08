@@ -20,6 +20,8 @@ Scream Studio explores sin, cos, tan, cot, sec, and csc using voice, phone tilt,
 
 See [STUDIO.md](STUDIO.md) for the experiment, platform input behavior, privacy, and verification steps.
 
+The result screen also includes **Your graph coach**, an offline guided explanation of the frozen formula, topic-based suggestions for the student's reflection, and a numeric prediction with retry. This version uses deterministic math and rules, with no AI API calls or API charges. It does not grade free-text understanding or fulfill the planned server-side AI feature. Reflections remain editable locally when Supabase is unavailable; saving online is a separate, explicit action.
+
 The lesson library and private notes use Supabase. Students can explore as guests or create an email account to keep notes across devices. Account screens include email-code verification, sign-in, sign-out, and password recovery through Brevo SMTP.
 
 ## Run on a Phone
