@@ -7,6 +7,7 @@ Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 - Agjenti e lidhi klipin me nivelin. Perputhja e vales e ndal regjistrimin. Klipi i nivelit te trete degjohet edhe ne rezultat.
 - Chrome me audio sintetike verifikoi regjistrimin, ndaljen dhe degjimin ne te tri nivelet. Lint, TypeScript dhe 23 teste kaluan.
 - Faqet e privatesise dhe fshirjes jane online. Supabase ktheu nje mesim publik. Prova e build-it ne Android, testuesit per Closed testing dhe puna me nxenes mbeten per t'u konfirmuar.
+- [AAB 1.0.0 (4)](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/a61e5ea9-d274-44e5-a69a-f987fbfaa81d) u nenshkrua dhe kaloi verifikimin. Bundletool krijoi APK-te per nje konfigurim ARM64/Android 12. Expo Submit kerkoi nje kredencial per Play dhe ngarkimi nuk u krye. Ne Galaxy A53, testuesi arriti te butoni Install per versionin 3, por Google Play dha gabim.
 
 ## Regjistrimi i zerit ne Studio - 11.12.2026
 
