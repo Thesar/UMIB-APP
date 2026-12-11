@@ -3,6 +3,11 @@
 export type Language = 'en' | 'sq';
 export const LANGUAGE_KEY = 'screamulus.language.v1';
 export const albanian: Record<string, string> = {
+  'Privacy policy': 'Politika e privatësisë',
+  'Privacy & data': 'Privatësia dhe të dhënat',
+  'Request account or data deletion': 'Kërko fshirjen e llogarisë ose të të dhënave',
+  'Guest account reference for support': 'Referenca e llogarisë së vizitorit për mbështetje',
+  'Keep access to this guest session while your request is being verified.': 'Ruaje qasjen në këtë sesion vizitori derisa kërkesa të verifikohet.',
   'Switch to Albanian': 'Kalo në shqip', 'Switch to English': 'Kalo në anglisht',
   'Account': 'Llogaria', 'Sign in': 'Hyr', 'Your account': 'Llogaria jote', 'Math Lesson': 'Mësimi i matematikës',
   'A LITTLE NOISE. A LOT OF CLARITY.': 'PAK ZHURMË. SHUMË QARTËSI.', 'Mathematics,': 'Matematikë,', 'but louder.': 'me më shumë zë.',

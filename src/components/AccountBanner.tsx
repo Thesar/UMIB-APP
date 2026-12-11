@@ -3,6 +3,7 @@ import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/providers/AuthProvider';
+import PrivacyLinks from './PrivacyLinks';
 
 export default function AccountBanner() {
   const { t } = useLanguage();
@@ -14,6 +15,7 @@ export default function AccountBanner() {
       <Link href={{ pathname: '/account', params: { mode: member ? 'signin' : 'signup' } }} style={styles.link}>
         {member ? t("Manage account") : t("Create an account to keep your notes")}
       </Link>
+      <PrivacyLinks />
     </View>
   );
 }

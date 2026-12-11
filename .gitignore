@@ -17,6 +17,12 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+credentials.json
+google-service-account*.json
+play-service-account*.json
+*.keystore
+*.aab
+*.apk
 
 # Metro
 .metro-health-check*

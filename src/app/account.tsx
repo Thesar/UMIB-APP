@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import DataState from '@/components/DataState';
+import PrivacyLinks from '@/components/PrivacyLinks';
 import {
   accountError, guestNoteCount, requestAccountEmail, requestPasswordReset,
   resendAccountEmail, saveAccountPassword, signInAccount, signOutAccount,
@@ -123,7 +124,9 @@ export default function AccountScreen() {
 
   if (loading || error) {
     return <View style={styles.page}><DataState title={loading ? t("Loading your account…") : t("Account unavailable")} loading={loading} message={error ?? undefined} />
-      <Link href="/" dismissTo style={styles.link}>{t("Continue as a guest")}</Link></View>;
+      <Link href="/" dismissTo style={styles.link}>{t("Continue as a guest")}</Link>
+      <PrivacyLinks showDeletion />
+    </View>;
   }
 
   const showAccount = member && !needsPassword && stage !== 'password'
@@ -231,6 +234,7 @@ export default function AccountScreen() {
           <Text style={styles.footnote}>{t("Guest access includes the lesson library and private notes on this device. Creating a new account here keeps those notes.")}</Text>
         </>
       )}
+      <PrivacyLinks showDeletion guestReference={user?.is_anonymous ? user.id : undefined} />
     </ScrollView>
   );
 }

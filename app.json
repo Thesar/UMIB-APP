@@ -11,6 +11,8 @@
       "icon": "./assets/branding/icon.png"
     },
     "android": {
+      "package": "com.thesar.screamulus",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#090E1B",
         "foregroundImage": "./assets/branding/adaptive-foreground.png",
@@ -24,7 +26,12 @@
     },
     "plugins": [
       "expo-router",
-      ["expo-sensors", { "motionPermission": "Screamulus uses phone tilt to change a math graph on your device. Motion data is not saved or uploaded." }],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Screamulus uses phone tilt to change a math graph on your device. Motion data is not saved or uploaded."
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -45,6 +52,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "05299684-4c1a-4002-9d3d-10b315f7e81f"
+      }
+    },
+    "owner": "thesar"
   }
 }
