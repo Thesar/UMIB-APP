@@ -12,7 +12,12 @@
     },
     "android": {
       "package": "com.thesar.screamulus",
-      "versionCode": 1,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#090E1B",
         "foregroundImage": "./assets/branding/adaptive-foreground.png",

@@ -1,6 +1,6 @@
 # Ekipi - Screamulus
 
-Statusi: rruga eshte zgjedhur, repository eshte publik, shenimet e tri bisedave jane regjistruar dhe dy provat e pitch-it jane raportuar. Pranimi i fteses nga Amra, demonstrimi ne telefon dhe dorezimi ne Student Hub mbeten per t'u perfunduar.
+Statusi me 11.12.2026: Thesar konfirmoi se po punon vetem ne Screamulus. Rruga mbetet 1 - Per veten. Historia e dokumenteve dhe provat e meparshme ruhen; pergatitja per Android/Play Store shenohet ne RELEASE.md dhe PROGRES.md.
 
 ## Repository i ekipit
 
@@ -9,7 +9,7 @@ https://github.com/Thesar/UMIB-APP
 ## Anetaret
 
 - Thesar - GitHub: Thesar.
-- Amra - GitHub: [Amruke1](https://github.com/Amruke1).
+- Zhvilluesi aktual eshte vetem Thesar. Amra (Amruke1) ishte shenuar me pare; nuk eshte anetare e projektit aktual sipas konfirmimit te 11.12.2026.
 
 ## Qasja ne GitHub
 
@@ -38,7 +38,7 @@ Ky eshte roli i perdoruesit te pare. Ne BISEDAT.md jane regjistruar rasti i nje 
 
 - [x] Zgjidhni rrugen sipas udhezimit te profesorit: Rruga 1 - Per veten.
 - [x] Konfirmoni perdoruesin GitHub te Amres dhe dergojeni ftesen si Collaborator.
-- [ ] Amra ta pranoje ftesen ne GitHub.
+- [ ] Historike: ftesa e Amres ishte ne pritje. Nuk eshte hap i ekipit aktual dhe kjo nuk ndryshon automatikisht qasjen ne GitHub.
 - [x] Verifikoni qe repository eshte publik dhe profesori ka qasje.
 - [x] Regjistroni shenimet e tri bisedave ne BISEDAT.md, pa emra te plote ose numra telefoni.
 - [x] Pershtatni HARTA.md dhe pjesen e deshmise ne PITCH.md sipas shenimeve te marra.

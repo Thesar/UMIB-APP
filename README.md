@@ -16,6 +16,8 @@ Future features will include:
 
 ## Current Version
 
+See [RELEASE.md](RELEASE.md) for Android builds, Play testing and privacy links. [TESTIMI.md](TESTIMI.md) has the classroom test and listing material.
+
 Use the SQ/EN button in the header to switch between English and Albanian. The choice is saved on the device. Lessons, Studio controls, the offline coach, account screens, and friendly messages are translated. Student-written notes retain their original text. Incorrect quiz answers and predictions now show red feedback with an ×; correct answers keep cyan feedback and a checkmark.
 
 Scream Studio explores sin, cos, tan, cot, sec, and csc using voice, phone tilt, or manual controls. A changes amplitude for sin/cos and vertical scale for the unbounded functions, with correct periods and broken branches at asymptotes. Students then match three dashed targets by holding A for three continuous seconds each. The timer resets on drift, paused/stale input, a change of control, or backgrounding. They can save their own explanation with the selected function, frozen formula, and completed-target count. Sound and motion are processed locally without recordings or uploads. See STUDIO.md for controls and device checks.

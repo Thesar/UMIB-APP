@@ -1,6 +1,15 @@
 # Progresi - Screamulus
 
-Perditesuar: 08.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+
+## Pergatitja per Android dhe Play Store - 11.12.2026
+
+- Thesar konfirmoi se punon vetem dhe mund te rekrutoje 12 persona. Rekrutimi, opt-in dhe prova ne klase ende nuk jane konfirmuar.
+- U konfigurua paketa `com.thesar.screamulus` dhe projekti Expo `@thesar/UMIB-APP`. Profili `production` krijon AAB per Play, ndersa `preview` krijon APK per instalim direkt. Ne te dy mjediset u ngarkuan vetem dy vlerat publike te Supabase.
+- U publikuan [privatesia](https://screamulus-privacy.vercel.app/privacy) dhe [kerkesat e fshirjes](https://screamulus-privacy.vercel.app/delete-account) ne shqip dhe anglisht. Te dy URL-te kthyen HTTP 200 pa hyrje ne llogari. Linket gjenden ne aplikacion dhe kerkesa e fshirjes eshte manuale me email te mbeshtetjes. Nuk u fshi asnje llogari apo shenim gjate proves.
+- U pergatiten [hapat e Play Console](RELEASE.md) dhe [ftesat, prova me nxenes dhe skenari per video](TESTIMI.md). Hapi pas AAB-se eshte ngarkimi i pare ne Internal testing dhe prova ne nje Android real, pastaj Closed testing.
+- U gjeneruan ikona 512 × 512 dhe feature graphic 1024 × 500 ne `release-assets/`. TypeScript, lint dhe 21 kontrolle kaluan.
+- U bllokuan lejet e panevojshme Android per storage dhe overlay. Android Auto Backup u caktivizua per te dhenat lokale te aplikacionit, perfshire sesionet e vizitorit.
 
 ## Vazhdimi: ekrane te vogla dhe hyrja Explore - 08.12.2026
 
