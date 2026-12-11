@@ -7,10 +7,10 @@ Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 - Thesar konfirmoi se punon vetem dhe mund te rekrutoje 12 persona. Rekrutimi, opt-in dhe prova ne klase ende nuk jane konfirmuar.
 - U konfigurua paketa `com.thesar.screamulus` dhe projekti Expo `@thesar/UMIB-APP`. Profili `production` krijon AAB per Play, ndersa `preview` krijon APK per instalim direkt. Ne te dy mjediset u ngarkuan vetem dy vlerat publike te Supabase.
 - U publikuan [privatesia](https://screamulus-privacy.vercel.app/privacy) dhe [kerkesat e fshirjes](https://screamulus-privacy.vercel.app/delete-account) ne shqip dhe anglisht. Te dy URL-te kthyen HTTP 200 pa hyrje ne llogari. Linket gjenden ne aplikacion dhe kerkesa e fshirjes eshte manuale me email te mbeshtetjes. Nuk u fshi asnje llogari apo shenim gjate proves.
-- U pergatiten [hapat e Play Console](RELEASE.md) dhe [ftesat, prova me nxenes dhe skenari per video](TESTIMI.md). Hapi pas AAB-se eshte ngarkimi i pare ne Internal testing dhe prova ne nje Android real, pastaj Closed testing.
+- U pergatiten [hapat e Play Console](RELEASE.md) dhe [prova me nxenes](TESTIMI.md).
 - U gjeneruan ikona 512 × 512 dhe feature graphic 1024 × 500 ne `release-assets/`. TypeScript, lint dhe 21 kontrolle kaluan.
 - U bllokuan lejet e panevojshme Android per storage dhe overlay. Android Auto Backup u caktivizua per te dhenat lokale te aplikacionit, perfshire sesionet e vizitorit.
-- [AAB versionCode 3](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/57fcf188-341d-4389-8f7f-ebb9f26ec36d) u nis me lejet e rishikuara. Build-i fillestar me versionCode 2 u anulua para perdorimit. Google Play Console konfirmoi se paketa eshte e lire dhe formulari Screamulus u plotesua deri te deklaratat per pronarin. Instalimi nga Play dhe opt-in i testuesve presin perfundimin e ketij hapi.
+- Play Console pranoi [AAB 1.0.0 (3)](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/57fcf188-341d-4389-8f7f-ebb9f26ec36d) me Target SDK 36. Agjenti e ruajti te Internal testing si draft. Hapi tjeter eshte konfigurimi i listes se testuesve, pastaj publikimi i testit dhe instalimi nga Play ne nje Android real.
 
 ## Vazhdimi: ekrane te vogla dhe hyrja Explore - 08.12.2026
 
