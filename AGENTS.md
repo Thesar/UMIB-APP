@@ -2,7 +2,7 @@
 
 Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before changing the product scope.
 
-- Developer: Thesar, working alone as confirmed on 11.12.2026. Amra was previously listed; this is historical context, not the current team. Route 1, "Per veten".
+- Solo developer: Thesar. Route 1, "Per veten".
 - First user: a student who struggles to connect a mathematical formula with its graph.
 - One job: help the student understand that connection by changing a simple graph with voice and phone tilt and explaining what changed.
 - Research: the first student confused amplitude with repetition and used AI for a quick answer. Other notes concern memorization and time spent preparing for October math tests. The third note lacks a specific exercise; do not invent missing evidence or interview details.
