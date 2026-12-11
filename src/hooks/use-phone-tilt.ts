@@ -1,9 +1,9 @@
 import { useFocusEffect } from 'expo-router';
-import { DeviceMotion } from 'expo-sensors';
+import { Accelerometer, DeviceMotion } from 'expo-sensors';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
-import { amplitudeFromTilt, smoothTilt, tiltAngle } from '@/lib/tilt-math';
+import { amplitudeFromTilt, androidTiltAngle, smoothTilt, tiltAngle } from '@/lib/tilt-math';
 
 export function usePhoneTilt() {
   const [status, setStatus] = useState<'idle' | 'starting' | 'active'>('idle');
@@ -14,7 +14,7 @@ export function usePhoneTilt() {
   const attempt = useRef(0);
   const focused = useRef(true);
   const pending = useRef(false);
-  const subscription = useRef<ReturnType<typeof DeviceMotion.addListener> | null>(null);
+  const subscription = useRef<{ remove: () => void } | null>(null);
   const neutral = useRef<number | null>(null);
   const lastEvent = useRef(0);
   const last = useRef({ angle: null as number | null, orientation: 0, received: 0 });
@@ -61,33 +61,45 @@ export function usePhoneTilt() {
     lastEvent.current = 0;
     receivedAt.current = 0;
     try {
-      // Request from the button gesture, before the web availability probe.
-      const permission = await DeviceMotion.requestPermissionsAsync();
+      const android = Platform.OS === 'android';
+      if (!android) {
+        const permission = await DeviceMotion.requestPermissionsAsync();
+        if (cancelled()) return false;
+        if (!permission.granted) throw new Error('Motion access was not allowed. You can still use voice or manual controls.');
+      }
+      const sensor = android ? Accelerometer : DeviceMotion;
+      const available = await sensor.isAvailableAsync();
       if (cancelled()) return false;
-      if (!permission.granted) throw new Error('Motion access was not allowed. You can still use voice or manual controls.');
-      const available = await DeviceMotion.isAvailableAsync();
-      if (cancelled()) return false;
-      if (!available) throw new Error('Tilt is unavailable here. Try Expo Go on your phone, or use the manual controls.');
-      DeviceMotion.setUpdateInterval(40);
-      subscription.current = DeviceMotion.addListener((measurement) => {
+      if (!available) throw new Error('This device has no available tilt sensor. You can use the manual controls.');
+      sensor.setUpdateInterval(40);
+      const updateTilt = (angle: number | null, orientation: number) => {
         if (cancelled()) return;
         lastEvent.current = Date.now();
-        const gravity = measurement.accelerationIncludingGravity;
-        const linear = measurement.acceleration;
-        // Remove hand acceleration when the platform provides it. Gravity
-        // gives a stable lean; a small hand movement should not jerk the wave.
-        const angle = gravity ? tiltAngle(gravity.x - (linear?.x ?? 0), gravity.y - (linear?.y ?? 0), gravity.z - (linear?.z ?? 0), measurement.orientation ?? 0) : null;
         if (angle === null) { last.current.received = 0; last.current.angle = null; return; }
-        if (neutral.current === null || last.current.orientation !== (measurement.orientation ?? 0)) {
+        if (neutral.current === null || last.current.orientation !== orientation) {
           neutral.current = angle; smoothed.current = 1.5;
           setCalibration((value) => value + 1);
         }
-        last.current = { angle, orientation: measurement.orientation ?? 0, received: Date.now() };
+        last.current = { angle, orientation, received: Date.now() };
         const next = amplitudeFromTilt(angle, neutral.current);
         const dt = receivedAt.current ? Math.min(150, Date.now() - receivedAt.current) : 40;
         smoothed.current = smoothTilt(smoothed.current, next, dt);
         receivedAt.current = Date.now();
-      });
+      };
+      if (android) {
+        // Android is portrait-locked. The accelerometer needs no activity permission.
+        subscription.current = Accelerometer.addListener(({ x, y, z }) => {
+          updateTilt(androidTiltAngle(x, y, z), 0);
+        });
+      } else {
+        subscription.current = DeviceMotion.addListener((measurement) => {
+          const gravity = measurement.accelerationIncludingGravity;
+          const linear = measurement.acceleration;
+          const orientation = measurement.orientation ?? 0;
+          const angle = gravity ? tiltAngle(gravity.x - (linear?.x ?? 0), gravity.y - (linear?.y ?? 0), gravity.z - (linear?.z ?? 0), orientation) : null;
+          updateTilt(angle, orientation);
+        });
+      }
       pending.current = false; setStatus('active'); return true;
     } catch (failure) {
       if (!cancelled()) {

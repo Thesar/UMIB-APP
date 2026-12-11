@@ -1,7 +1,7 @@
 import { createAudioPlayer } from 'expo-audio';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { amplitudeFromSamples } from '@/lib/wave-math';
 import { VOICE_LIMIT_SECONDS } from '@/lib/voice-wav';
@@ -15,6 +15,7 @@ export type CaptureRequest = {
   onSamples: (samples: Float32Array) => void;
   onStopped: () => void;
   isCancelled: () => boolean;
+  setPermissionPromptOpen: (open: boolean) => void;
 };
 export type StartCapture = (request: CaptureRequest) => Promise<Capture | null>;
 
@@ -31,6 +32,7 @@ export function useVoiceSession(beginCapture: StartCapture) {
   const focused = useRef(true);
   const openingCapture = useRef(false);
   const pending = useRef(false);
+  const permissionPromptOpen = useRef(false);
   const capture = useRef<Capture | null>(null);
   const recording = useRef<VoiceRecording | null>(null);
   const finishing = useRef<VoiceRecording | null>(null);
@@ -83,6 +85,7 @@ export function useVoiceSession(beginCapture: StartCapture) {
     capture.current = null;
     recording.current = null;
     pending.current = false;
+    permissionPromptOpen.current = false;
 
     if (!keepClip) {
       activeRecording?.discard();
@@ -121,7 +124,8 @@ export function useVoiceSession(beginCapture: StartCapture) {
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
-      // A permission dialog can briefly make iOS inactive during startup.
+      // Android can report its permission activity as backgrounding the app.
+      if (Platform.OS === 'android' && permissionPromptOpen.current) return;
       if (state === 'background' || (state === 'inactive' && !pending.current)) stop(false);
     });
     return () => subscription.remove();
@@ -170,6 +174,9 @@ export function useVoiceSession(beginCapture: StartCapture) {
     try {
       const nextCapture = await beginCapture({
         isCancelled: cancelled,
+        setPermissionPromptOpen: (open) => {
+          if (!cancelled()) permissionPromptOpen.current = open;
+        },
         onSamples: (samples) => {
           if (!cancelled()) latest.current = { value: amplitudeFromSamples(samples), received: Date.now() };
         },

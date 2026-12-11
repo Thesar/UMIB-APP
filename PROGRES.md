@@ -2,6 +2,11 @@
 
 Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Mikrofoni dhe animi ne Android - 12.12.2026
+
+- Ne Galaxy A53, build-i i instaluar e kthente kontrollin ne pauze gjate nisjes. Agjenti ndryshoi rrjedhen e lejes se mikrofonit, formatin e audios ne Android dhe leximin e animit nga akselerometri.
+- Prova ne A53 duhet te konfirmoje ndryshimin e A ne te dy kontrollet dhe degjimin e regjistrimit.
+
 ## Regjistrimi ne tri nivele - 12.12.2026
 
 - Agjenti e lidhi klipin me nivelin. Perputhja e vales e ndal regjistrimin. Klipi i nivelit te trete degjohet edhe ne rezultat.

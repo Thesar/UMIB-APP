@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { advanceHold, emptyHold, HOLD_MS } from '../src/lib/studio-challenge.ts';
-import { amplitudeFromTilt, smoothTilt, tiltAngle } from '../src/lib/tilt-math.ts';
+import { amplitudeFromTilt, androidTiltAngle, smoothTilt, tiltAngle } from '../src/lib/tilt-math.ts';
 
 import { amplitudeFromSamples, asymptotes, clampAmplitude, experimentNote, graphPath, PERIOD, sinePath, sineValue, TRIG_FUNCTIONS, trigValue } from '../src/lib/wave-math.ts';
 
@@ -67,6 +67,16 @@ test('target holds require three uninterrupted seconds and reset on drift or sta
   hold = advanceHold(hold, 3000, 2.2, 2, true);
   assert.equal(hold.completed, true);
   assert.equal(hold.elapsed, HOLD_MS);
+});
+
+test('Android portrait accelerometer centers upright and maps both directions of lean', () => {
+  const neutral = androidTiltAngle(0, 1, 0);
+  const lean = Math.PI / 9;
+  assert.equal(amplitudeFromTilt(neutral, neutral), 1.5);
+  assert.ok(amplitudeFromTilt(androidTiltAngle(-Math.sin(lean), Math.cos(lean), 0), neutral) > 1.5);
+  assert.ok(amplitudeFromTilt(androidTiltAngle(Math.sin(lean), Math.cos(lean), 0), neutral) < 1.5);
+  assert.equal(androidTiltAngle(0, 0, 1), null);
+  assert.equal(androidTiltAngle(0, 0, 0), null);
 });
 
 test('tilt is calibrated, bounded, wraps angles, and rejects flat or invalid readings', () => {

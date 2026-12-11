@@ -3,6 +3,7 @@ import { AudioModule, setAudioModeAsync, useAudioStream } from 'expo-audio';
 import type { AudioStreamBuffer } from 'expo-audio';
 import { File, Paths } from 'expo-file-system';
 import { useCallback, useRef } from 'react';
+import { AppState, Platform } from 'react-native';
 
 import { createVoiceWave } from '@/lib/voice-wav';
 
@@ -16,21 +17,54 @@ function updateAudioMode(mode: Parameters<typeof setAudioModeAsync>[0]) {
   return next;
 }
 
+function waitForForeground() {
+  if (AppState.currentState === 'active') return Promise.resolve(true);
+  return new Promise<boolean>((resolve) => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') finish(true);
+    });
+    const timer = setTimeout(() => finish(false), 1500);
+    function finish(active: boolean) {
+      clearTimeout(timer);
+      subscription.remove();
+      resolve(active);
+    }
+  });
+}
+
 export function useMicrophone() {
+  const android = Platform.OS === 'android';
   const receive = useRef<((buffer: AudioStreamBuffer) => void) | null>(null);
   const { stream } = useAudioStream({
-    sampleRate: 16000, channels: 1, encoding: 'float32',
+    sampleRate: android ? 44100 : 16000,
+    channels: 1,
+    encoding: android ? 'int16' : 'float32',
     onBuffer: (buffer) => receive.current?.(buffer),
   });
 
-  const begin = useCallback<StartCapture>(async ({ onSamples, onStopped, isCancelled }) => {
-    const permission = await AudioModule.requestRecordingPermissionsAsync();
+  const begin = useCallback<StartCapture>(async ({ onSamples, onStopped, isCancelled, setPermissionPromptOpen }) => {
+    let permission = await AudioModule.getRecordingPermissionsAsync();
+    if (isCancelled()) return null;
+    if (!permission.granted && permission.canAskAgain) {
+      setPermissionPromptOpen(true);
+      try {
+        permission = await AudioModule.requestRecordingPermissionsAsync();
+        if (isCancelled()) return null;
+        if (android && permission.granted && !(await waitForForeground())) {
+          throw new Error('Return to Studio, then start the microphone again.');
+        }
+      } finally {
+        setPermissionPromptOpen(false);
+      }
+    }
     if (isCancelled()) return null;
     if (!permission.granted) throw new Error('Microphone access is off. Use the manual controls, or enable microphone access in your device settings.');
     let wave: ReturnType<typeof createVoiceWave> | null = null;
     const onBuffer = (buffer: AudioStreamBuffer) => {
-      if (isCancelled()) return;
-      const samples = new Float32Array(buffer.data);
+      if (isCancelled() || !buffer.data?.byteLength) return;
+      const samples = android
+        ? Float32Array.from(new Int16Array(buffer.data), (sample) => sample / 32768)
+        : new Float32Array(buffer.data);
       onSamples(samples);
       if (buffer.channels === 1) wave?.append(samples, buffer.sampleRate);
     };
@@ -83,7 +117,7 @@ export function useMicrophone() {
       cleanup();
       throw new Error('The microphone could not start. Try again, or use the manual controls.');
     }
-  }, [stream]);
+  }, [android, stream]);
 
   return useVoiceSession(begin);
 }

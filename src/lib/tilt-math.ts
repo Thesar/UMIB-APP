@@ -7,6 +7,13 @@ export function tiltAngle(x: number, y: number, z: number, orientation = 0): num
   return Math.atan2(x, -y) - orientation * Math.PI / 180;
 }
 
+export function androidTiltAngle(x: number, y: number, z: number): number | null {
+  // Convert Android accelerometer readings from g to the signed gravity
+  // convention used for the portrait graph on both platforms.
+  const gravity = -9.80665;
+  return tiltAngle(x * gravity, y * gravity, z * gravity);
+}
+
 export function amplitudeFromTilt(angle: number, neutral: number) {
   // Wrap across -π/π before mapping ±35 degrees around the calibrated center.
   const delta = Math.atan2(Math.sin(angle - neutral), Math.cos(angle - neutral));

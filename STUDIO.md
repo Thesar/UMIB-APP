@@ -58,7 +58,7 @@ Trajneri eshte determinist dhe punon pa rrjet pas ngarkimit te aplikacionit; eti
 
 ## Animi i telefonit
 
-expo-sensors DeviceMotion kontrollohet vetem pasi studenti prek Start phone tilt. Leja kerkohet para kontrollit te disponueshmerise, edhe ne web. Nga pershpejtimi total hiqet pershpejtimi linear kur platforma e jep, qe graviteti te mos ngaterrohet me levizjen e dores. Graviteti ne boshtet x/y jep kendin e animit anash; pozicioni fillestar kalibrohet dhe diferenca e kendit normalizohet edhe rreth kufirit -π/π. Matjet merren cdo 40 ms ne refs dhe filtrohen sipas kohes, me nje zone te vogel kunder dridhjeve. Numri A publikohet cdo 100 ms; Reanimated e leviz vijen SVG ne UI thread mes ketyre leximeve. Telefoni i sheshte dhe matjet e pavlefshme nuk kualifikohen per sfide.
+Start phone tilt perdor akselerometrin ne Android. Ne iOS dhe web perdor DeviceMotion. Mbaje telefonin drejt per kalibrim, pastaj anoje anash. Numri A perditesohet cdo 100 ms. Telefoni i sheshte dhe matjet e pavlefshme nuk kualifikohen per sfide.
 
 Ne mungese te event-eve per pese sekonda, input-i ndalet me nje mesazh. Kur zgjidhet nje kontroll tjeter, Pause, largimi nga route ose background, subscription hiqet. Leja e vonuar nuk mund ta rifilloje pas anulimit. Ne web sensori kerkon nje pajisje me motion API dhe zakonisht HTTPS; ne desktop mund te jete i padisponueshem. Kontrollet manuale mbeten alternative.
 
