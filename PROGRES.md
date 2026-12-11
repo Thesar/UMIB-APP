@@ -10,6 +10,7 @@ Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 - U pergatiten [hapat e Play Console](RELEASE.md) dhe [ftesat, prova me nxenes dhe skenari per video](TESTIMI.md). Hapi pas AAB-se eshte ngarkimi i pare ne Internal testing dhe prova ne nje Android real, pastaj Closed testing.
 - U gjeneruan ikona 512 × 512 dhe feature graphic 1024 × 500 ne `release-assets/`. TypeScript, lint dhe 21 kontrolle kaluan.
 - U bllokuan lejet e panevojshme Android per storage dhe overlay. Android Auto Backup u caktivizua per te dhenat lokale te aplikacionit, perfshire sesionet e vizitorit.
+- [AAB versionCode 3](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/57fcf188-341d-4389-8f7f-ebb9f26ec36d) u nis me lejet e rishikuara. Build-i fillestar me versionCode 2 u anulua para perdorimit. Google Play Console konfirmoi se paketa eshte e lire dhe formulari Screamulus u plotesua deri te deklaratat per pronarin. Instalimi nga Play dhe opt-in i testuesve presin perfundimin e ketij hapi.
 
 ## Vazhdimi: ekrane te vogla dhe hyrja Explore - 08.12.2026
 

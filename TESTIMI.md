@@ -29,7 +29,7 @@ Përdor kode si `N01`, `N02`, `M01`. Pyet nëse mund ta përdorësh citatin pa e
 | 20–26 s | Krahaso valën me referencën dhe trego largësinë mes dy kulmeve | «Perioda bazë mbetet 2π» |
 | 26–30 s | Ngrije rezultatin dhe shfaq emrin Screamulus | «Provoje në Scream Studio» |
 
-Përdor një telefon testi dhe zërin tënd. Kontrollo nëse regjistrimi i ekranit dhe mikrofoni punojnë njëkohësisht. Nëse ndërpriten, filmoje ekranin me pajisje tjetër. Mbaj njoftimet të fshehura dhe llogaritë jashtë kuadrit. Për listing, Google Play pranon një video YouTube publike ose unlisted sipas [udhëzimit për asetet](https://support.google.com/googleplay/android-developer/answer/9866151).
+Përdor një telefon testi dhe zërin tënd. Kontrollo nëse regjistrimi i ekranit dhe mikrofoni punojnë njëkohësisht. Nëse ndërpriten, filmoje ekranin me pajisje tjetër. Mbaj njoftimet të fshehura dhe llogaritë jashtë kuadrit. Përshtat [titrat e përgatitur në shqip](release-assets/studio-demo-sq.srt) sipas videos së regjistruar. Për listing, Google Play pranon një video YouTube publike ose unlisted sipas [udhëzimit për asetet](https://support.google.com/googleplay/android-developer/answer/9866151).
 
 ## Teksti për listing
 

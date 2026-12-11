@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:04,000
+Si e ndryshon zëri grafikun?
+
+2
+00:00:04,000 --> 00:00:09,000
+y = A sin(x)
+
+3
+00:00:09,000 --> 00:00:20,000
+Zë më i fortë, amplitudë më e madhe.
+
+4
+00:00:20,000 --> 00:00:26,000
+Perioda bazë mbetet 2π.
+
+5
+00:00:26,000 --> 00:00:30,000
+Screamulus · Scream Studio
