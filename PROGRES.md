@@ -1,6 +1,12 @@
 # Progresi - Screamulus
 
-Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+
+## Regjistrimi ne tri nivele - 12.12.2026
+
+- Agjenti e lidhi klipin me nivelin. Perputhja e vales e ndal regjistrimin. Klipi i nivelit te trete degjohet edhe ne rezultat.
+- Chrome me audio sintetike verifikoi regjistrimin, ndaljen dhe degjimin ne te tri nivelet. Lint, TypeScript dhe 23 teste kaluan.
+- Faqet e privatesise dhe fshirjes jane online. Supabase ktheu nje mesim publik. Prova e build-it ne Android, testuesit per Closed testing dhe puna me nxenes mbeten per t'u konfirmuar.
 
 ## Regjistrimi i zerit ne Studio - 11.12.2026
 
