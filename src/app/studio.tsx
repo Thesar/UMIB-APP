@@ -77,7 +77,12 @@ export default function StudioScreen() {
     stopVoice(); stopTilt();
     setSnapshot(completed ?? { amplitude, source, functionId, targetReached: false, targetAmplitude: step === 'challenge' ? target.amplitude : undefined, completedChallenges: step === 'challenge' ? round : 0 });
   }
-  function nextRound() { setRound((value) => value + 1); setCompleted(null); setInteracted(false); }
+  function nextRound() {
+    stopVoice(false);
+    setRound((value) => value + 1);
+    setCompleted(null);
+    setInteracted(false);
+  }
   function again() {
     stopVoice(false); stopTilt(); setSource('voice'); setManualAmplitude(1); setInteracted(false); setStep('explore'); setRound(0); setCompleted(null); setSnapshot(null);
   }
@@ -85,7 +90,7 @@ export default function StudioScreen() {
   const progress = completed ? HOLD_MS : hold.elapsed;
   const recording = microphone.recordingStatus === 'recording';
   const finishing = microphone.recordingStatus === 'finishing';
-  const voiceClip = source === 'voice' ? <VoiceClipControls duration={microphone.clip?.duration}
+  const voiceClip = source === 'voice' ? <VoiceClipControls duration={microphone.clip?.duration} level={challenge ? round + 1 : undefined}
     recording={recording} finishing={finishing} playing={microphone.playing}
     canPlay={!microphone.listening && !microphone.busy} error={microphone.recordingError}
     recordDisabled={microphone.busy} onRecord={snapshot || completed ? undefined : () => { void toggleRecording(); }}
@@ -112,7 +117,7 @@ export default function StudioScreen() {
       <StudioControls source={source} amplitude={amplitude} disabled={!!completed} onSource={chooseSource} onAdjust={adjust}
         microphone={microphone} tilt={tilt} onMicrophone={() => { void toggleMicrophone(); }} onTilt={() => { void toggleTilt(); }} onCalibrate={tilt.calibrate} />
       {voiceClip}
-      {completed ? <Pressable accessibilityRole="button" onPress={round === WAVE_TARGETS.length - 1 ? freeze : nextRound} style={styles.primary}><Text style={styles.primaryText}>{round === WAVE_TARGETS.length - 1 ? t("All 3 waves matched · reflect") : t("Next target wave")}</Text><StudioIcon kind="arrow" size={22} /></Pressable>
+      {completed ? <Pressable accessibilityRole="button" disabled={finishing} onPress={round === WAVE_TARGETS.length - 1 ? freeze : nextRound} style={[styles.primary, finishing && styles.disabled]}><Text style={styles.primaryText}>{round === WAVE_TARGETS.length - 1 ? t("All 3 waves matched · reflect") : t("Next target wave")}</Text><StudioIcon kind="arrow" size={22} /></Pressable>
         : challenge ? <Pressable accessibilityRole="button" onPress={() => { stopVoice(false); stopTilt(); setStep('explore'); setInteracted(false); }} style={styles.secondary}><Text style={styles.secondaryText}>{t("Back to free exploration")}</Text></Pressable>
         : <>
           <Pressable accessibilityRole="button" onPress={startChallenge} style={styles.primary}><Text style={styles.primaryText}>{t("Ready? Match a wave")}</Text><StudioIcon kind="arrow" size={22} /></Pressable>

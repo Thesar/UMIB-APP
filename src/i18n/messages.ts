@@ -64,6 +64,8 @@ export const albanian: Record<string, string> = {
   'Stop recording': 'Ndalo regjistrimin',
   'Preparing your clip…': 'Duke përgatitur regjistrimin…',
   'Latest clip · {seconds} s': 'Regjistrimi i fundit · {seconds} s',
+  'Level {level} clip · {seconds} s': 'Regjistrimi i nivelit {level} · {seconds} s',
+  'Record this level and listen back after you stop or match the wave.': 'Regjistro këtë nivel dhe dëgjoje pasi ta ndalosh regjistrimin ose ta përputhësh valën.',
   'Play my voice': 'Dëgjo zërin tim',
   'Stop playback': 'Ndalo dëgjimin',
   'Delete clip': 'Fshije regjistrimin',

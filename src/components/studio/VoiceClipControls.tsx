@@ -7,6 +7,7 @@ import StudioIcon from './StudioIcon';
 
 type Props = {
   duration?: number;
+  level?: number;
   recording: boolean;
   finishing: boolean;
   playing: boolean;
@@ -19,14 +20,21 @@ type Props = {
 };
 
 export default function VoiceClipControls({
-  duration, recording, finishing, playing, canPlay, error, recordDisabled, onRecord, onPlay, onDelete,
+  duration, level, recording, finishing, playing, canPlay, error, recordDisabled, onRecord, onPlay, onDelete,
 }: Props) {
   const { t } = useLanguage();
   if (!onRecord && duration === undefined && !finishing && !error) return null;
-  const description = recording ? t('Recording your voice…')
-    : finishing ? t('Preparing your clip…')
-      : duration !== undefined ? t('Latest clip · {seconds} s', { seconds: duration.toFixed(1) })
-        : t('Record up to 1 minute. The clip stays on this device.');
+  let description = level === undefined
+    ? t('Record up to 1 minute. The clip stays on this device.')
+    : t('Record this level and listen back after you stop or match the wave.');
+  if (duration !== undefined) {
+    const seconds = duration.toFixed(1);
+    description = level === undefined
+      ? t('Latest clip · {seconds} s', { seconds })
+      : t('Level {level} clip · {seconds} s', { level, seconds });
+  }
+  if (recording) description = t('Recording your voice…');
+  if (finishing) description = t('Preparing your clip…');
 
   return <View style={styles.panel}>
     <Text style={[styles.status, recording && styles.recording]} accessibilityLiveRegion="polite">{description}</Text>
