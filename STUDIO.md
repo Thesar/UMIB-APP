@@ -10,7 +10,7 @@ Gjuha ndryshohet me SQ/EN ne krye dhe mbahet pas rihapjes. Mbeshteten anglishtja
 
 1. Nis `npx.cmd expo start` dhe hape aplikacionin ne Expo Go me SDK 58. Nga faqja kryesore zgjidh Enter Scream Studio, ose nga mesimi Amplitude zgjidh Try it in Scream Studio.
    Zgjidh sin, cos, tan, cot (cotangent/cotang), sec ose csc. Nderrimi i funksionit ndal input-et dhe pastron progresin e sfidave. Ne sfide mbetet funksioni i zgjedhur; per ta nderruar kthehu ne eksplorim.
-2. Prek mikrofonin. Leja kerkohet vetem tani. Fol me ze normal, pastaj ndrysho pak nivelin e zerit: A dhe lartesia e grafikut duhet te ndryshojne. Perseritja mbetet e njejte.
+2. Prek mikrofonin ose zgjidh **Regjistro zerin tim**. Fol lehte, pastaj pak me forte dhe shiko si ndryshon A. Per ta degjuar zerin, zgjidh **Ndalo regjistrimin** ose ngrije grafikun, pastaj prek **Degjo zerin tim**.
 3. Provo Phone tilt: mbaje telefonin drejt, prek Start dhe anoje anash. Pozicioni fillestar eshte A = 1.5; rreth 35 grade ne secilen ane mbulojne kufijte 0-3. Use this position as center e kalibron perseri. Ne Manual ka preset 0.75, 1.5, 2.25 dhe +/− me hap 0.25.
 4. Ready? Match a wave nis tri sfida: A = 0.75, 2.25, pastaj 1.5. Vija e nderprere lime eshte caku; vija e plote eshte vala e studentit. A duhet te qendroje brenda ±0.20 per 3000 ms pa nderprerje. Shfaqet progresi 0-3 sekonda dhe Wave matched vetem pas mbajtjes se plote. Next target wave nis sfiden tjeter.
 5. Largimi nga caku, Pause, input i vjeter/munguar, nderrimi i kontrollit, rikalibrimi, blur/background ose vonesa e kohesit mbi 350 ms e nisin mbajtjen nga zero. Ne perfundim ndalen sensoret dhe ngrihet amplituda reale e mostrimit te fundit. All 3 waves matched e hap reflektimin; nga eksplorimi mund te ruhet edhe nje prove e lire pa sfida. Zgjidh cfare ndryshon kur A rritet dhe shiko shpjegimin per lartesine dhe perseritjen.
@@ -31,9 +31,8 @@ Grafiku eshte y = A f(x), ku f eshte funksioni trigonometrik i zgjedhur; nuk esh
 
 ## Mikrofoni dhe privatesia
 
-- Ne iOS/Android perdoret useAudioStream nga expo-audio. Nuk thirren API-te e regjistrimit ne fajll.
-- Ne web perdoren getUserMedia dhe nje AudioContext analyser. Hook-u useAudioStream.web i versionit te instaluar kthen stream null, prandaj nuk perdoret per browser.
-- Ne web duhet HTTPS ose localhost per lejen e mikrofonit. Nuk lidhet audio me altoparlantin.
+- Regjistrimi eshte opsional. Klipi i fundit mbetet ne pajisje dhe mund te fshihet ne Studio. Pastrohet kur del nga Studio, nderron kontrollin ose kalon aplikacionin ne sfond.
+- Ne web duhet HTTPS ose localhost per lejen e mikrofonit.
 - Mostrat perpunohen ne memorie dhe nuk dergohen ne Supabase. Ruhen vetem formula e ngrire, menyra e kontrollit, statusi i sfides dhe shpjegimi i shkruar.
 - Pause, largimi nga route, background dhe nderprerjet e input-it i lirojne burimet. Kerkesa e vonuar per leje nuk mund ta rifilloje mikrofonin pasi studenti e ka anuluar. Pas nje minute mikrofoni ndalet dhe mund te niset perseri.
 - Per prove ne telefon kontrollo edhe refuzimin e lejes, kthimin ne Home, bllokimin e telefonit dhe kthimin ne aplikacion. Mos e sheno proven si te kryer pa e provuar vertet.

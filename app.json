@@ -48,7 +48,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Screamulus uses your microphone to control a graph on your device. Audio is not saved or uploaded.",
+          "microphonePermission": "Screamulus uses your microphone to move a graph and lets you record a temporary clip to play on this device.",
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }

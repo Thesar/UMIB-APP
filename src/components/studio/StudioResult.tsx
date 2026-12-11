@@ -1,6 +1,6 @@
 import { useLanguage } from '@/providers/LanguageProvider';
 import { Link } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { studio } from '@/constants/studio-theme';
@@ -14,7 +14,7 @@ import StudioIcon from './StudioIcon';
 import GraphCoach from './GraphCoach';
 import WaveGraph from './WaveGraph';
 
-export default function StudioResult({ snapshot, onAgain }: { snapshot: ExperimentSnapshot; onAgain: () => void }) {
+export default function StudioResult({ snapshot, onAgain, voiceClip }: { snapshot: ExperimentSnapshot; onAgain: () => void; voiceClip?: ReactNode }) {
   const { t } = useLanguage();
   const [answer, setAnswer] = useState<string | null>(null);
   const info = functionInfo(snapshot.functionId);
@@ -37,6 +37,7 @@ export default function StudioResult({ snapshot, onAgain }: { snapshot: Experime
       <Text style={styles.summaryText}>{snapshot.source === 'voice' ? t("Made with your voice") : snapshot.source === 'tilt' ? t("Made with phone tilt") : t("Made with manual controls")}</Text>
       <Text style={styles.summaryText}>{snapshot.targetReached ? t('✓ {count}/3 targets held for 3 seconds', { count: snapshot.completedChallenges ?? 1 }) : t("Free exploration")}</Text>
     </View>
+    {voiceClip}
     <Text style={styles.question}>{t('For A > 0, what changes when A increases?')}</Text>
     {options.map((option) => <Pressable key={option.id}
       accessibilityRole="radio" aria-checked={answer === option.id} accessibilityState={{ checked: answer === option.id }} onPress={() => setAnswer(option.id)}

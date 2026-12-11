@@ -2,6 +2,11 @@
 
 Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Regjistrimi i zerit ne Studio - 11.12.2026
+
+- Agjenti shtoi regjistrimin, degjimin dhe fshirjen e nje klipi deri ne nje minute. Grafiku leviz gjate regjistrimit. Klipi mbetet ne pajisje dhe politika publike e privatesise u perditesua ne dy gjuhe.
+- Chrome me audio sintetike verifikoi regjistrimin, degjimin pas ngrirjes se grafikut dhe pastrimin e klipit. Prova ne telefon mbetet hapi i radhes para nje build-i te ri ne Play.
+
 ## Pergatitja per Android dhe Play Store - 11.12.2026
 
 - Thesar konfirmoi se punon vetem dhe mund te rekrutoje 12 persona. Rekrutimi, opt-in dhe prova ne klase ende nuk jane konfirmuar.

@@ -1,7 +1,47 @@
 import { useCallback } from 'react';
 
 import { useVoiceSession } from './use-voice-session';
-import type { StartCapture } from './use-voice-session';
+import type { StartCapture, VoiceClip, VoiceRecording } from './use-voice-session';
+
+function recordVoice(media: MediaStream): VoiceRecording {
+  const recorder = new MediaRecorder(media);
+  const chunks: Blob[] = [];
+  const startedAt = performance.now();
+  let failed = false;
+  let stopped = false;
+  let resolveStop: (() => void) | undefined;
+  recorder.ondataavailable = ({ data }) => { if (data.size) chunks.push(data); };
+  recorder.onstop = () => {
+    stopped = true;
+    resolveStop?.();
+  };
+  recorder.onerror = () => { failed = true; resolveStop?.(); };
+  recorder.start();
+
+  return {
+    discard() {
+      recorder.ondataavailable = null;
+      if (recorder.state !== 'inactive') recorder.stop();
+    },
+    async finish(): Promise<VoiceClip | null> {
+      const finishedAt = performance.now();
+      if (!stopped && !failed) {
+        await new Promise<void>((resolve) => {
+          const timeout = setTimeout(() => { failed = true; resolve(); }, 3000);
+          resolveStop = () => { clearTimeout(timeout); resolve(); };
+          if (recorder.state !== 'inactive') recorder.stop();
+        });
+      }
+      recorder.ondataavailable = null;
+      recorder.onstop = null;
+      recorder.onerror = null;
+      if (failed) throw new Error('Recording could not finish.');
+      if (!chunks.length) return null;
+      const uri = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || chunks[0].type }));
+      return { uri, duration: (finishedAt - startedAt) / 1000, dispose: () => URL.revokeObjectURL(uri) };
+    },
+  };
+}
 
 export function useMicrophone() {
   const begin = useCallback<StartCapture>(async ({ onSamples, onStopped, isCancelled }) => {
@@ -19,19 +59,19 @@ export function useMicrophone() {
       void context.close().catch(() => undefined);
     };
     try {
-      // There is no MediaRecorder and no file or network destination.
       media = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }, video: false });
-      if (isCancelled()) { cleanup(); return () => undefined; }
-      source = context.createMediaStreamSource(media);
+      const stream = media;
+      if (isCancelled()) { cleanup(); return null; }
+      source = context.createMediaStreamSource(stream);
       const analyser = context.createAnalyser();
       analyser.fftSize = 1024;
       source.connect(analyser);
       await context.resume();
-      if (isCancelled()) { cleanup(); return () => undefined; }
+      if (isCancelled()) { cleanup(); return null; }
       const samples = new Float32Array(analyser.fftSize);
       timer = setInterval(() => { analyser.getFloatTimeDomainData(samples); onSamples(samples); }, 60);
       media.getTracks().forEach((track) => { track.onended = onStopped; });
-      return cleanup;
+      return { release: cleanup, record: () => recordVoice(stream) };
     } catch (failure) {
       cleanup();
       if (failure instanceof DOMException && failure.name === 'NotAllowedError') {

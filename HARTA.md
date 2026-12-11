@@ -39,7 +39,7 @@ Per detyren e Supabase (04.11.2026), lista dhe detajet lexohen nga databaza real
 - Eksplorim i gjashte funksioneve trigonometrike dhe shkallezimit vertikal: fillon nga amplituda e sin/cos dhe krahason tan/cot/sec/csc me asimptotat e tyre. Zeri, animi dhe butonat kontrollojne te njejtin A.
 - Nje udhezim para fillimit qe shpjegon se zeri dhe animi jane kontrolle per grafikun; nuk po paraqitet vala e sakte e audios.
 - Kerkesa per lejen e mikrofonit vetem kur studenti nis eksperimentin.
-- Fillo, ndalo dhe provo perseri, me nje sesion te shkurter pa ngarkuar audio ne server.
+- Regjistro zerin duke levizur grafikun dhe degjo klipin e perkohshem ne pajisje.
 - Grafik dhe shpjegim i thjeshte ne fund te proves.
 - Trajner udhezues qe punon lokalisht: shpjegon formulen e ngrire, sugjeron si te permiresohet reflektimi dhe kontrollon nje parashikim numerik. Nuk vlereson automatikisht kuptimin e nje shpjegimi te lire. Reflektimi dhe trajneri mbeten te perdorshem kur ruajtja online nuk eshte ne dispozicion.
 - Nese leja refuzohet ose sensori mungon, studenti mund te kthehet te mesimi dhe ta provoje grafikun me kontrolle manuale ne te njejtin ekran.
