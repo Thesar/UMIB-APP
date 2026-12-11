@@ -10,7 +10,7 @@ Perditesuar: 11.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 - U pergatiten [hapat e Play Console](RELEASE.md) dhe [prova me nxenes](TESTIMI.md).
 - U gjeneruan ikona 512 × 512 dhe feature graphic 1024 × 500 ne `release-assets/`. TypeScript, lint dhe 21 kontrolle kaluan.
 - U bllokuan lejet e panevojshme Android per storage dhe overlay. Android Auto Backup u caktivizua per te dhenat lokale te aplikacionit, perfshire sesionet e vizitorit.
-- Play Console pranoi [AAB 1.0.0 (3)](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/57fcf188-341d-4389-8f7f-ebb9f26ec36d) me Target SDK 36. Agjenti e ruajti te Internal testing si draft. Hapi tjeter eshte konfigurimi i listes se testuesve, pastaj publikimi i testit dhe instalimi nga Play ne nje Android real.
+- Agjenti publikoi AAB 1.0.0 (3) me Target SDK 36 ne Internal testing. Play Console e shfaq testin aktiv me nje adrese te autorizuar. Hapi tjeter eshte [instalimi nga Google Play](https://play.google.com/apps/internaltest/4701318163724554020) ne nje Android real dhe mbledhja e 12 testuesve per Closed testing.
 
 ## Vazhdimi: ekrane te vogla dhe hyrja Explore - 08.12.2026
 
