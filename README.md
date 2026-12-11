@@ -1,6 +1,6 @@
 # Screamulus
 
-Screamulus is an educational mathematics mobile application developed using React Native, Expo, and TypeScript.
+Screamulus is Thesar's solo university coursework project. It is an educational mathematics mobile app built with React Native, Expo, and TypeScript.
 
 ## Project Idea
 
@@ -56,21 +56,19 @@ See [CHECKOFF-J6.md](CHECKOFF-J6.md) for the two-phone privacy demonstration, th
 
 ## Developer
 
-University coursework project by Thesar and Amra. See [EKIPI.md](EKIPI.md) for team details.
+[Thesar](https://github.com/Thesar) is the creator, owner, and sole developer of Screamulus.
 
 ## Product Planning
 
-- [EKIPI.md](EKIPI.md): team, project idea, and first user role.
+- [EKIPI.md](EKIPI.md): project ownership, idea, and first user role.
 - [BISEDAT.md](BISEDAT.md): interview questions and three sets of student notes, including the October test dates and any unreported details.
 - [HARTA.md](HARTA.md): proposed MVP, four-screen flow, and scope.
 - [PITCH.md](PITCH.md): five-part pitch, rehearsal log, and phone demo guide.
 - [DOREZIM.md](DOREZIM.md): submission text and the required phone screenshot attachment.
 - [SHEMBUJ.md](SHEMBUJ.md): example interview notes, sample product decisions, and a matching demonstration pitch.
 
-The team has selected **Route 1 - For ourselves**, matching the study-app track in the [official project plan](https://artifacts.agonbajgora.com/s/V5rlkg6yvdJqqCGJlpr-o1WZKnnPVvBHopCHDgpTh_Y/projekti.html). This track requires at least 10 real users each week during weeks 10-12.
-
-The repository is public, and Amruke1 has been invited as a collaborator. Three sets of student notes are recorded, and the product map and pitch reflect them. The team reported two pitch rehearsals of approximately one minute each. Invitation acceptance, the phone demonstration, and the Student Hub submission are still pending.
+Thesar selected **Route 1 - For ourselves**, matching the study-app track in the [official project plan](https://artifacts.agonbajgora.com/s/V5rlkg6yvdJqqCGJlpr-o1WZKnnPVvBHopCHDgpTh_Y/projekti.html). This track requires at least 10 real users each week during weeks 10-12.
 
 ## AI Assistance
 
-ChatGPT/Codex assisted with initial lesson content and components, planning documents, example interview notes, the web theme fix, the SDK 58 upgrade, and the Supabase integration. The team is responsible for reviewing the work and explaining it during check-offs.
+ChatGPT/Codex assisted with initial lesson content and components, planning documents, example interview notes, the web theme fix, the SDK 58 upgrade, and the Supabase integration. Thesar reviews the work and explains it during check-offs.
