@@ -4,6 +4,7 @@ Source documents: `EKIPI.md`, `BISEDAT.md`, and `HARTA.md`. Read them before cha
 
 - Solo developer: Thesar. Route 1, "Per veten".
 - First user: a student who struggles to connect a mathematical formula with its graph.
+- The local unit-circle lesson opens from Home and teaches the circle in six interactive steps in English and Albanian, using Kosovo Grade 11 sources. It links the circle to the sine and cosine graphs and then to Studio.
 - One job: help the student understand that connection by changing a simple graph with voice and phone tilt and explaining what changed.
 - Research: the first student confused amplitude with repetition and used AI for a quick answer. Other notes concern memorization and time spent preparing for October math tests. The third note lacks a specific exercise; do not invent missing evidence or interview details.
 - Flow: lesson list > lesson details > Scream Studio > result. Studio now has free exploration with voice, phone tilt, or manual amplitude; three target waves held for three seconds each; a frozen graph; and private written reflections. Physical tilt verification is recorded separately in PROGRES.md.

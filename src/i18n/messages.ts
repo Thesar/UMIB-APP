@@ -3,6 +3,23 @@
 export type Language = 'en' | 'sq';
 export const LANGUAGE_KEY = 'screamulus.language.v1';
 export const albanian: Record<string, string> = {
+  'The trigonometric circle': 'Rrethi trigonometrik',
+  'Move a point around the unit circle and see how its coordinates become waves.': 'Lëvize pikën në rrethin njësi dhe shiko si koordinatat e saj krijojnë valë.',
+  'Explore the circle': 'Eksploro rrethin',
+  'Explore the trigonometric circle': 'Eksploro rrethin trigonometrik',
+  'Lesson steps': 'Hapat e mësimit',
+  'Drag or tap around the circle, or choose an angle below.': 'Zvarrite pikën në rreth, preke rrethin ose zgjidh një kënd më poshtë.',
+  'Decrease angle by 1 degree': 'Zvogëlo këndin për 1 shkallë',
+  'Increase angle by 1 degree': 'Rrite këndin për 1 shkallë',
+  'Point on an axis': 'Pika është në bosht',
+  'Quadrant {number} · Reference angle {angle}°': 'Kuadranti {number} · Këndi referues {angle}°',
+  'undefined': 'i papërcaktuar',
+  'Exact values': 'Vlerat e sakta',
+  'Try it yourself': 'Provoje vetë',
+  'Try again. Move the point or reread the example.': 'Provo përsëri. Lëvize pikën ose rilexo shembullin.',
+  'Previous lesson step': 'Hapi i mëparshëm',
+  'Next lesson step': 'Hapi tjetër',
+  'Kosovo math resources': 'Burime të matematikës në Kosovë',
   'Privacy policy': 'Politika e privatësisë',
   'Privacy & data': 'Privatësia dhe të dhënat',
   'Request account or data deletion': 'Kërko fshirjen e llogarisë ose të të dhënave',

@@ -43,6 +43,7 @@ function Navigation() {
       >
         <Stack.Screen name="index" options={{ title: "Screamulus", headerShown: false }} />
         <Stack.Screen name="studio" options={{ title: "Scream Studio", headerRight: () => <LanguageSwitch /> }} />
+        <Stack.Screen name="unit-circle" options={{ title: t('The trigonometric circle'), headerRight: () => <LanguageSwitch /> }} />
         <Stack.Screen name="artikull/[id]" options={{ title: t("Math Lesson"), headerBackTitle: 'Screamulus' }} />
         <Stack.Screen name="account" options={{ title: t("Your account"), headerRight: () => <LanguageSwitch /> }} />
       </Stack>

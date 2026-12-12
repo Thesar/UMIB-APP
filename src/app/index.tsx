@@ -39,7 +39,11 @@ export default function HomeScreen() {
           <Link href="/studio" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.primaryText}>{t("Enter Scream Studio")}</Text><StudioIcon kind="arrow" size={21} /></Pressable></Link>
           <Text style={styles.heroFoot}>{t('TRIG LAB  /  VOICE + TILT + TARGETS')}</Text>
         </View>
-        <View style={styles.notebookStrip}><View style={styles.notebookIcon}><StudioIcon kind="wave" size={20} color={studio.purple} /></View><Text style={styles.notebookText}>{t("Try a wave. Find the connection.")}{'\n'}<Text style={styles.notebookMuted}>{t("Keep what you learn in your private notes.")}</Text></Text></View>
+        <Link href="/unit-circle" asChild><Pressable accessibilityRole="link" accessibilityLabel={t('Explore the trigonometric circle')} style={styles.notebookStrip}>
+          <View style={styles.notebookIcon}><Text style={styles.circleIcon}>◯</Text></View>
+          <Text style={styles.notebookText}>{t('The trigonometric circle')}{'\n'}<Text style={styles.notebookMuted}>{t('Explore the circle')}</Text></Text>
+          <StudioIcon kind="arrow" size={18} color={studio.purple} />
+        </Pressable></Link>
         <View style={styles.libraryHeading}><View style={{ flex: 1 }}><Text style={styles.kicker}>{t("THE IDEAS BEHIND THE WAVES")}</Text><Text style={styles.libraryTitle}>{t("Explore the lessons")}</Text></View>{lessons ? <Text style={styles.count}>{t('{count} lessons', { count: lessons.length })}</Text> : null}</View>
         <View style={styles.filters}>
           <Pressable accessibilityRole="button" aria-pressed={!calculusOnly} accessibilityState={{ selected: !calculusOnly }} onPress={() => setCalculusOnly(false)} style={[styles.filter, !calculusOnly && styles.filterActive]}><Text style={[styles.filterText, !calculusOnly && styles.filterTextActive]}>{t("All lessons")}</Text></Pressable>
@@ -78,6 +82,7 @@ const styles = StyleSheet.create({
   heroFoot: { color: studio.faint, fontSize: 7, lineHeight: 13, letterSpacing: 1.3, textAlign: 'center', marginTop: 14 },
   notebookStrip: { flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 27 },
   notebookIcon: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: '#1B2036' },
+  circleIcon: { color: studio.purple, fontSize: 23 },
   notebookText: { color: studio.text, fontSize: 12, lineHeight: 21, flex: 1 },
   notebookMuted: { color: studio.faint, fontSize: 11 },
   libraryHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 15, borderTopWidth: 1, borderTopColor: studio.border },

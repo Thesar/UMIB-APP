@@ -36,6 +36,7 @@ Per detyren e Supabase (04.11.2026), lista dhe detajet lexohen nga databaza real
 ## Brenda MVP-se
 
 - Lista dhe detajet ekzistuese si hyrje te shkurtra ne temat matematikore.
+- Rrethi trigonometrik në gjashtë hapa interaktivë, në shqip dhe anglisht, me lidhje nga faqja kryesore te Studio.
 - Eksplorim i gjashte funksioneve trigonometrike dhe shkallezimit vertikal: fillon nga amplituda e sin/cos dhe krahason tan/cot/sec/csc me asimptotat e tyre. Zeri, animi dhe butonat kontrollojne te njejtin A.
 - Nje udhezim para fillimit qe shpjegon se zeri dhe animi jane kontrolle per grafikun; nuk po paraqitet vala e sakte e audios.
 - Kerkesa per lejen e mikrofonit vetem kur studenti nis eksperimentin.

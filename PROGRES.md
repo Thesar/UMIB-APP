@@ -2,6 +2,11 @@
 
 Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Rrethi trigonometrik - 12.12.2026
+
+- Agjenti shtoi gjashtë hapa në shqip dhe anglisht me rreth të lëvizshëm, grafikë të lidhur dhe ushtrime me përgjigje. Përmbajtja origjinale mbështetet te [KREN Kosova · Matematika 11](https://edu.kren-ks.eu/local/krenhub/course.php?id=671) dhe [modelet e Maturës](https://masht.rks-gov.net/wp-content/uploads/2022/05/programi-orientues-dhe-modele-te-pyetje-per-provimin-e-matures-shteteror_1.pdf#page=178).
+- Prova në Chrome me gjerësi 320 px dhe pa rrjet verifikoi lëvizjen e pikës, vlerat e sakta, ndërrimin e gjuhës dhe ushtrimet. Hapi tjetër është prova e prekjes në telefon.
+
 ## Mikrofoni dhe animi ne Android - 12.12.2026
 
 - Ne Galaxy A53, build-i i instaluar e kthente kontrollin ne pauze gjate nisjes. Agjenti ndryshoi rrjedhen e lejes se mikrofonit, formatin e audios ne Android dhe leximin e animit nga akselerometri.
