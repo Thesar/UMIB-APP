@@ -5,6 +5,7 @@ Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 ## Mikrofoni dhe animi ne Android - 12.12.2026
 
 - Ne Galaxy A53, build-i i instaluar e kthente kontrollin ne pauze gjate nisjes. Agjenti ndryshoi rrjedhen e lejes se mikrofonit, formatin e audios ne Android dhe leximin e animit nga akselerometri.
+- [AAB 1.0.0 (5)](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/8ba0f826-e1ee-416d-a72b-4eff82f780e4) kaloi verifikimin e firmes, manifestit dhe gjenerimin e APK-ve per konfigurim ARM64/Android 12. Lint, TypeScript dhe 24 teste kaluan.
 - Prova ne A53 duhet te konfirmoje ndryshimin e A ne te dy kontrollet dhe degjimin e regjistrimit.
 
 ## Regjistrimi ne tri nivele - 12.12.2026
