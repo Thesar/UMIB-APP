@@ -12,11 +12,11 @@ const exampleX = { sin: 'π/2', cos: '0', tan: 'π/4', cot: 'π/4', sec: '0', cs
 
 // This is a transparent, deterministic study guide, not an LLM or a grade.
 // The function metadata comes from the same definition as the displayed graph.
-export function explainExperiment(snapshot: ExperimentSnapshot, reflection: string, info: FunctionInfo, language: 'en' | 'sq' = 'en'): GuidedExplanation {
+export function explainExperiment(snapshot: ExperimentSnapshot, reflection: string | null, info: FunctionInfo, language: 'en' | 'sq' = 'en'): GuidedExplanation {
   const a = snapshot.amplitude;
   if (!Number.isFinite(a) || a < 0 || a > 3 || info.id !== (snapshot.functionId ?? 'sin')) throw new Error('The frozen experiment is invalid.');
-  const text = reflection.trim();
-  if (!text || text.length > 800) throw new Error('Write a reflection between 1 and 800 characters.');
+  const text = reflection?.trim() ?? '';
+  if (reflection !== null && (!text || text.length > 800)) throw new Error('Write a reflection between 1 and 800 characters.');
   const formula = `y = ${a.toFixed(2)} ${info.id}(x)`;
   const point = exampleX[info.id];
   const scale = a === 0 ? 'The graph is flat wherever the function is defined.'

@@ -1,0 +1,10 @@
+{
+  "name": "screamulus-graph-coach",
+  "main": "graph-coach.mjs",
+  "compatibility_date": "2026-12-13",
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "DAILY_BUDGET", "class_name": "DailyBudget" }] },
+  "exports": { "DailyBudget": { "type": "durable-object", "storage": "sqlite" } },
+  "ratelimits": [{ "name": "BURST_LIMIT", "namespace_id": "57031", "simple": { "limit": 8, "period": 60 } }],
+  "observability": { "enabled": false }
+}

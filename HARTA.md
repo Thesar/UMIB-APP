@@ -2,7 +2,7 @@
 
 Statusi: MVP ne zhvillim, i rishikuar sipas tri shenimeve ne BISEDAT.md. Me kerkesen e ekipit me 06.12.2026 Studio u zgjerua me eksplorim te lire te sin/cos/tan/cot/sec/csc, kontroll me anim dhe tri sfida me mbajtje te A per tre sekonda. Statusi i provave ne telefon shenohet ne PROGRES.md.
 
-Me 08.12.2026 u shtua trajneri udhezues lokal ne rezultat. Ekipi zgjodhi te shmange kostot e API-se: ky version jep shpjegime matematikore dhe sugjerime te percaktuara ne pajisje, pa pretenduar pergjigje nga AI.
+Rezultati ka udhëzues lokal dhe një shpjegim opsional me AI nga serveri. Kur AI nuk është në dispozicion, shfaqet shpjegimi lokal.
 
 [SHEMBUJ.md](SHEMBUJ.md) tregon si mund te lidhen shenimet e bisedave me vendimet per MVP-ne.
 
@@ -62,9 +62,7 @@ Harta me lart pershkruan rrjedhen kryesore te te mesuarit. Projekti do te perfsh
 - Gjendjet ngarkim, bosh, gabim dhe sukses, bashke me sjelljen kur rrjeti, lejet ose AI nuk jane ne dispozicion.
 - APK per telefon, deklarim te perdorimit te AI, video dhe demonstrim sipas planit te semestrit.
 
-Backend-i per mesimet, llogarite guest dhe shenimet personale me RLS jane ndertuar per detyren e Supabase. Jane shtuar llogarite me email permes Brevo-s dhe Studio per amplituden me mikrofon, anim, kontrolle manuale dhe sfida. Funksioni me AI dhe APK-ja mbeten te planifikuara. Statusi i provave reale eshte ne PROGRES.md.
-
-Trajneri lokal i 08.12 nuk e zevendeson kerkesen e semestrit per nje funksion AI nga serveri. AI mbetet i planifikuar per nje faze te ardhshme, sipas vendimit te ekipit per kostot.
+Supabase mbulon mësimet, llogaritë dhe shënimet me RLS. Studio përdor Cloudflare Workers Free për shpjegimin opsional me AI. Statusi i APK-së dhe i provave është në [PROGRES.md](PROGRES.md).
 
 ## Si do ta provojme
 

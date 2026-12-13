@@ -1,8 +1,9 @@
 import { useLanguage } from '@/providers/LanguageProvider';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { studio } from '@/constants/studio-theme';
+import { graphCoachUrl, requestOnlineGuide, type OnlineGuide } from '@/data/online-graph-coach';
 import { checkPrediction, explainExperiment } from '@/lib/graph-coach';
 import type { GuidedExplanation } from '@/lib/graph-coach';
 import { functionInfo } from '@/lib/wave-math';
@@ -26,6 +27,47 @@ export default function GraphCoach({ snapshot, reflection }: { snapshot: Experim
     </Pressable>
     {requested !== null && !current ? <Text style={styles.caption}>{t("Your reflection changed. Get updated guidance when you’re ready.")}</Text> : null}
     {current ? <CoachResponse key={requested} guide={current} /> : null}
+    {graphCoachUrl ? <OnlineExplanation key={language} url={graphCoachUrl} snapshot={snapshot} /> : null}
+  </View>;
+}
+
+function OnlineExplanation({ url, snapshot }: { url: string; snapshot: ExperimentSnapshot }) {
+  const { t, language } = useLanguage();
+  const [result, setResult] = useState<OnlineGuide | null>(null);
+  const [loading, setLoading] = useState(false);
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => {
+    active.current?.abort();
+    active.current = null;
+  }, []);
+
+  async function explain() {
+    if (active.current) return;
+    const controller = new AbortController();
+    active.current = controller;
+    setLoading(true);
+    setResult(null);
+    const next = await requestOnlineGuide(url, snapshot, language, controller);
+    if (active.current !== controller) return;
+    active.current = null;
+    setResult(next);
+    setLoading(false);
+  }
+
+  return <View style={styles.response}>
+    <Text style={styles.caption}>{t('AI uses your formula, scale, and language. Your reflection and recordings stay private.')}</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled: loading, busy: loading }} disabled={loading}
+      style={[styles.explain, loading && styles.disabled]} onPress={() => { void explain(); }}>
+      <Text style={styles.explainText}>{loading ? t('Getting an AI explanation…') : result ? t('Try AI again') : t('Explain with AI')}</Text>
+      <StudioIcon kind="arrow" color={studio.cyan} size={20} />
+    </Pressable>
+    {result ? <View accessibilityLiveRegion="polite" style={styles.feedback}>
+      <Text style={styles.feedbackTitle}>{t(result.state === 'ready' ? 'AI explanation' : 'Offline explanation')}</Text>
+      {result.state === 'ready' ? <Text style={styles.body}>{result.explanation}</Text> : <>
+        <Text style={styles.caption}>{t(result.state === 'limit' ? 'The free AI limit was reached. Here is the offline coach.' : 'AI is unavailable right now. Here is the offline coach.')}</Text>
+        <Text style={styles.body}>{explainExperiment(snapshot, null, functionInfo(snapshot.functionId), language).explanation}</Text>
+      </>}
+    </View> : null}
   </View>;
 }
 

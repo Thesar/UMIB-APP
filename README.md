@@ -34,4 +34,4 @@ Screamulus follows **Route 1 - For ourselves**, the study-app track in the [offi
 
 ## AI Assistance
 
-ChatGPT and Codex assisted with planning, lesson content, and implementation. The app uses a local guided coach. The semester's server-side AI feature is pending.
+ChatGPT and Codex assisted with planning, lesson content, and implementation. In Studio, **Explain with AI** sends graph parameters to a free Cloudflare Worker. The offline coach remains available. [Scream Studio](STUDIO.md)

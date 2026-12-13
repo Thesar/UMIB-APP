@@ -2,7 +2,7 @@
 
 Perditesuar: 06.12.2026. Eksplorim i lire > tri vale cak > reflektim. Ideja dhe kufijte jane ne HARTA.md; deshmite e provave jane ne PROGRES.md.
 
-Shtese 08.12.2026: ne rezultat ka Your graph coach. Me kerkesen e ekipit per te shmangur kostot e API-se, trajneri eshte udhezues lokal, pa thirrje te AI.
+Në rezultat ka një udhëzues lokal dhe shpjegim opsional me AI.
 
 Gjuha ndryshohet me SQ/EN ne krye dhe mbahet pas rihapjes. Mbeshteten anglishtja dhe shqipja per faqen kryesore, mesimet ekzistuese, Studio-n, trajnerin, shenimet dhe ekranet e llogarise. Pergjigjja e gabuar ne pyetje ose parashikim ka feedback te kuq dhe ×; e sakta ka checkmark dhe ngjyre cyan. Nderrimi i gjuhes ruan pergjigjen, draftin dhe parashikimin. Shenimet e shkruara nga studenti dhe metadata e eksperimenteve te ruajtura nuk rishkruhen nga perkthimi; tekst i ri i panjohur nga databaza shfaqet siç merret derisa t'i shtohet perkthimi.
 
@@ -54,7 +54,9 @@ Reflektimi lokal dhe trajneri hapen edhe kur Supabase mungon. Save my reflection
 4. One to try kerkon nje parashikim numerik per nje A tjeter ne nje pike te percaktuar. Check my prediction jep punen e shkurter dhe lejon riprovim. Pranohen pike ose presje dhjetore.
 5. Ndryshimi i reflektimit fsheh udhezimin e vjeter derisa studenti ta kerkoje perseri. Save my reflection ruan vetem fjalet e studentit dhe formulen, jo tekstin e trajnerit. Deshtimi i ruajtjes nuk e fshin draftin ose udhezimin.
 
-Trajneri eshte determinist dhe punon pa rrjet pas ngarkimit te aplikacionit; etiketa GUIDED · WORKS OFFLINE mbetet e dukshme. Nuk ka model AI, API key, thirrje OpenAI ose kosto API ne kete version. Funksioni AI nga serveri i parashikuar ne HARTA mbetet per nje faze te ardhshme.
+**Shpjego me AI** thërret Cloudflare Workers Free me funksionin, vlerën e A dhe gjuhën. Kufiri i aplikacionit është 200 kërkesa në ditë, plus kufiri i llogarisë falas. Kur arrihet kufiri ose dështon rrjeti, shfaqet shpjegimi lokal. Reflektimi dhe parashikimi mbeten në udhëzuesin lokal.
+
+Për mirëmbajtje përdor `npx.cmd --yes wrangler@4.173.1 deploy --config worker/wrangler.jsonc` në llogarinë Workers Free. `EXPO_PUBLIC_GRAPH_COACH_URL` mban vetëm URL-në publike me `/explain`. Lidhja me modelin bëhet në Worker dhe aplikacioni s’ka nevojë për çelës. [Kufijtë e Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 ## Animi i telefonit
 
@@ -97,4 +99,4 @@ Testet kontrollojne lartesine, periudhen, heshtjen, kufijte, kalibrimin e animit
 - [Expo DeviceMotion SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/devicemotion/)
 - [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 
-Zeri dhe animi jane kontrolle alternative per te njejten amplitude, qe studenti te krahasoje te njejtin koncept. AI, kamera, gjenerimi i zerit dhe galeria e performancave nuk jane pjese e ketij iteracioni.
+Zeri dhe animi jane kontrolle alternative per te njejten amplitude, qe studenti te krahasoje te njejtin koncept. Kamera, gjenerimi i zerit dhe galeria e performancave mbeten jashte MVP-se.
