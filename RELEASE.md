@@ -3,6 +3,7 @@
 Zhvilluesi: Thesar. Paketa: `com.thesar.screamulus`. Projekti i ndërtimit: [Expo @thesar/UMIB-APP](https://expo.dev/accounts/thesar/projects/UMIB-APP).
 
 - [Politika publike e privatësisë](https://screamulus-privacy.vercel.app/privacy)
+- [Faqja e produktit dhe çmimi](https://screamulus-privacy.vercel.app/)
 - [Faqja publike për kërkesa fshirjeje](https://screamulus-privacy.vercel.app/delete-account)
 - Mbështetja: `thesarforgesupport@gmail.com`
 - Asetet për Play: [ikona 512 × 512](release-assets/play-icon.png) dhe [feature graphic 1024 × 500](release-assets/play-feature-graphic.png). Merr të paktën dy pamje të pastra nga aplikacioni i instaluar në Android, p.sh. Studio me grafik dhe rezultati i ngrirë. [Specifikimet e aseteve](https://support.google.com/googleplay/android-developer/answer/9866151)
@@ -10,8 +11,8 @@ Zhvilluesi: Thesar. Paketa: `com.thesar.screamulus`. Projekti i ndërtimit: [Exp
 
 ## Deri më 16 dhjetor
 
-1. Kontrollo që Play Console të mos ketë verifikim të papërfunduar për llogarinë. Krijo aplikacionin Screamulus me paketën e mësipërme dhe plotëso deklaratat që kërkon Console. Emri i paketës bëhet i përhershëm për këtë aplikacion në Play.
-2. Ngarko `.aab` e profilit `production` te **Testing → Internal testing**. Për ngarkimin e parë përdor Play Console dhe ndiq ekranin e Play App Signing. Fto fillimisht një ose dy testues të brendshëm. Nga linku i testit, instalo aplikacionin në një Android real dhe kryej kontrollet më poshtë. [Ngarkimi i parë i AAB](https://docs.expo.dev/submit/android-manual/)
+1. Screamulus është krijuar në Play Console dhe paketa është `com.thesar.screamulus`. Kontrollo në Console statusin e deklaratave dhe të verifikimit të llogarisë para Closed testing.
+2. Internal testing është hapur. Studio me zë dhe anim është provuar në Galaxy A53. Për ta testuar rrethin trigonometrik në Play, duhet një AAB i ri i profilit `production`. Për provën e APK-së së lëndës përdor profilin `preview` dhe kërkoji një testuesi nga një ekip tjetër ta instalojë në telefon. [Linku i Internal testing](https://play.google.com/apps/internaltest/4701318163724554020)
 3. Plotëso seksionet që shfaq Play Console te App content dhe Store listing. Vendos URL-në e privatësisë dhe URL-në e fshirjes. Deklaro grupmoshat reale, duke dalluar nxënësit nën 18 vjeç nga të rriturit. Kategoria, pyetësori i përmbajtjes, reklamat dhe Data safety duhet të pasqyrojnë versionin që po ngarkohet. Kontrollo shënimet e privatësisë më poshtë.
 4. Te **Closed testing**, shto adresat e Google Play të 2 mësuesve të matematikës dhe të paktën 10 nxënësve me Android, me lejet që kërkon shkolla. Fto edhe 2–3 rezervë që në fillim. Përdor listën private të Play Console për adresat. Mbaj në repo vetëm numrat, rolet, datat dhe problemet anonime. Testuesit duhet të hapin linkun me llogarinë e shtuar, të zgjedhin **Become a tester**, ta instalojnë dhe ta provojnë. Testuesit që kalojnë nga internal në closed duhet të dalin nga internal para se të hyjnë në closed. [Udhëzimi për test tracks](https://support.google.com/googleplay/android-developer/answer/9845334)
 5. Kontrollo datën reale të opt-in dhe numrin në Console. Për llogaritë personale të reja që e kanë këtë kusht, të paktën 12 persona duhet të qëndrojnë të regjistruar 14 ditë pa ndërprerje para kërkesës për qasje në production. Nëse 12 testuesit hyjnë më 16.12, kontrollo kushtin më 30.12, në të njëjtën orë ose më vonë. Planifiko kohë për shqyrtimin e track-ut dhe për qasjen në production. [Kërkesa për closed test](https://support.google.com/googleplay/android-developer/answer/14151465)
@@ -31,8 +32,8 @@ Para ngarkimit kontrollo target API të AAB-së në Play Console. Për një apli
 
 ## Prova në Android
 
-- Instalo me linkun e Play Internal dhe hape pa Expo Go. Shëno versionCode, pajisjen dhe versionin Android në `PROGRES.md`.
-- Nga faqja kryesore hap Amplitude dhe shiko formulën dhe shpjegimin. Provo Studio me mikrofon, anim dhe manual. Fol butë, pastaj pak më fort. Shiko ndryshimin e lartësisë dhe periodën bazë që mbetet e njëjtë. Provo një herë edhe me lejen e mikrofonit të refuzuar.
+- Instalo APK-në e profilit `preview` për provën e lëndës ose versionin nga Play Internal për provën e track-ut. Hape pa Expo Go dhe shëno burimin e instalimit, versionCode, pajisjen dhe versionin Android në `PROGRES.md`.
+- Hap **Rrethi trigonometrik** nga faqja kryesore. Zvarrite pikën te 90°, krahaso me 270° dhe kontrollo shenjën e sinusit. Nga hapi i fundit hap Studio. Provo zërin, animin dhe butonat. Krahaso lartësinë e valës dhe largësinë mes kulmeve kur ndryshon A. Provo edhe me lejen e mikrofonit të refuzuar.
 - Ngrije grafikun, provo një përgjigje të gabuar dhe një të saktë, shkruaj një reflektim pa të dhëna personale, ruaje dhe rihape aplikacionin. Kontrollo se shënimi shfaqet te Amplituda.
 - Kryej provën me dy llogari sipas `CHECKOFF-J6.md`. Hape privatësinë në fund të faqes kryesore dhe fshirjen te **Llogaria → Privatësia dhe të dhënat**. Kontrollo që faqet punojnë pa hyrje në llogari. Me një llogari prove të autorizuar, verifiko rrjedhën manuale të fshirjes dhe kontrollo që shënimet e saj u hoqën.
 

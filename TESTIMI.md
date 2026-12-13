@@ -2,7 +2,7 @@
 
 ## Ftesë për mësuesin
 
-Përshëndetje! Po zhvilloj Screamulus, një aplikacion ku zëri dhe animi i telefonit ndryshojnë grafikun e një funksioni trigonometrik. A do të mund ta provojmë me një grup nxënësish gjatë 15–20 minutave të një ore matematike? Dua të shoh nëse, pas një ushtrimi, nxënësit e dallojnë amplitudën nga perioda dhe ku ngecin gjatë përdorimit. Aplikacioni punon në Android. Mund të provohet pa email dhe me kontroll manual, ndërsa zëri përpunohet në pajisje. Shënimet e provës i mbaj pa emra dhe marrim lejet që kërkon shkolla.
+Përshëndetje! Po zhvilloj Screamulus, një aplikacion për të mësuar rrethin trigonometrik dhe grafikët me zë e anim të telefonit. A do të mund ta provojmë me një grup nxënësish gjatë 20 minutave të një ore matematike? Dua të shoh nëse nxënësit e lidhin pikën në rreth me grafikun dhe e dallojnë amplitudën nga perioda. Aplikacioni punon në Android. Mund të provohet pa email dhe me kontroll manual. Shënimet e provës i mbaj pa emra dhe marrim lejet që kërkon shkolla.
 
 ## Ftesë për testuesin
 
@@ -13,11 +13,13 @@ Përshëndetje! Po kërkoj testues me Android për Screamulus nga 16 dhjetori. N
 | Koha | Detyra |
 | --- | --- |
 | 0–3 min | Pyet para demonstrimit: «Çfarë mendon se ndryshon nga y = sin(x) në y = 2 sin(x)?» Shëno arsyetimin me fjalët e nxënësit. |
-| 3–11 min | Lëri ta hapin vetë Amplitudën dhe Studio-n. Të zgjedhin sin, të provojnë zë të butë/më të fortë ose butonat, të krahasojnë dy vlera të A dhe ta ngrijnë grafikun. Mos shpjego kontrollet para se të shohësh ku ngecin. |
-| 11–16 min | Pyet: «Çfarë ndryshoi? Çfarë mbeti njësoj? Tregoje te valët.» Pastaj lexohet përgjigjja e pyetjes në aplikacion. |
+| 3–8 min | Lëri ta hapin vetë **Rrethin trigonometrik**. Kërkoju të lëvizin pikën te 90° dhe 270°, të krahasojnë lartësitë dhe t’i gjejnë ato në grafikun e sinusit në hapin 6. Shëno ku ngecin para se t’u tregosh kontrollin. |
+| 8–16 min | Nga hapi 6 hapin Studio. Zgjedhin sin, provojnë zërin ose butonat, krahasojnë A = 1 me A = 2 dhe ngrijnë grafikun. Pyet: «Çfarë ndryshoi? Çfarë mbeti njësoj? Tregoje te valët.» |
 | 16–20 min | Pyet mësuesin çfarë do ta përdorte në orë dhe çfarë do të hiqte. Pyet nxënësit ku humbën kohë dhe çfarë do ta bënte më të qartë. |
 
 Përdor kode si `N01`, `N02`, `M01`. Pyet nëse mund ta përdorësh citatin pa emër. Shëno vetëm fjalët reale. Mos regjistro zë, fytyra, adresa apo shënime private të nxënësve. Për çdo problem mbaj rreshtin: `Data | Roli | Detyra | Çfarë ndodhi | Sa persona | Rregullimi | Prova pas rregullimit`.
+
+Për dëshminë e Rrugës 1, shëno kodin anonim dhe ushtrimin e kryer. Numëro një përdorues vetëm një herë në secilën javë dhe ruaj numrat për javët 10–12. Opt-in në Google Play nuk tregon përdorim të aplikacionit. [Plani i projektit](https://artifacts.agonbajgora.com/s/V5rlkg6yvdJqqCGJlpr-o1WZKnnPVvBHopCHDgpTh_Y/projekti.html)
 
 ## Video 30 sekonda · «Zëri lëviz sinusin»
 

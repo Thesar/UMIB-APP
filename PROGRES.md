@@ -2,6 +2,12 @@
 
 Perditesuar: 12.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Kriteret e lëndës dhe afatet e dhjetorit
+
+- **Deri më 16.12.** `eas.json`, paketa Android, Internal testing dhe prova e Studio-s në Galaxy A53 janë gati. [Faqja e produktit](https://screamulus-privacy.vercel.app/) shënon çmimin falas; [privatësia](https://screamulus-privacy.vercel.app/privacy) mbulon mikrofonin, shënimet dhe vizitorët. Mbetet të konfirmohet hyrja e 12 testuesve në Closed testing, përfshirë 2 mësues matematike dhe nxënës gjimnazi, për 14 ditë.
+- **Deri më 23.12.** [Prova në orën e matematikës](TESTIMI.md) lidh rrethin njësi me Studio-n. Ora, 3 citatet e nxënësve në `BISEDAT.md`, 3 rregullimet nga prova dhe videoja 30-sekondëshe mbeten për t'u bërë.
+- **Semestri.** Repo është publik. Supabase ktheu një mësim publik dhe refuzoi leximin e shënimeve pa llogari. Dëshmia e instalimit të APK-së së re në telefonin e një ekipi tjetër, 10 përdorues aktivë në secilën nga javët 10–12, funksioni AI nga serveri, videoja 60–90 sekonda me Remotion dhe pitch-i 4-minutësh mbeten për t'u konfirmuar ose përfunduar. Demo Day është më 13.01.2027. [Plani i projektit](https://artifacts.agonbajgora.com/s/V5rlkg6yvdJqqCGJlpr-o1WZKnnPVvBHopCHDgpTh_Y/projekti.html)
+
 ## Rrethi trigonometrik - 12.12.2026
 
 - Agjenti shtoi gjashtë hapa në shqip dhe anglisht me rreth të lëvizshëm, grafikë të lidhur dhe ushtrime me përgjigje. Përmbajtja origjinale mbështetet te [KREN Kosova · Matematika 11](https://edu.kren-ks.eu/local/krenhub/course.php?id=671) dhe [modelet e Maturës](https://masht.rks-gov.net/wp-content/uploads/2022/05/programi-orientues-dhe-modele-te-pyetje-per-provimin-e-matures-shteteror_1.pdf#page=178).

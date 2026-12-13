@@ -5,6 +5,7 @@ Screamulus is an educational mathematics mobile app built with React Native, Exp
 ## What you can do
 
 - Explore six trigonometric functions with your voice, phone tilt, or manual controls. Match target waves and freeze your graph for a prediction and reflection. [Scream Studio](STUDIO.md)
+- Move a point around the unit circle, see its coordinates on sine and cosine graphs, and practice with six short quizzes.
 - Browse lessons and save private study notes as a guest or with an email account. [Accounts](ACCOUNTS.md)
 - Switch between English and Albanian with the SQ/EN button.
 
@@ -31,4 +32,4 @@ Screamulus follows **Route 1 - For ourselves**, the study-app track in the [offi
 
 ## AI Assistance
 
-ChatGPT and Codex assisted with planning, lesson content, and implementation.
+ChatGPT and Codex assisted with planning, lesson content, and implementation. The app uses a local guided coach. The semester's server-side AI feature is pending.
