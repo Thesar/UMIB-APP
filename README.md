@@ -2,6 +2,8 @@
 
 Screamulus is an educational mathematics mobile app built with React Native, Expo, and TypeScript.
 
+All lessons, Studio controls and challenges, voice recording, and private study notes are free. You can use them as a guest or sign in with an email account.
+
 ## What you can do
 
 - Explore six trigonometric functions with your voice, phone tilt, or manual controls. Match target waves and freeze your graph for a prediction and reflection. [Scream Studio](STUDIO.md)

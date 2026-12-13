@@ -7,17 +7,19 @@ Zhvilluesi: Thesar. Paketa: `com.thesar.screamulus`. Projekti i ndërtimit: [Exp
 - [Faqja publike për kërkesa fshirjeje](https://screamulus-privacy.vercel.app/delete-account)
 - Mbështetja: `thesarforgesupport@gmail.com`
 - Asetet për Play: [ikona 512 × 512](release-assets/play-icon.png) dhe [feature graphic 1024 × 500](release-assets/play-feature-graphic.png). Merr të paktën dy pamje të pastra nga aplikacioni i instaluar në Android, p.sh. Studio me grafik dhe rezultati i ngrirë. [Specifikimet e aseteve](https://support.google.com/googleplay/android-developer/answer/9866151)
-- Kategoria: Education. Emri: Screamulus. Lloji: App. Çmimi i propozuar për testim dhe publikim: falas.
+- Kategoria: Education. Emri: Screamulus. Lloji: App. Çmimi për testim dhe publikim: **falas**. Mësimet, Studio, regjistrimet dhe shënimet janë falas për vizitorët dhe për llogaritë me email.
 
 ## Deri më 16 dhjetor
 
-1. Screamulus është krijuar në Play Console dhe paketa është `com.thesar.screamulus`. Kontrollo në Console statusin e deklaratave dhe të verifikimit të llogarisë para Closed testing.
+1. Screamulus është krijuar në Play Console me paketën `com.thesar.screamulus`. Konfirmo **Free** te **Monetize with Play → Products → App pricing** dhe kontrollo statusin e deklaratave para Closed testing. [Çmimi në Play Console](https://support.google.com/googleplay/android-developer/answer/6334373)
 2. Internal testing është hapur. Studio me zë dhe anim është provuar në Galaxy A53. Për ta testuar rrethin trigonometrik në Play, duhet një AAB i ri i profilit `production`. Për provën e APK-së së lëndës përdor profilin `preview` dhe kërkoji një testuesi nga një ekip tjetër ta instalojë në telefon. [Linku i Internal testing](https://play.google.com/apps/internaltest/4701318163724554020)
 3. Plotëso seksionet që shfaq Play Console te App content dhe Store listing. Vendos URL-në e privatësisë dhe URL-në e fshirjes. Deklaro grupmoshat reale, duke dalluar nxënësit nën 18 vjeç nga të rriturit. Kategoria, pyetësori i përmbajtjes, reklamat dhe Data safety duhet të pasqyrojnë versionin që po ngarkohet. Kontrollo shënimet e privatësisë më poshtë.
 4. Te **Closed testing**, shto adresat e Google Play të 2 mësuesve të matematikës dhe të paktën 10 nxënësve me Android, me lejet që kërkon shkolla. Fto edhe 2–3 rezervë që në fillim. Përdor listën private të Play Console për adresat. Mbaj në repo vetëm numrat, rolet, datat dhe problemet anonime. Testuesit duhet të hapin linkun me llogarinë e shtuar, të zgjedhin **Become a tester**, ta instalojnë dhe ta provojnë. Testuesit që kalojnë nga internal në closed duhet të dalin nga internal para se të hyjnë në closed. [Udhëzimi për test tracks](https://support.google.com/googleplay/android-developer/answer/9845334)
 5. Kontrollo datën reale të opt-in dhe numrin në Console. Për llogaritë personale të reja që e kanë këtë kusht, të paktën 12 persona duhet të qëndrojnë të regjistruar 14 ditë pa ndërprerje para kërkesës për qasje në production. Nëse 12 testuesit hyjnë më 16.12, kontrollo kushtin më 30.12, në të njëjtën orë ose më vonë. Planifiko kohë për shqyrtimin e track-ut dhe për qasjen në production. [Kërkesa për closed test](https://support.google.com/googleplay/android-developer/answer/14151465)
 
 ## Ndërtimet
+
+[APK-ja e Screamulus me rrethin trigonometrik](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/4ed195fe-dd77-457c-9efb-8c58e7f0d05e) është gati për provën e lëndës. Përdor një telefon tjetër Android për instalimin.
 
 ```powershell
 npx.cmd --yes eas-cli@latest build --platform android --profile production
