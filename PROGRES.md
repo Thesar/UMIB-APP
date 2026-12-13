@@ -2,6 +2,11 @@
 
 Perditesuar: 13.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
+## Përditësimi Android 1.0.0 (6) - 13.12.2026
+
+- Sipas raportimit të Thesarit, versioni në Play Internal testing është 1.0.0 (5). [Build-i i versionit 6](https://expo.dev/accounts/thesar/projects/UMIB-APP/builds/6487f6f2-30d8-4d3e-ae60-456b25733fa2) përmban rrethin trigonometrik dhe shpjegimin me AI me rikthim te udhëzuesi lokal. Kaluan lint, TypeScript dhe 30 teste.
+- AAB i versionit 6 kaloi verifikimin e firmës, përputhjen e certifikatës me versionin 5 dhe gjenerimin e APK-ve për konfigurim ARM64/Android 12. U verifikuan URL-ja e AI-së, butoni dhe mesazhi i rikthimit te udhëzuesi lokal në paketë. Ngarkimi në Internal testing dhe prova në telefon presin konfirmim nga Play Console dhe testuesi.
+
 ## Shpjegimi me AI nga serveri - 13.12.2026
 
 - Agjenti vendosi shpjegimin opsional në Cloudflare Workers Free me kufi prej 200 kërkesash në ditë. Në aplikacion dhe në Expo ruhet vetëm URL-ja publike. Kërkesa përmban funksionin, A dhe gjuhën; shënimet, llogaria dhe regjistrimet mbeten jashtë saj. Politika publike e privatësisë është përditësuar.
