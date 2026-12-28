@@ -1,6 +1,12 @@
 # Progresi - Screamulus
 
-Perditesuar: 13.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+Perditesuar: 28.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+
+## Kontrolli i statusit - 28.12.2026
+
+- Play Console konfirmon versionin 1.0.0 (6) aktiv në Internal testing, të disponueshëm për testuesit që nga 13.12.2026. Closed testing ka 0 testues të regjistruar dhe 12 hapa të konfigurimit të dyqanit për t'u plotësuar. Prova e versionit 6 në telefon mbetet e pakonfirmuar.
+- StudentHub ka 4/4 dorëzime dhe asnjë detyrë të re për dorëzim. Kaluan lint, TypeScript dhe 30 teste. API-ja e AI-së dhe leximi i mësimeve u përgjigjën me sukses; leximi i shënimeve pa llogari u refuzua. Faqet publike u hapën.
+- Më 30.12 kërkohet APK i instaluar në telefonin e një ekipi tjetër. Më 06.01.2027 kërkohet video 60–90 sekonda me Remotion dhe prova e pitch-it 4-minutësh. Demo Day është më 13.01.2027. [Plani](https://artifacts.agonbajgora.com/s/V5rlkg6yvdJqqCGJlpr-o1WZKnnPVvBHopCHDgpTh_Y/javet.html)
 
 ## Përditësimi Android 1.0.0 (6) - 13.12.2026
 
