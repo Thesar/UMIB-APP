@@ -113,11 +113,11 @@ export default function UnitCircleScreen() {
       {question.options.map((option, index) => <Pressable key={option} accessibilityRole="radio"
         accessibilityState={{ checked: answer === index }} onPress={() => setAnswers((previous) => ({ ...previous, [chapterIndex]: index }))}
         style={[styles.option, answer === index && (answer === question.correct ? styles.correct : styles.incorrect)]}>
-        <Text style={styles.value}>{option}</Text>
+        <Text style={styles.value}>{local === 1 ? option.replace('cot', 'ctg').replace('tan', 'tg') : option}</Text>
         {answer === index && <Text style={answer === question.correct ? styles.cos : styles.error}>{answer === question.correct ? '✓' : '×'}</Text>}
       </Pressable>)}
       {answer !== undefined && <Text accessibilityLiveRegion="polite" style={answer === question.correct ? styles.cos : styles.error}>
-        {answer === question.correct ? question.why[local] : t('Try again. Move the point or reread the example.')}
+        {answer !== question.correct && (local === 1 ? '× Provo përsëri. ' : '× Try again. ')}{question.why[local]}
       </Text>}
     </View>
 
