@@ -1,0 +1,14 @@
+{
+  "name": "screamulus-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "remotion render src.jsx ScreamulusDemo Screamulus-Demo.mp4 --codec=h264 --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "remotion": "4.0.552",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

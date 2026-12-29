@@ -1,6 +1,12 @@
 # Progresi - Screamulus
 
-Perditesuar: 28.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+Perditesuar: 29.12.2026. Provat e meparshme mbeten prova te datave te tyre.
+
+## Play Console dhe Demo Day - 29.12.2026
+
+- Play Console: 11/12 hapa të konfigurimit të Screamulus janë plotësuar, përfshirë listing-un (ikonë, grafikë dhe 4 pamje të aplikacionit në shfletues), Data safety, privatësinë, kontaktin dhe vlerësimin PEGI 3/Everyone. Mbetet konfirmimi i statusit tregtar nga pronari.
+- Closed testing - Alpha: versioni 1.0.0 (6) është ruajtur me shënime të release-it, 178 vende/rajone dhe email për feedback. Kontrolli i release-it pati vetëm paralajmërimin për mungesën e testuesve. Ende nuk është dërguar për shqyrtim; 0 testues janë opt-in. Duhen lista e testuesve dhe konfirmimi i statusit tregtar.
+- [Videoja Remotion](demo-video/Screamulus-Demo.mp4) është 75 sekonda, me titra shqip dhe pamje nga aplikacioni në shfletues. [Pitch-i 4-minutësh](PITCH-DEMO.md) është përgatitur. Prova me kronometër, demonstrimi i sensorëve në telefon dhe testimi nga nxënësit/mësuesit mbeten për t'u bërë.
 
 ## Kontrolli i statusit - 28.12.2026
 
