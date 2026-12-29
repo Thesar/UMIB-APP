@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { albanian, translate } from '../src/i18n/messages.ts';
+import { albanian, mathText, translate } from '../src/i18n/messages.ts';
 import { explainExperiment, checkPrediction } from '../src/lib/graph-coach.ts';
 import { TRIG_FUNCTIONS } from '../src/lib/wave-math.ts';
 
@@ -39,4 +39,11 @@ test('Albanian hints address the stated topic without approving a misconception'
   const guide = explainExperiment(snapshot, 'Mendoj se amplituda rritet dhe perioda dyfishohet kur rritet A.', TRIG_FUNCTIONS[3], 'sq');
   assert.match(guide.reflectionHint, /nuk ka amplitudë të fundme/);
   assert.doesNotMatch(guide.reflectionHint, /Saktë|e kuptove|shumë mirë/);
+});
+
+test('Albanian display uses tg, ctg and decimal commas without altering identifiers', () => {
+  const formula = '1.50 tan(x) + 0.75 cot(x)';
+  assert.equal(mathText(formula, 'sq'), '1,50 tg(x) + 0,75 ctg(x)');
+  assert.equal(mathText(formula, 'en'), formula);
+  assert.equal(mathText('kotangjentja', 'sq'), 'kotangjentja');
 });

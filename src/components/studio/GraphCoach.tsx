@@ -1,3 +1,4 @@
+import { mathText } from '@/i18n/messages';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -63,24 +64,24 @@ function OnlineExplanation({ url, snapshot }: { url: string; snapshot: Experimen
     </Pressable>
     {result ? <View accessibilityLiveRegion="polite" style={styles.feedback}>
       <Text style={styles.feedbackTitle}>{t(result.state === 'ready' ? 'AI explanation' : 'Offline explanation')}</Text>
-      {result.state === 'ready' ? <Text style={styles.body}>{result.explanation}</Text> : <>
+      {result.state === 'ready' ? <Text style={styles.body}>{mathText(result.explanation, language)}</Text> : <>
         <Text style={styles.caption}>{t(result.state === 'limit' ? 'The free AI limit was reached. Here is the offline coach.' : 'AI is unavailable right now. Here is the offline coach.')}</Text>
-        <Text style={styles.body}>{explainExperiment(snapshot, null, functionInfo(snapshot.functionId), language).explanation}</Text>
+        <Text style={styles.body}>{mathText(explainExperiment(snapshot, null, functionInfo(snapshot.functionId), language).explanation, language)}</Text>
       </>}
     </View> : null}
   </View>;
 }
 
 function CoachResponse({ guide }: { guide: GuidedExplanation }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [prediction, setPrediction] = useState('');
   const [checked, setChecked] = useState<ReturnType<typeof checkPrediction> | null>(null);
   return <View style={styles.response}>
-    <Text style={styles.formula}>{guide.formula}</Text>
-    <Text style={styles.label}>{t("WHAT YOUR GRAPH SHOWS")}</Text><Text style={styles.body}>{guide.explanation}</Text>
-    <Text style={styles.label}>{t("BUILD ON YOUR REFLECTION")}</Text><Text style={styles.body}>{guide.reflectionHint}</Text>
+    <Text style={styles.formula}>{mathText(guide.formula, language)}</Text>
+    <Text style={styles.label}>{t("WHAT YOUR GRAPH SHOWS")}</Text><Text style={styles.body}>{mathText(guide.explanation, language)}</Text>
+    <Text style={styles.label}>{t("BUILD ON YOUR REFLECTION")}</Text><Text style={styles.body}>{mathText(guide.reflectionHint, language)}</Text>
     <View style={styles.prediction}>
-      <Text style={styles.question}>{t("One to try")}</Text><Text style={styles.body}>{guide.prediction.question}</Text>
+      <Text style={styles.question}>{t("One to try")}</Text><Text style={styles.body}>{mathText(guide.prediction.question, language)}</Text>
       <TextInput accessibilityLabel={t("My predicted y value")} keyboardType="decimal-pad" value={prediction} maxLength={20}
         onChangeText={(value) => { setPrediction(value); setChecked(null); }} placeholder={t("Your y-value")} placeholderTextColor={studio.faint} style={styles.input} />
       <Pressable accessibilityRole="button" disabled={!prediction.trim()} accessibilityState={{ disabled: !prediction.trim() }}
@@ -89,7 +90,7 @@ function CoachResponse({ guide }: { guide: GuidedExplanation }) {
       </Pressable>
       {checked ? <View accessibilityLiveRegion="polite" style={[styles.feedback, checked !== 'correct' && styles.incorrect]}>
         <View style={styles.feedbackHeading}><StudioIcon kind={checked === 'correct' ? 'check' : 'cross'} color={checked === 'correct' ? studio.cyan : studio.error} size={20} /><Text style={[styles.feedbackTitle, checked !== 'correct' && styles.errorText]}>{checked === 'correct' ? t("That matches the formula.") : checked === 'invalid' || checked === 'empty' ? t("Enter a number for y.") : t('Not quite. Try the multiplication once more.')}</Text></View>
-        {checked === 'correct' || checked === 'retry' ? <Text style={styles.body}>{guide.prediction.explanation}</Text> : null}
+        {checked === 'correct' || checked === 'retry' ? <Text style={styles.body}>{mathText(guide.prediction.explanation, language)}</Text> : null}
       </View> : null}
     </View>
     <Text style={styles.caption}>{t("Guided hints help you revise your own words. Your reflection is saved only when you tap Save.")}</Text>

@@ -1,3 +1,4 @@
+import { mathText } from '@/i18n/messages';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { Link } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
@@ -15,7 +16,7 @@ import GraphCoach from './GraphCoach';
 import WaveGraph from './WaveGraph';
 
 export default function StudioResult({ snapshot, onAgain, voiceClip }: { snapshot: ExperimentSnapshot; onAgain: () => void; voiceClip?: ReactNode }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [answer, setAnswer] = useState<string | null>(null);
   const info = functionInfo(snapshot.functionId);
   const correct = answer === 'scale';
@@ -29,7 +30,7 @@ export default function StudioResult({ snapshot, onAgain, voiceClip }: { snapsho
     <Text style={styles.title}>{t("You made math move.")}</Text>
     <Text style={styles.description}>{t("Take a closer look at the wave you finished with.")}</Text>
     <View style={styles.graphCard}>
-      <Text style={styles.formula}>y = {snapshot.amplitude.toFixed(2)} {info.label}(x)</Text>
+      <Text style={styles.formula}>y = {mathText(snapshot.amplitude.toFixed(2), language)} {mathText(info.label, language)}(x)</Text>
       <WaveGraph amplitude={snapshot.amplitude} functionId={snapshot.functionId} reference />
       <View style={styles.legend}><Text style={styles.current}>{t("━ Your wave")}</Text><Text style={styles.reference}>{t("┄ Starting wave · A = 1")}</Text></View>
     </View>

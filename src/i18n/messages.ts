@@ -2,7 +2,25 @@
 // translate for product copy, never for a student's own notes or email address.
 export type Language = 'en' | 'sq';
 export const LANGUAGE_KEY = 'screamulus.language.v1';
+// Only for mathematical display strings. Keep stored notes and numeric inputs intact.
+export function mathText(value: string | number, language: Language) {
+  const text = String(value);
+  return language === 'sq' ? text.replace(/\btan\b/g, 'tg').replace(/\bcot\b/g, 'ctg').replace(/(\d)\.(?=\d)/g, '$1,') : text;
+}
+
 export const albanian: Record<string, string> = {
+  'Shape the wave': 'Jepi formë valës',
+  'A multiplies each defined y-value. For sine and cosine the amplitude is |A|.': 'Koeficienti A shumëzon çdo ordinatë të përcaktuar. Për sinusin dhe kosinusin amplituda është |A|.',
+  'A multiplies each defined y-value. Here it controls vertical scale.': 'Koeficienti A shumëzon çdo ordinatë të përcaktuar. Këtu ai përcakton shkallëzimin vertikal.',
+  'Hold the marker in the green zone for 3 seconds.': 'Mbaje treguesin në zonën e gjelbër për 3 sekonda.',
+  'A little louder ↑': 'Pak më fort ↑', 'A little softer ↓': 'Pak më lehtë ↓',
+  'Tilt to raise A ↑': 'Anoje për ta rritur A ↑', 'Tilt to lower A ↓': 'Anoje për ta zvogëluar A ↓',
+  'Tap + to raise A': 'Prek + për ta rritur A', 'Tap − to lower A': 'Prek − për ta zvogëluar A',
+  'Hold steady': 'Mbaje kështu',
+  'Upright = 1.5. Lean sideways slowly. If the marker moves away, reverse direction.': 'Drejt = 1,5. Anoje ngadalë anash. Nëse treguesi largohet nga synimi, ndërro kahun.',
+  'Hold upright, then start. This sets your center at A = 1.5.': 'Mbaje telefonin drejt dhe nis animin. Ky pozicion cakton mesin në A = 1,5.',
+  'Try a steady “ah”. Speak up to raise A, soften to lower it.': 'Provo një “aaa” të njëtrajtshme. Fol më fort për ta rritur A ose më lehtë për ta ulur.',
+  'At zero the graph is flat wherever defined.': 'Kur A = 0, grafiku është i rrafshët aty ku funksioni përcaktohet.',
   'The trigonometric circle': 'Rrethi trigonometrik',
   'Move a point around the unit circle and see how its coordinates become waves.': 'Lëvize pikën në rrethin njësi dhe shiko si koordinatat e saj krijojnë valë.',
   'Explore the circle': 'Eksploro rrethin',
@@ -43,7 +61,7 @@ export const albanian: Record<string, string> = {
   'TAKE THE IDEA FOR A SPIN': 'PROVOJE NË PRAKTIKË', 'Feel what amplitude means.': 'Provoje se çfarë është amplituda.',
   'Explore six trigonometric graphs with voice or phone tilt, then match a target for three seconds.': 'Eksploro gjashtë grafikë trigonometrikë me zë ose me animin e telefonit, pastaj përputhu me synimin për tre sekonda.',
   'Try it in Scream Studio': 'Provoje në Scream Studio',
-  'The Sine Wave': 'Vala e sinusit', 'Amplitude': 'Amplituda', 'Derivatives': 'Derivatet', 'Turning Points': 'Pikat e kthimit', 'Integrals': 'Integralet', 'Reverse Scream': 'Reverse Scream',
+  'The Sine Wave': 'Vala e sinusit', 'Amplitude': 'Amplituda', 'Derivatives': 'Derivatet', 'Turning Points': 'Ekstremumet lokale', 'Integrals': 'Integralet', 'Reverse Scream': 'Reverse Scream',
   'Discover how angles create waves.': 'Zbulo si këndet krijojnë valë.', 'How tall can your wave become?': 'Sa e lartë mund të bëhet vala jote?',
   'Find out how quickly a graph changes.': 'Zbulo sa shpejt ndryshon një grafik.', 'Find where a graph changes direction.': 'Gjej ku grafiku ndryshon drejtim.',
   'Explore the area under your graph.': 'Eksploro sipërfaqen nën grafikun tënd.', 'Turn a photographed drawing into math.': 'Kthe një vizatim të fotografuar në matematikë.',
@@ -94,8 +112,8 @@ export const albanian: Record<string, string> = {
   'Sine': 'Sinusi', 'Cosine': 'Kosinusi', 'Tangent': 'Tangjentja', 'Cotangent': 'Kotangjentja', 'Secant': 'Sekantja', 'Cosecant': 'Kosekantja',
   'Sine crosses zero at x = 0. Change A to grow or shrink its peaks; the spacing stays the same.': 'Sinusi kalon në zero kur x = 0. Ndrysho A për t’i ngritur ose ulur kulmet; largësia mes tyre mbetet e njëjtë.',
   'Cosine starts at y = A when x = 0. Like sine, its amplitude is A and its base period is 2π.': 'Kosinusi nis te y = A kur x = 0. Si sinusi, ka amplitudë A dhe periodë bazë 2π.',
-  'tan(x) = sin(x) / cos(x). It is undefined where cosine is zero. A stretches its y-values; tangent has no finite amplitude.': 'tan(x) = sin(x) / cos(x). Nuk përcaktohet aty ku kosinusi është zero. A shkallëzon vlerat e y; tangjentja nuk ka amplitudë të fundme.',
-  'cot(x) = cos(x) / sin(x). It is undefined where sine is zero. Its branches decrease, and A controls their vertical scale.': 'cot(x) = cos(x) / sin(x). Nuk përcaktohet aty ku sinusi është zero. Degët e saj janë zbritëse dhe A kontrollon shkallëzimin e tyre vertikal.',
+  'tan(x) = sin(x) / cos(x). It is undefined where cosine is zero. A stretches its y-values; tangent has no finite amplitude.': 'tg(x) = sin(x) / cos(x). Nuk përcaktohet aty ku kosinusi është zero. A shkallëzon vlerat e y; tangjentja nuk ka amplitudë të fundme.',
+  'cot(x) = cos(x) / sin(x). It is undefined where sine is zero. Its branches decrease, and A controls their vertical scale.': 'ctg(x) = cos(x) / sin(x). Nuk përcaktohet aty ku sinusi është zero. Degët e saj janë zbritëse dhe A kontrollon shkallëzimin e tyre vertikal.',
   'sec(x) = 1 / cos(x). Its separate branches never cross zero. The gaps stay where cosine is zero as A changes.': 'sec(x) = 1 / cos(x). Për A > 0, degët e ndara nuk kalojnë në zero. Kur A ndryshon, ndërprerjet mbeten aty ku kosinusi është zero.',
   'csc(x) = 1 / sin(x). Its separate branches never cross zero. The gaps stay where sine is zero as A changes.': 'csc(x) = 1 / sin(x). Për A > 0, degët e ndara nuk kalojnë në zero. Kur A ndryshon, ndërprerjet mbeten aty ku sinusi është zero.',
   'Voice': 'Zëri', 'Phone tilt': 'Animi', 'Manual': 'Manual', 'Use {source} controls': 'Përdor kontrollet: {source}',
