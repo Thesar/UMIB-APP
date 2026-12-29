@@ -1,5 +1,11 @@
 # Progresi - Screamulus
 
+## Mësimet dhe Studio
+
+- Agjenti shtoi 18 ushtrime me zgjidhje në gjashtë mësime, sqarime në rrethin njësi, shënimin tg/ctg dhe udhëzime gjatë sfidës. Materialet orientuese janë [Matematika 11](https://edu.kren-ks.eu/local/krenhub/course.php?id=671) dhe [Analiza](https://edu.kren-ks.eu/local/krenhub/course.php?id=646).
+- Kaluan 32 teste, lint, TypeScript dhe eksporti web. Në shfletues 360 px u provuan mësimi i amplitudës nga Supabase me riprovim, sfida manuale 3 s dhe pamja shqip.
+- Vijon prova me zë dhe anim në Android dhe shqyrtimi i ushtrimeve nga dy mësues.
+
 Perditesuar: 29.12.2026. Provat e meparshme mbeten prova te datave te tyre.
 
 ## Play Console dhe Demo Day - 29.12.2026
